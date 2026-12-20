@@ -1,14 +1,13 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { getCompany, listFilters, listTree, searchCompanies } from './catalog.ts';
-import { annotations, safely } from '../shared.ts';
+import { annotations, safely, slug } from '../shared.ts';
 import type { Lang } from './client.ts';
 import { getJob, LISTING_TYPES, searchJobs, type ListingType } from './jobs.ts';
 
 const lang = z.enum(['az', 'en', 'ru']).default('en').describe('Language of titles and descriptions');
 const id = (what: string) => z.number().int().positive().optional().describe(what);
 const page = z.number().int().positive().optional().describe('Page number. Use next_page from the previous result');
-const slug = (example: string) => z.string().min(1).describe(`Slug or id from a search result, e.g. "${example}"`);
 const listingTypes = Object.keys(LISTING_TYPES) as [ListingType, ...ListingType[]];
 export function registerJobsearchAz(server: McpServer): void {
   server.registerTool(

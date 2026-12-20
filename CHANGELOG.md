@@ -4,6 +4,8 @@
 
 - Publish from GitHub Actions with npm trusted publishing.
 - List the server in the official MCP Registry.
+- Reject slugs that are not letters, digits, - or _.
+- Fix `glorri_get_job` 404 errors: it now takes `company_slug` and `slug` from the search result.
 
 ## 0.4.0 - 2026-12-20
 

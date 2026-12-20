@@ -115,6 +115,7 @@ export async function searchJobs(params: SearchParams) {
     jobs: jobs.map((job) => ({
       title: job.title,
       slug: job.slug,
+      company_slug: job.company.slug,
       company: job.company.name,
       location: job.location,
       remote: job.isRemote,
@@ -128,8 +129,8 @@ export async function searchJobs(params: SearchParams) {
   };
 }
 
-export async function getJob(slug: string, lang: Lang) {
-  const url = pagePath(lang, `/vacancies/job/${encodeURIComponent(slug)}`);
+export async function getJob(company: string, slug: string, lang: Lang) {
+  const url = pagePath(lang, `/vacancies/${encodeURIComponent(company)}/${encodeURIComponent(slug)}`);
   const res = await fetch(url, { headers: { 'Accept-Language': lang } });
   if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
   const html = (await res.text()).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');

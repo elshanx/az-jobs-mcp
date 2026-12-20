@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import { annotations, safely } from '../shared.ts';
+import { annotations, safely, slug } from '../shared.ts';
 import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES, type Lang } from './api.ts';
 
 const lang = z.enum(['az', 'en', 'ru']).default('en').describe('Language of labels and page text');
@@ -33,16 +33,17 @@ export function registerGlorri(server: McpServer): void {
   server.registerTool(
     'glorri_get_job',
     {
-      description: 'Get the full text of one Glorri job: description, duties, requirements, deadline and category.',
+      description:
+        'Get the full text of one Glorri job (pass company_slug and slug from glorri_search_jobs): description, duties, requirements, deadline and category.',
       inputSchema: z.object({
-        slug: z
-          .string()
-          .min(1)
-          .describe('Slug from glorri_search_jobs, e.g. "barkodelectronics-anbar-xidmet-iscisi-2948315"'),
+        company_slug: slug('barkodelectronics'),
+        slug: slug('barkodelectronics-anbar-xidmet-iscisi-2948315'),
         lang,
       }),
       annotations,
     },
-    safely(({ slug, lang }: { slug: string; lang: Lang }) => getJob(slug, lang)),
+    safely(({ company_slug, slug, lang }: { company_slug: string; slug: string; lang: Lang }) =>
+      getJob(company_slug, slug, lang),
+    ),
   );
 }

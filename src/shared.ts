@@ -1,3 +1,11 @@
+import * as z from 'zod/v4';
+
+export const slug = (example: string) =>
+  z
+    .string()
+    .regex(/^[\w-]+$/, 'Use a slug from a search result: letters, digits, - and _ only')
+    .describe(`Slug from a search result, e.g. "${example}"`);
+
 export const annotations = { readOnlyHint: true, openWorldHint: true };
 
 export const safely =
