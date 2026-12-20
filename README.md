@@ -22,11 +22,21 @@ After you install it, ask your assistant:
 
 ## Install
 
-Needs Node 22.18 or later.
+Works with Claude Code, Claude Desktop, Codex, Gemini CLI, GitHub Copilot, Cursor, Windsurf, Zed, JetBrains, Kiro, Cline, Roo Code, Continue, opencode, Goose, LM Studio, Warp and any other MCP app, with any model. Needs Node 22.18 or later.
 
-MCP works with the app, not with the model. Any app that can start a local (stdio) MCP server can use this server, with any model it runs: Claude, GPT and Codex models, Gemini, Llama, Qwen, DeepSeek, Mistral, or a local model through Ollama or LM Studio.
+**Claude Code**
 
-Most apps take the same JSON:
+```bash
+claude mcp add az-jobs -- npx -y az-jobs-mcp
+```
+
+**Codex**
+
+```bash
+codex mcp add az-jobs -- npx -y az-jobs-mcp
+```
+
+**Other apps:** add this to the app's MCP config.
 
 ```json
 {
@@ -39,132 +49,47 @@ Most apps take the same JSON:
 }
 ```
 
-### Supported apps
+<details>
+<summary>VS Code, Zed, opencode, Continue and Goose use other formats</summary>
 
-| App                                                     | Made by           | Models                         | How to add                     |
-| ------------------------------------------------------- | ----------------- | ------------------------------ | ------------------------------ |
-| Claude Code                                             | Anthropic         | Claude                         | [command](#claude-code)        |
-| Claude Desktop                                          | Anthropic         | Claude                         | [JSON](#json-config-apps)      |
-| Codex CLI and Codex IDE extension                       | OpenAI            | GPT and Codex models           | [command or TOML](#codex)      |
-| Gemini CLI                                              | Google            | Gemini                         | [JSON](#gemini-cli)            |
-| GitHub Copilot in VS Code                               | Microsoft, GitHub | GPT, Claude, Gemini and others | [command or JSON](#vs-code)    |
-| GitHub Copilot CLI                                      | GitHub            | GPT, Claude, Gemini and others | [command](#github-copilot-cli) |
-| Cursor                                                  | Anysphere         | GPT, Claude, Gemini and others | [JSON](#json-config-apps)      |
-| Windsurf                                                | Cognition         | GPT, Claude, Gemini and others | [JSON](#json-config-apps)      |
-| Zed                                                     | Zed Industries    | Any                            | [JSON](#zed)                   |
-| JetBrains AI Assistant (IntelliJ, PyCharm, WebStorm...) | JetBrains         | Any                            | [JSON](#json-config-apps)      |
-| Kiro                                                    | AWS               | Claude and others              | [JSON](#json-config-apps)      |
-| Amazon Q Developer CLI                                  | AWS               | Claude                         | [JSON](#json-config-apps)      |
-| Cline                                                   | Cline             | Any, local models too          | [JSON](#json-config-apps)      |
-| Roo Code                                                | Roo Code          | Any, local models too          | [JSON](#json-config-apps)      |
-| Continue                                                | Continue          | Any, local models too          | [YAML](#continue)              |
-| opencode                                                | SST               | Any, local models too          | [JSON](#opencode)              |
-| Goose                                                   | Block             | Any, local models too          | [YAML](#goose)                 |
-| LM Studio                                               | LM Studio         | Local models                   | [JSON](#json-config-apps)      |
-| Warp                                                    | Warp              | GPT, Claude, Gemini            | [JSON](#json-config-apps)      |
-
-**Not supported yet:** ChatGPT, claude.ai, the Gemini app, Microsoft Copilot and other web chat apps. They only connect to remote MCP servers on a public URL, and this server runs on your computer. [Open an issue](https://github.com/elshanx/az-jobs-mcp/issues/new/choose) if you want a hosted version.
-
-**Agent frameworks** that start stdio servers also work: Claude Agent SDK, OpenAI Agents SDK, Google ADK, LangChain and LangGraph (`langchain-mcp-adapters`), and the Vercel AI SDK. Start the server with `npx -y az-jobs-mcp`.
-
-### Claude Code
-
-```bash
-claude mcp add az-jobs -- npx -y az-jobs-mcp
-```
-
-### Codex
-
-```bash
-codex mcp add az-jobs -- npx -y az-jobs-mcp
-```
-
-Or add this to `~/.codex/config.toml`:
-
-```toml
-[mcp_servers.az-jobs]
-command = "npx"
-args = ["-y", "az-jobs-mcp"]
-```
-
-The Codex IDE extension reads the same file.
-
-### Gemini CLI
-
-Add the `mcpServers` JSON above to `~/.gemini/settings.json`.
-
-### VS Code
+**VS Code**
 
 ```bash
 code --add-mcp '{"name":"az-jobs","command":"npx","args":["-y","az-jobs-mcp"]}'
 ```
 
-Or add this to `.vscode/mcp.json`. VS Code uses `servers`, not `mcpServers`:
-
-```json
-{
-  "servers": {
-    "az-jobs": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "az-jobs-mcp"]
-    }
-  }
-}
-```
-
-### GitHub Copilot CLI
-
-Run `/mcp add` in `copilot`, then enter `npx -y az-jobs-mcp` as the command.
-
-### Zed
-
-Add this to the Zed settings file (`zed: open settings file`):
+**Zed** (settings file)
 
 ```json
 {
   "context_servers": {
-    "az-jobs": {
-      "command": "npx",
-      "args": ["-y", "az-jobs-mcp"]
+    "az-jobs": { "command": "npx", "args": ["-y", "az-jobs-mcp"] }
+  }
+}
+```
+
+**opencode** (`opencode.json`)
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "az-jobs": { "type": "local", "command": ["npx", "-y", "az-jobs-mcp"] }
     }
   }
 }
 ```
 
-### Continue
-
-Add this to `config.yaml`:
+**Continue** (`config.yaml`)
 
 ```yaml
 mcpServers:
   - name: az-jobs
-    type: stdio
     command: npx
     args: ['-y', 'az-jobs-mcp']
 ```
 
-### opencode
-
-Add this to `opencode.json`:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "servers": {
-      "az-jobs": {
-        "type": "local",
-        "command": ["npx", "-y", "az-jobs-mcp"]
-      }
-    }
-  }
-}
-```
-
-### Goose
-
-Add this to `~/.config/goose/config.yaml`:
+**Goose** (`~/.config/goose/config.yaml`)
 
 ```yaml
 extensions:
@@ -174,25 +99,9 @@ extensions:
     cmd: npx
     args: ['-y', 'az-jobs-mcp']
     enabled: true
-    timeout: 300
 ```
 
-### JSON config apps
-
-Add the `mcpServers` JSON above to this file:
-
-| App                    | File                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------------- |
-| Claude Desktop         | Settings → Developer → Edit Config (`claude_desktop_config.json`)                   |
-| Cursor                 | `~/.cursor/mcp.json`                                                                |
-| Windsurf               | `~/.codeium/windsurf/mcp_config.json`                                               |
-| JetBrains AI Assistant | Settings → Tools → AI Assistant → Model Context Protocol → Add, then paste the JSON |
-| Kiro                   | `~/.kiro/settings/mcp.json`                                                         |
-| Amazon Q Developer CLI | `~/.aws/amazonq/mcp.json`                                                           |
-| Cline                  | MCP Servers → Configure → `cline_mcp_settings.json`                                 |
-| Roo Code               | MCP Servers → Edit Global MCP (`mcp_settings.json`)                                 |
-| LM Studio              | Program → Install → Edit `mcp.json`                                                 |
-| Warp                   | Settings → AI → MCP Servers → Add, then paste the JSON                              |
+</details>
 
 ## Tools
 
