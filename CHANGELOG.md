@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 2026-12-20
+
+- Publish from GitHub Actions with npm trusted publishing.
+- List the server in the official MCP Registry.
+
 ## 0.4.0 - 2026-12-20
 
 - Add Glorri (`jobs.glorri.az`): `glorri_search_jobs` and `glorri_get_job`.
