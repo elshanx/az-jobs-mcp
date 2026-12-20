@@ -1,0 +1,57 @@
+{
+  "name": "az-jobs-mcp",
+  "version": "0.4.0",
+  "description": "MCP server for Azerbaijan job boards: search jobs, internships and companies on jobsearch.az and Glorri",
+  "keywords": [
+    "azerbaijan",
+    "claude",
+    "glorri",
+    "job-search",
+    "jobs",
+    "jobsearch.az",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol"
+  ],
+  "homepage": "https://github.com/elshanx/az-jobs-mcp#readme",
+  "bugs": "https://github.com/elshanx/az-jobs-mcp/issues",
+  "license": "MIT",
+  "author": "Elshan Alkhabaz (https://github.com/elshanx)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elshanx/az-jobs-mcp.git"
+  },
+  "bin": {
+    "az-jobs-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "pnpm build",
+    "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "inspect": "npx @modelcontextprotocol/inspector node src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "mcpName": "io.github.elshanx/az-jobs-mcp"
+}

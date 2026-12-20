@@ -1,0 +1,48 @@
+import type { McpServer } from '@modelcontextprotocol/server';
+import * as z from 'zod/v4';
+import { annotations, safely } from '../shared.ts';
+import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES, type Lang } from './api.ts';
+
+const lang = z.enum(['az', 'en', 'ru']).default('en').describe('Language of labels and page text');
+
+export function registerGlorri(server: McpServer): void {
+  server.registerTool(
+    'glorri_search_jobs',
+    {
+      description:
+        'Search jobs and internships on jobs.glorri.az (Azerbaijan hiring platform used by many large employers). Up to 18 results per call, newest first.',
+      inputSchema: z.object({
+        query: z.string().optional().describe('Free-text search, e.g. "java developer"'),
+        type: z
+          .enum(TYPES)
+          .optional()
+          .describe('Employment type: fullTime, partTime, intern (internship), scholar (scholarship)...'),
+        category: z.enum(CATEGORIES).optional().describe('Job category. IT is science-technology-engineering'),
+        level: z.enum(LEVELS).optional().describe('Career level'),
+        city: z.string().optional().describe('City name in Azerbaijani, e.g. "Bakı", "Gəncə", "Sumqayıt"'),
+        with_salary: z.boolean().optional().describe('Only jobs that show a salary'),
+        sort: z.enum(SORTS).optional().describe('-date newest first (default), date oldest first, alphabet, -alphabet'),
+        offset: z.number().int().nonnegative().optional().describe('Use next_offset from the previous result'),
+        lang,
+      }),
+      annotations,
+    },
+    safely(searchJobs),
+  );
+
+  server.registerTool(
+    'glorri_get_job',
+    {
+      description: 'Get the full text of one Glorri job: description, duties, requirements, deadline and category.',
+      inputSchema: z.object({
+        slug: z
+          .string()
+          .min(1)
+          .describe('Slug from glorri_search_jobs, e.g. "barkodelectronics-anbar-xidmet-iscisi-2948315"'),
+        lang,
+      }),
+      annotations,
+    },
+    safely(({ slug, lang }: { slug: string; lang: Lang }) => getJob(slug, lang)),
+  );
+}

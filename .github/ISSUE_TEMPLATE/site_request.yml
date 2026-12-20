@@ -1,0 +1,22 @@
+name: Add a job site
+description: Ask for support of another job board in Azerbaijan
+labels: [new site]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Site URL
+      placeholder: https://boss.az
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this site
+      description: What kind of jobs does it have that the other sites do not?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I can open a pull request for this site

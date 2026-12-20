@@ -1,0 +1,35 @@
+name: Bug report
+description: A tool returns an error or wrong data
+labels: [bug]
+body:
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [jobsearch.az, Glorri, Both]
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and arguments
+      placeholder: 'glorri_search_jobs { "query": "react", "city": "Bakı" }'
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Paste the error or the wrong output, and say what you expected.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and version
+      placeholder: Claude Code 2.x, Claude Desktop, Cursor, VS Code...
+  - type: input
+    id: version
+    attributes:
+      label: az-jobs-mcp version
+      placeholder: 0.4.0

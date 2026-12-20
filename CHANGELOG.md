@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.4.0 - 2026-12-20
+
+- Add Glorri (`jobs.glorri.az`): `glorri_search_jobs` and `glorri_get_job`.
+- Rename the project to `az-jobs-mcp`. Every tool name now starts with its site, for example `jobsearch_az_search_jobs`.
+- Publish to npm: run with `npx az-jobs-mcp`.
+
+## 0.3.0 - 2026-12-20
+
+- Move to the new jobsearch.az API after the site moved from Nuxt to Next.js.
+- Add filters for position level, posted date, salary range, sort order and company.
+
+## 0.2.0
+
+- Add categories, industries, companies, regions, internship programs and trainings.
+
+## 0.1.0
+
+- First version: search and read jobsearch.az listings.

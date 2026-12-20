@@ -1,0 +1,140 @@
+import { htmlToText } from '../shared.ts';
+
+export type Lang = 'az' | 'en' | 'ru';
+
+const SITE = 'https://jobs.glorri.az';
+const CITIES = 'https://api.glorri.az/common-service/v1/cities?country=AZ&limit=500';
+const PAGE_SIZE = 18;
+
+export const TYPES = [
+  'fullTime',
+  'partTime',
+  'intern',
+  'freelancer',
+  'shift',
+  'permanent',
+  'season',
+  'tempora',
+  'volunter',
+  'commi',
+  'scholar',
+] as const;
+export const CATEGORIES = [
+  'science-technology-engineering',
+  'finance-business-admin',
+  'sales-customer-services',
+  'marketing-pr',
+  'logistics-transportation',
+  'construction-real-estate',
+  'design-arts-creative',
+  'education',
+  'healthcare-services',
+  'industry-agriculture',
+  'insu_and_lis',
+  'legal-services',
+  'restaurant-tourism-accomodation',
+  'services',
+  'social-services',
+  'other-vacancies',
+  'oother',
+] as const;
+export const LEVELS = [
+  'student',
+  'graduate',
+  'entry',
+  'mid',
+  'prof',
+  'supervisor',
+  'associate',
+  'executive',
+  'seniorExecutive',
+  'other',
+] as const;
+export const SORTS = ['-date', 'date', 'alphabet', '-alphabet'] as const;
+
+export interface SearchParams {
+  query?: string;
+  type?: (typeof TYPES)[number];
+  category?: (typeof CATEGORIES)[number];
+  level?: (typeof LEVELS)[number];
+  city?: string;
+  with_salary?: boolean;
+  sort?: (typeof SORTS)[number];
+  offset?: number;
+  lang: Lang;
+}
+
+interface Job {
+  title: string;
+  slug: string;
+  postedDate: string;
+  isRemote: boolean;
+  jobFunction: string;
+  careerLevel: string;
+  location: string;
+  type: string;
+  isProAd: boolean;
+  company: { slug: string; name: string };
+}
+
+const pagePath = (lang: Lang, path: string) => `${SITE}${lang === 'az' ? '' : `/${lang}`}${path}`;
+
+async function getJson<T>(url: string | URL, lang: Lang): Promise<T> {
+  const res = await fetch(url, { headers: { Accept: 'application/json', 'Accept-Language': lang } });
+  if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
+  return (await res.json()) as T;
+}
+
+async function cityId(name: string, lang: Lang): Promise<string> {
+  const cities = await getJson<{ id: string; name: string }[]>(CITIES, lang);
+  const wanted = name.trim().toLocaleLowerCase('az');
+  const city = cities.find((c) => c.name.toLocaleLowerCase('az') === wanted);
+  if (!city) throw new Error(`Unknown city "${name}". Known: ${cities.map((c) => c.name).join(', ')}`);
+  return city.id;
+}
+
+export async function searchQuery(params: SearchParams): Promise<URLSearchParams> {
+  const query = new URLSearchParams({ offset: String(params.offset ?? 0), limit: String(PAGE_SIZE) });
+  if (params.query?.trim()) query.set('keyword', params.query.trim());
+  if (params.type) query.append('types[]', params.type);
+  if (params.category) query.append('jobFunctions[]', params.category);
+  if (params.level) query.append('careerLevels[]', params.level);
+  if (params.city) query.set('cityId', await cityId(params.city, params.lang));
+  if (params.with_salary) query.set('salaried', 'true');
+  if (params.sort) query.set('sort', params.sort);
+  return query;
+}
+
+export async function searchJobs(params: SearchParams) {
+  const url = new URL(`${SITE}/api/jobs/public?${await searchQuery(params)}`);
+  const { entities, totalCount } = await getJson<{ entities: Job[]; totalCount: number }>(url, params.lang);
+  const jobs = entities.filter((job) => !job.isProAd);
+  const nextOffset = (params.offset ?? 0) + jobs.length;
+  return {
+    total: totalCount,
+    jobs: jobs.map((job) => ({
+      title: job.title,
+      slug: job.slug,
+      company: job.company.name,
+      location: job.location,
+      remote: job.isRemote,
+      type: job.type,
+      category: job.jobFunction,
+      level: job.careerLevel || null,
+      posted: job.postedDate.slice(0, 10),
+      url: pagePath(params.lang, `/vacancies/${job.company.slug}/${job.slug}`),
+    })),
+    next_offset: jobs.length > 0 && nextOffset < totalCount ? nextOffset : null,
+  };
+}
+
+export async function getJob(slug: string, lang: Lang) {
+  const url = pagePath(lang, `/vacancies/job/${encodeURIComponent(slug)}`);
+  const res = await fetch(url, { headers: { 'Accept-Language': lang } });
+  if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
+  const html = (await res.text()).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
+  const start = html.indexOf('<h1');
+  const end = html.indexOf('<div class="bg-tertiary', start);
+  if (start < 0) throw new Error('glorri.az changed its job page layout');
+  return { url, details: htmlToText(html.slice(start, end < 0 ? undefined : end)) };
+}

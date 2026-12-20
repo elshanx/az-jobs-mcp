@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest a new tool, filter or change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to do
+      description: Describe the task, for example "find remote jobs that show a salary".
+    validations:
+      required: true
