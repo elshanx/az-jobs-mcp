@@ -64,7 +64,7 @@ export interface SearchParams {
   lang: Lang;
 }
 
-interface Job {
+export interface Job {
   title: string;
   slug: string;
   postedDate: string;
@@ -85,13 +85,15 @@ async function getJson<T>(url: string | URL, lang: Lang): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function cityId(name: string, lang: Lang): Promise<string> {
-  const cities = await getJson<{ id: string; name: string }[]>(CITIES, lang);
+export function findCityId(cities: { id: string; name: string }[], name: string): string {
   const wanted = name.trim().toLocaleLowerCase('az');
   const city = cities.find((c) => c.name.toLocaleLowerCase('az') === wanted);
   if (!city) throw new Error(`Unknown city "${name}". Known: ${cities.map((c) => c.name).join(', ')}`);
   return city.id;
 }
+
+const cityId = async (name: string, lang: Lang) =>
+  findCityId(await getJson<{ id: string; name: string }[]>(CITIES, lang), name);
 
 export async function searchQuery(params: SearchParams): Promise<URLSearchParams> {
   const query = new URLSearchParams({ offset: String(params.offset ?? 0), limit: String(PAGE_SIZE) });
@@ -105,11 +107,9 @@ export async function searchQuery(params: SearchParams): Promise<URLSearchParams
   return query;
 }
 
-export async function searchJobs(params: SearchParams) {
-  const url = new URL(`${SITE}/api/jobs/public?${await searchQuery(params)}`);
-  const { entities, totalCount } = await getJson<{ entities: Job[]; totalCount: number }>(url, params.lang);
+export function jobPage(entities: Job[], totalCount: number, offset: number, lang: Lang) {
   const jobs = entities.filter((job) => !job.isProAd);
-  const nextOffset = (params.offset ?? 0) + jobs.length;
+  const nextOffset = offset + jobs.length;
   return {
     total: totalCount,
     jobs: jobs.map((job) => ({
@@ -123,19 +123,29 @@ export async function searchJobs(params: SearchParams) {
       category: job.jobFunction,
       level: job.careerLevel || null,
       posted: job.postedDate.slice(0, 10),
-      url: pagePath(params.lang, `/vacancies/${job.company.slug}/${job.slug}`),
+      url: pagePath(lang, `/vacancies/${job.company.slug}/${job.slug}`),
     })),
     next_offset: jobs.length > 0 && nextOffset < totalCount ? nextOffset : null,
   };
+}
+
+export async function searchJobs(params: SearchParams) {
+  const url = new URL(`${SITE}/api/jobs/public?${await searchQuery(params)}`);
+  const { entities, totalCount } = await getJson<{ entities: Job[]; totalCount: number }>(url, params.lang);
+  return jobPage(entities, totalCount, params.offset ?? 0, params.lang);
+}
+
+export function jobText(page: string): string {
+  const html = page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
+  const start = html.indexOf('<h1');
+  if (start < 0) throw new Error('glorri.az changed its job page layout');
+  const end = html.indexOf('<div class="bg-tertiary', start);
+  return htmlToText(html.slice(start, end < 0 ? undefined : end));
 }
 
 export async function getJob(company: string, slug: string, lang: Lang) {
   const url = pagePath(lang, `/vacancies/${encodeURIComponent(company)}/${encodeURIComponent(slug)}`);
   const res = await fetch(url, { headers: { 'Accept-Language': lang } });
   if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
-  const html = (await res.text()).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
-  const start = html.indexOf('<h1');
-  const end = html.indexOf('<div class="bg-tertiary', start);
-  if (start < 0) throw new Error('glorri.az changed its job page layout');
-  return { url, details: htmlToText(html.slice(start, end < 0 ? undefined : end)) };
+  return { url, details: jobText(await res.text()) };
 }

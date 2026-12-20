@@ -35,7 +35,7 @@ export interface JobItem {
   view_count: number;
 }
 
-interface JobDetail extends JobItem {
+export interface JobDetail extends JobItem {
   description: string | null;
   category: { title: string } | null;
   link: string | null;
@@ -81,19 +81,18 @@ export const searchQuery = (params: SearchParams): Query => ({
 export const searchJobs = async (params: SearchParams) =>
   jobPage(await getData<Paged<JobItem>>('vacancies', params.lang, searchQuery(params)));
 
-export async function getJob(slug: string, lang: Lang) {
-  const { vacancy, similar_vacancies } = await getData<{ vacancy: JobDetail; similar_vacancies: JobItem[] }>(
-    `vacancies/${encodeURIComponent(slug)}`,
-    lang,
+export const jobDetail = ({ vacancy, similar_vacancies }: { vacancy: JobDetail; similar_vacancies: JobItem[] }) => ({
+  ...summarizeJob(vacancy),
+  category: vacancy.category?.title ?? null,
+  deadline: vacancy.end_date,
+  apply_link: vacancy.link,
+  email: vacancy.email,
+  phone: vacancy.phone,
+  description: htmlToText(vacancy.description ?? ''),
+  similar_jobs: similar_vacancies.map(summarizeJob),
+});
+
+export const getJob = async (slug: string, lang: Lang) =>
+  jobDetail(
+    await getData<{ vacancy: JobDetail; similar_vacancies: JobItem[] }>(`vacancies/${encodeURIComponent(slug)}`, lang),
   );
-  return {
-    ...summarizeJob(vacancy),
-    category: vacancy.category?.title ?? null,
-    deadline: vacancy.end_date,
-    apply_link: vacancy.link,
-    email: vacancy.email,
-    phone: vacancy.phone,
-    description: htmlToText(vacancy.description ?? ''),
-    similar_jobs: similar_vacancies.map(summarizeJob),
-  };
-}
