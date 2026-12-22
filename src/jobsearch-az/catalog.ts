@@ -26,7 +26,7 @@ interface CompanyDetail extends Option {
   industry: Option[];
   description: string | null;
   address: string | null;
-  web: string[] | null;
+  web: { url: string; title: string }[] | null;
   phone: string[] | null;
   email: string | null;
 }
@@ -74,20 +74,21 @@ export async function searchCompanies(lang: Lang, query?: string, page?: number)
   };
 }
 
+export const companyProfile = (company: CompanyDetail, slug: string) => ({
+  id: company.id,
+  name: company.title,
+  open_jobs: company.vacancy_count,
+  industries: company.industry.map((industry) => industry.title),
+  about: htmlToText(company.description ?? ''),
+  address: company.address,
+  phones: nonEmpty(company.phone ?? []),
+  emails: nonEmpty([company.email]),
+  websites: nonEmpty(company.web?.map((site) => site.url)),
+  url: `${SITE}/companies/${slug}`,
+});
+
 export async function getCompany(slug: string, lang: Lang, page?: number) {
   const company = await getData<CompanyDetail>(`companies/${encodeURIComponent(slug)}`, lang);
   const jobs = await getData<Paged<JobItem>>('vacancies', lang, { company_id: company.id, page });
-  return {
-    id: company.id,
-    name: company.title,
-    open_jobs: company.vacancy_count,
-    industries: company.industry.map((industry) => industry.title),
-    about: htmlToText(company.description ?? ''),
-    address: company.address,
-    phones: nonEmpty(company.phone ?? []),
-    emails: nonEmpty([company.email]),
-    websites: nonEmpty(company.web ?? []),
-    url: `${SITE}/companies/${slug}`,
-    ...jobPage(jobs),
-  };
+  return { ...companyProfile(company, slug), ...jobPage(jobs) };
 }
