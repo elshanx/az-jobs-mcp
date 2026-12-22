@@ -97,16 +97,33 @@ describe('jobPage', () => {
     strictEqual(jobPage([job()], 1, 0, 'az').jobs[0]?.url.startsWith('https://jobs.glorri.az/vacancies/'), true);
   });
 
-  test('gives the next offset while more jobs are left', () => {
-    strictEqual(jobPage([job(), job()], 50, 18, 'en').next_offset, 20);
+  const fullPage = (ads: number) => Array.from({ length: 18 }, (_, index) => job({ isProAd: index < ads }));
+
+  test('counts Pro ads in the next offset', () => {
+    const page = jobPage(fullPage(3), 52, 0, 'en');
+
+    strictEqual(page.jobs.length, 15);
+    strictEqual(page.next_offset, 18);
   });
 
-  test('gives no next offset on the last page', () => {
-    strictEqual(jobPage([job(), job()], 20, 18, 'en').next_offset, null);
+  test('continues past the total, which leaves out Pro ads', () => {
+    strictEqual(jobPage(fullPage(0), 52, 36, 'en').next_offset, 54);
   });
 
-  test('gives no next offset when the page has only Pro ads', () => {
-    strictEqual(jobPage([job({ isProAd: true })], 50, 18, 'en').next_offset, null);
+  test('continues after a full page of Pro ads', () => {
+    strictEqual(jobPage(fullPage(18), 50, 0, 'en').next_offset, 18);
+  });
+
+  test('gives no next offset on a short page', () => {
+    strictEqual(jobPage([job()], 52, 54, 'en').next_offset, null);
+  });
+
+  test('gives no next offset when only Pro ads match', () => {
+    strictEqual(jobPage([job({ isProAd: true })], 0, 0, 'en').next_offset, null);
+  });
+
+  test('gives no next offset on an empty page', () => {
+    strictEqual(jobPage([], 36, 36, 'en').next_offset, null);
   });
 });
 

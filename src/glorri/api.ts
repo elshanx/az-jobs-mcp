@@ -109,7 +109,6 @@ export async function searchQuery(params: SearchParams): Promise<URLSearchParams
 
 export function jobPage(entities: Job[], totalCount: number, offset: number, lang: Lang) {
   const jobs = entities.filter((job) => !job.isProAd);
-  const nextOffset = offset + jobs.length;
   return {
     total: totalCount,
     jobs: jobs.map((job) => ({
@@ -125,7 +124,7 @@ export function jobPage(entities: Job[], totalCount: number, offset: number, lan
       posted: job.postedDate.slice(0, 10),
       url: pagePath(lang, `/vacancies/${job.company.slug}/${job.slug}`),
     })),
-    next_offset: jobs.length > 0 && nextOffset < totalCount ? nextOffset : null,
+    next_offset: entities.length < PAGE_SIZE ? null : offset + entities.length,
   };
 }
 
