@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3 - 2026-12-23
+
+- Fix `jobsearch_az_get_company`, which failed for every company with a website.
+- Stop a request after 15 seconds when a site does not answer.
+- Accept common English city names in `glorri_search_jobs`, for example Baku and Ganja.
+- Tell the assistant to copy slugs exactly, because jobsearch.az reads only the number at the end.
+
 ## 0.4.2 - 2026-12-22
 
 - Fix `glorri_search_jobs` paging: `next_offset` now counts Pro ads, so jobs do not repeat and the last jobs are not lost.

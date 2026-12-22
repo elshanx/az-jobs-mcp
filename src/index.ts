@@ -5,7 +5,7 @@ import { registerGlorri } from './glorri/tools.ts';
 import { registerJobsearchAz } from './jobsearch-az/tools.ts';
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: 'az-jobs', version: '0.4.2' });
+  const server = new McpServer({ name: 'az-jobs', version: '0.4.3' });
   registerJobsearchAz(server);
   registerGlorri(server);
   return server;
