@@ -12,7 +12,12 @@ export function registerGlorri(server: McpServer): void {
       description:
         'Search jobs and internships on jobs.glorri.az (Azerbaijan hiring platform used by many large employers). Up to 18 results per call, newest first.',
       inputSchema: z.object({
-        query: z.string().optional().describe('Free-text search, e.g. "java developer"'),
+        query: z
+          .string()
+          .optional()
+          .describe(
+            'Matches the exact text in job titles and company names, not descriptions, e.g. "java". A total of 0 does not prove there are no such jobs: use one word, try other spellings (front-end, frontend) or browse a category',
+          ),
         type: z
           .enum(TYPES)
           .optional()

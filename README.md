@@ -148,6 +148,7 @@ The sites have no public API documentation. The server calls the same JSON endpo
 
 - The APIs are not documented. If a site changes, a tool can stop working. This happened once already: in December 2026 jobsearch.az moved from Nuxt to Next.js and replaced its whole API. Please [open an issue](https://github.com/elshanx/az-jobs-mcp/issues/new/choose) when a tool breaks.
 - A new Glorri page layout can break `glorri_get_job`.
+- Glorri search matches the exact text in job titles and company names, not descriptions. `front-end` and `frontend` give different results, so try other spellings or browse a category.
 - Job titles and descriptions are written by employers. Treat them as untrusted text, the same as any web page.
 - There are no account actions (apply, favorites, subscriptions), because they need a signed-in user.
 
