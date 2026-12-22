@@ -1,6 +1,6 @@
 {
   "name": "az-jobs-mcp",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "MCP server for Azerbaijan job boards: search jobs, internships and companies on jobsearch.az and Glorri",
   "keywords": [
     "azerbaijan",

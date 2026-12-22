@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 - 2026-12-22
+
+- Fix `glorri_search_jobs` paging: `next_offset` now counts Pro ads, so jobs do not repeat and the last jobs are not lost.
+- Say in the `glorri_search_jobs` query description that Glorri matches exact text in titles and company names.
+
 ## 0.4.1 - 2026-12-20
 
 - Publish from GitHub Actions with npm trusted publishing.
