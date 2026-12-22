@@ -1,4 +1,5 @@
-import { htmlToText } from '../shared.ts';
+import { htmlToText, request } from '../shared.ts';
+import { findCityId } from './cities.ts';
 
 export type Lang = 'az' | 'en' | 'ru';
 
@@ -80,16 +81,9 @@ export interface Job {
 const pagePath = (lang: Lang, path: string) => `${SITE}${lang === 'az' ? '' : `/${lang}`}${path}`;
 
 async function getJson<T>(url: string | URL, lang: Lang): Promise<T> {
-  const res = await fetch(url, { headers: { Accept: 'application/json', 'Accept-Language': lang } });
+  const res = await request(url, { Accept: 'application/json', 'Accept-Language': lang });
   if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
   return (await res.json()) as T;
-}
-
-export function findCityId(cities: { id: string; name: string }[], name: string): string {
-  const wanted = name.trim().toLocaleLowerCase('az');
-  const city = cities.find((c) => c.name.toLocaleLowerCase('az') === wanted);
-  if (!city) throw new Error(`Unknown city "${name}". Known: ${cities.map((c) => c.name).join(', ')}`);
-  return city.id;
 }
 
 const cityId = async (name: string, lang: Lang) =>
@@ -144,7 +138,7 @@ export function jobText(page: string): string {
 
 export async function getJob(company: string, slug: string, lang: Lang) {
   const url = pagePath(lang, `/vacancies/${encodeURIComponent(company)}/${encodeURIComponent(slug)}`);
-  const res = await fetch(url, { headers: { 'Accept-Language': lang } });
+  const res = await request(url, { 'Accept-Language': lang });
   if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
   return { url, details: jobText(await res.text()) };
 }

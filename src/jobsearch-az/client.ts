@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { request } from '../shared.ts';
 
 export type Lang = 'az' | 'en' | 'ru';
 
@@ -24,8 +25,10 @@ export async function getData<T>(path: string, lang: Lang, query: Query = {}): P
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined && value !== '') url.searchParams.set(key, String(value));
   }
-  const res = await fetch(url, {
-    headers: { Accept: 'application/json', 'X-Guest-Token': guestToken, 'X-Accept-Language': lang },
+  const res = await request(url, {
+    Accept: 'application/json',
+    'X-Guest-Token': guestToken,
+    'X-Accept-Language': lang,
   });
   const body = (await res.json().catch(() => ({}))) as Envelope<T>;
   if (!res.ok || body.data === undefined) {

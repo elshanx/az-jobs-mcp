@@ -1,7 +1,7 @@
 import { deepStrictEqual, strictEqual, throws } from 'node:assert';
 import { describe, test } from 'node:test';
 import { slug } from '../shared.ts';
-import { findCityId, type Job, jobPage, jobText, searchQuery } from './api.ts';
+import { type Job, jobPage, jobText, searchQuery } from './api.ts';
 
 const job = (overrides: Partial<Job> = {}): Job => ({
   title: 'Java backend developer (Senior)',
@@ -41,25 +41,6 @@ describe('searchQuery', () => {
 
     strictEqual(query.has('keyword'), false);
     strictEqual(query.has('salaried'), false);
-  });
-});
-
-describe('findCityId', () => {
-  const cities = [
-    { id: 'baku-id', name: 'Bakı' },
-    { id: 'ganja-id', name: 'Gəncə' },
-  ];
-
-  test('finds a city by its Azerbaijani name', () => {
-    strictEqual(findCityId(cities, 'Gəncə'), 'ganja-id');
-  });
-
-  test('ignores case and spaces around the name', () => {
-    strictEqual(findCityId(cities, '  BAKI '), 'baku-id');
-  });
-
-  test('lists the known cities when the name is unknown', () => {
-    throws(() => findCityId(cities, 'Paris'), /Unknown city "Paris"\. Known: Bakı, Gəncə/);
   });
 });
 

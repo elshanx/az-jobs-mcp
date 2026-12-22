@@ -4,7 +4,10 @@ export const slug = (example: string) =>
   z
     .string()
     .regex(/^[\w-]+$/, 'Use a slug from a search result: letters, digits, - and _ only')
-    .describe(`Slug from a search result, e.g. "${example}"`);
+    .describe(`Slug copied exactly from a search result (a changed slug can open a different page), e.g. "${example}"`);
+
+export const request = (url: string | URL, headers: Record<string, string>, timeout = 15_000) =>
+  fetch(url, { headers, signal: AbortSignal.timeout(timeout) });
 
 export const annotations = { readOnlyHint: true, openWorldHint: true };
 

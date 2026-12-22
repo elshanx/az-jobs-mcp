@@ -24,7 +24,7 @@ export function registerGlorri(server: McpServer): void {
           .describe('Employment type: fullTime, partTime, intern (internship), scholar (scholarship)...'),
         category: z.enum(CATEGORIES).optional().describe('Job category. IT is science-technology-engineering'),
         level: z.enum(LEVELS).optional().describe('Career level'),
-        city: z.string().optional().describe('City name in Azerbaijani, e.g. "Bakı", "Gəncə", "Sumqayıt"'),
+        city: z.string().optional().describe('City in Azerbaijan, e.g. "Bakı" or "Baku", "Gəncə" or "Ganja"'),
         with_salary: z.boolean().optional().describe('Only jobs that show a salary'),
         sort: z.enum(SORTS).optional().describe('-date newest first (default), date oldest first, alphabet, -alphabet'),
         offset: z.number().int().nonnegative().optional().describe('Use next_offset from the previous result'),
