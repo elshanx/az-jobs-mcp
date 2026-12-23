@@ -3,6 +3,11 @@
 ## Unreleased
 
 - Add Staffy (`staffy.az`): `staffy_search_jobs` and `staffy_get_job`.
+- When `glorri_search_jobs` or `jobsearch_az_search_jobs` finds fewer than 5 jobs, also return `related` jobs found by other spellings, translations and broader words.
+- Reject unknown inputs instead of ignoring them.
+- Report an error, not an empty list, when a site shows a page or answer that the server cannot read.
+- Name the site in network and timeout errors.
+- Reject a Glorri page that has no job description.
 
 ## 0.4.3 - 2026-12-23
 

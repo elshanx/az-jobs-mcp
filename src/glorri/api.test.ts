@@ -121,7 +121,11 @@ describe('jobText', () => {
   });
 
   test('keeps the rest of the page when there is no similar jobs block', () => {
-    strictEqual(jobText('<h1>Title</h1><p>Body</p>'), 'Title\nBody');
+    strictEqual(jobText('<h1>Title</h1><p class="description-html">Body</p>'), 'Title\nBody');
+  });
+
+  test('rejects a page that has a title but no job description', () => {
+    throws(() => jobText('<h1>Maintenance</h1>'), /changed its job page layout/);
   });
 
   test('fails clearly when the page has no title', () => {

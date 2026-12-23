@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { request, type Lang } from '../shared.ts';
+import { request, unreadable, type Lang } from '../shared.ts';
 
 export type { Lang };
 
@@ -30,10 +30,9 @@ export async function getData<T>(path: string, lang: Lang, query: Query = {}): P
     'X-Guest-Token': guestToken,
     'X-Accept-Language': lang,
   });
-  const body = (await res.json().catch(() => ({}))) as Envelope<T>;
-  if (!res.ok || body.data === undefined) {
-    throw new Error(`jobsearch.az returned HTTP ${res.status}${body.message ? `: ${body.message}` : ''}`);
-  }
+  const body = (await res.json().catch(() => null)) as Envelope<T> | null;
+  if (!res.ok) throw new Error(`jobsearch.az returned HTTP ${res.status}${body?.message ? `: ${body.message}` : ''}`);
+  if (body?.data === undefined) throw new Error(unreadable('jobsearch.az'));
   return body.data;
 }
 

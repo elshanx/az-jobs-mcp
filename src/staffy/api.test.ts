@@ -7,9 +7,12 @@ const card = (salary: string) =>
   '<p class="d">Sis &amp; Co</p><div><span class="inline-flex h-6">New</span><span class="rounded-xs bg">Baku</span></div>' +
   `<p class="e">${salary}</p><p class="f">Today · Deadline January 22, 2027</p></article>`;
 
-const paid = card(
-  '600–800 ₼<!-- --> <span class="g">/mo</span><span class="h"><span></span> <span class="sr-only">Low</span></span>',
-);
+const form = '<form id="list-form"></form>';
+const paid =
+  form +
+  card(
+    '600–800 ₼<!-- --> <span class="g">/mo</span><span class="h"><span></span> <span class="sr-only">Low</span></span>',
+  );
 const next = '<a href="/en/jobs/technology?page=2">2</a>';
 
 describe('listPath', () => {
@@ -36,7 +39,7 @@ describe('jobList', () => {
   });
 
   test('keeps a salary that has no amount', () => {
-    strictEqual(jobList(card('Salary negotiable'), { lang: 'en' }).jobs[0]?.salary, 'Salary negotiable');
+    strictEqual(jobList(form + card('Salary negotiable'), { lang: 'en' }).jobs[0]?.salary, 'Salary negotiable');
   });
 
   test('gives the next page when the page links to it', () => {
@@ -54,8 +57,12 @@ describe('jobList', () => {
     });
   });
 
+  test('rejects a page that is not a job list instead of reporting no jobs', () => {
+    throws(() => jobList('<h1>Maintenance</h1>', { lang: 'en' }), /does not mean there are no jobs/);
+  });
+
   test('fails clearly when a card has no job link', () => {
-    throws(() => jobList('<article><h3>x</h3></article>', { lang: 'en' }), /changed its job list layout/);
+    throws(() => jobList(form + '<article><h3>x</h3></article>', { lang: 'en' }), /changed its job list layout/);
   });
 });
 

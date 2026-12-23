@@ -1,4 +1,4 @@
-import { htmlToText, request, type Lang } from '../shared.ts';
+import { htmlToText, request, unreadable, type Lang } from '../shared.ts';
 
 const SITE = 'https://staffy.az';
 const AGENT = 'az-jobs-mcp (+https://github.com/elshanx/az-jobs-mcp)';
@@ -56,6 +56,7 @@ function card(article: string, lang: Lang) {
 }
 
 export function jobList(html: string, params: SearchParams) {
+  if (!html.includes('id="list-form"')) throw new Error(unreadable('staffy.az'));
   const page = params.page ?? 1;
   const path = listPath(params);
   const pastTheEnd = page > 1 && !html.includes(`${SITE}${path}?page=${page}"`);
