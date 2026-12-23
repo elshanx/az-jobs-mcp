@@ -7,7 +7,7 @@ import { registerSmartjob } from './smartjob/tools.ts';
 import { registerStaffy } from './staffy/tools.ts';
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: 'az-jobs', version: '0.4.3' });
+  const server = new McpServer({ name: 'az-jobs', version: '0.5.0' });
   registerJobsearchAz(server);
   registerGlorri(server);
   registerStaffy(server);

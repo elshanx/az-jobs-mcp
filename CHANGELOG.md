@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 - 2026-12-23
 
 - Add Staffy (`staffy.az`): `staffy_search_jobs` and `staffy_get_job`.
 - Add SmartJob (`smartjob.az`): `smartjob_search_jobs` and `smartjob_get_job`.
