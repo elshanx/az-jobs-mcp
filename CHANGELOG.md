@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add Staffy (`staffy.az`): `staffy_search_jobs` and `staffy_get_job`.
+
 ## 0.4.3 - 2026-12-23
 
 - Fix `jobsearch_az_get_company`, which failed for every company with a website.

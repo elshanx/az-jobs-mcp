@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.elshanx/az-jobs-mcp",
   "title": "Azerbaijan Jobs",
-  "description": "Search jobs, internships and companies on Azerbaijan job boards: jobsearch.az and Glorri",
+  "description": "Search jobs on Azerbaijan job boards: jobsearch.az, Glorri and Staffy",
   "repository": {
     "url": "https://github.com/elshanx/az-jobs-mcp",
     "source": "github"

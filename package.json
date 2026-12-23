@@ -1,7 +1,7 @@
 {
   "name": "az-jobs-mcp",
   "version": "0.4.3",
-  "description": "MCP server for Azerbaijan job boards: search jobs, internships and companies on jobsearch.az and Glorri",
+  "description": "MCP server for Azerbaijan job boards: search jobs, internships and companies on jobsearch.az, Glorri and Staffy",
   "keywords": [
     "azerbaijan",
     "claude",
@@ -11,7 +11,8 @@
     "jobsearch.az",
     "mcp",
     "mcp-server",
-    "model-context-protocol"
+    "model-context-protocol",
+    "staffy"
   ],
   "homepage": "https://github.com/elshanx/az-jobs-mcp#readme",
   "bugs": "https://github.com/elshanx/az-jobs-mcp/issues",
