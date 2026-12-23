@@ -1,4 +1,6 @@
 import { withRelated } from '../related.ts';
+import { onlyStack } from '../stack-search.ts';
+import { findStack } from '../stack.ts';
 import { htmlToText } from '../shared.ts';
 import { getData, SITE, type Lang, type Paged, type Query } from './client.ts';
 
@@ -84,8 +86,15 @@ const search = async (params: SearchParams) =>
 
 export async function searchJobs(params: SearchParams) {
   const page = await search(params);
-  if (!params.query?.trim() || (params.page ?? 1) > 1) return page;
-  return withRelated(page, params.query, async (query) => (await search({ ...params, query })).jobs);
+  if (!params.query?.trim()) return page;
+  const firstPage = (params.page ?? 1) === 1;
+  const searchFor = async (query: string) => (await search({ ...params, query })).jobs;
+  const stack = findStack(params.query);
+  if (stack) {
+    const read = async (job: { slug: string }) => (await getJob(job.slug, params.lang)).description;
+    return onlyStack(page, stack, firstPage, { search: searchFor, read, titlesOnly: false });
+  }
+  return firstPage ? withRelated(page, params.query, searchFor) : page;
 }
 
 export const jobDetail = ({ vacancy, similar_vacancies }: { vacancy: JobDetail; similar_vacancies: JobItem[] }) => ({

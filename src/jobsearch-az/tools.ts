@@ -16,7 +16,12 @@ export function registerJobsearchAz(server: McpServer): void {
       description:
         'Search jobs, internship programs, trainings, scholarships and tenders on jobsearch.az (Azerbaijan). 50 results per page, VIP and newest first. Each filter takes one id: get region, job type, level, date, salary and sort ids from jobsearch_az_list_filters, category ids from jobsearch_az_list_categories, industry ids from jobsearch_az_list_industries, company ids from jobsearch_az_search_companies.',
       inputSchema: input({
-        query: z.string().optional().describe('Free-text search, e.g. "react developer"'),
+        query: z
+          .string()
+          .optional()
+          .describe(
+            'Free-text search, e.g. "mühasib". For a stack (frontend, backend, react, java...) the result has only jobs of that stack, and `not_checked` lists jobs the server could not read',
+          ),
         type: z.enum(listingTypes).optional().describe('Listing type. Default: all'),
         region: id('Region (city) id'),
         category: id('Parent category id'),

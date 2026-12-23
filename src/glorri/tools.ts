@@ -1,7 +1,8 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { annotations, input, langInput, safely, slug, type Lang } from '../shared.ts';
-import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES } from './api.ts';
+import { getJob, searchJobs } from './api.ts';
+import { CATEGORIES, LEVELS, SORTS, TYPES } from './filters.ts';
 
 const lang = langInput('Language of labels and page text');
 
@@ -16,7 +17,7 @@ export function registerGlorri(server: McpServer): void {
           .string()
           .optional()
           .describe(
-            'Glorri matches the exact text in job titles and company names, not descriptions, e.g. "java". With fewer than 5 matches, the result also has `related` jobs found by other spellings, translations and broader words. Read a related job before you say it fits. You can also browse a category',
+            'Glorri matches the exact text in job titles and company names, not descriptions, e.g. "java". For a stack (frontend, backend, react, java...) the result has only jobs of that stack: the server reads unclear jobs to check. `not_checked` lists jobs it could not read. For other searches with fewer than 5 matches, `related` has jobs found by translated words. You can also browse a category',
           ),
         type: z
           .enum(TYPES)

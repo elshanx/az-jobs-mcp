@@ -1,11 +1,5 @@
-const SPELLINGS = [
-  ['frontend', 'front-end', 'front end'],
-  ['backend', 'back-end', 'back end'],
-  ['full-stack', 'full stack', 'fullstack'],
-];
-
 const TRANSLATIONS = [
-  ['developer', 'proqramçı', 'proqramlaşdırma', 'программист', 'разработчик'],
+  ['developer', 'proqramçı', 'программист', 'proqramlaşdırma', 'разработчик'],
   ['accountant', 'mühasib', 'бухгалтер'],
   ['driver', 'sürücü', 'водитель'],
   ['designer', 'dizayner', 'дизайнер'],
@@ -21,45 +15,15 @@ const TRANSLATIONS = [
   ['intern', 'təcrübəçi', 'стажер'],
 ];
 
-const FRONTEND = ['frontend', 'front-end', 'full-stack', 'javascript', 'developer'];
-const BACKEND = ['backend', 'back-end', 'developer'];
-
-const BROADER: Record<string, string[]> = {
-  react: FRONTEND,
-  reactjs: FRONTEND,
-  vue: FRONTEND,
-  angular: FRONTEND,
-  javascript: FRONTEND,
-  typescript: FRONTEND,
-  frontend: ['javascript', 'full-stack', 'developer'],
-  backend: ['full-stack', 'developer'],
-  'node.js': BACKEND,
-  java: BACKEND,
-  python: BACKEND,
-  php: BACKEND,
-  '.net': BACKEND,
-  'c#': BACKEND,
-};
-
-const MAX_TERMS = 8;
 const ENOUGH = 5;
 const MAX_JOBS = 18;
 
-const has = (query: string, word: string) => ` ${query} `.includes(` ${word} `);
-
 export function relatedTerms(query: string): string[] {
   const text = query.trim().toLowerCase().replaceAll('i̇', 'i').replace(/\s+/g, ' ');
-  const spellings = SPELLINGS.flatMap((group) => {
-    const used = group.find((word) => has(text, word));
-    return used ? group.map((word) => text.replace(used, word)) : [];
-  });
-  const words = text.split(' ');
-  const translations = (terms: string[]) =>
-    TRANSLATIONS.filter((group) => group.some((word) => terms.includes(word))).flat();
-  const broader = words.flatMap((word) => BROADER[word] ?? []);
-  const single = words.length > 1 ? words.filter((word) => word.length > 2) : [];
-  const all = [...spellings, ...translations([text, ...words]), ...single, ...broader, ...translations(broader)];
-  return [...new Set(all)].filter((term) => term !== text).slice(0, MAX_TERMS);
+  const words = text.split(' ').map((word) => TRANSLATIONS.find((group) => group.includes(word)) ?? [word]);
+  const versions = Math.max(...words.map((group) => group.length));
+  const phrases = Array.from({ length: versions }, (_, i) => words.map((group) => group[i] ?? group[0]).join(' '));
+  return [...new Set(phrases)].filter((phrase) => phrase !== text);
 }
 
 interface Related<J> {
@@ -88,6 +52,6 @@ export async function withRelated<J extends { slug: string }, P extends { jobs: 
     }
   }
   if (!jobs.length) return page;
-  const note = `Few exact matches. These jobs matched related words, so read a job before you say it fits "${query}".`;
+  const note = `Few exact matches. These jobs matched "${query}" in another language.`;
   return { ...page, related: { note, searched, jobs } };
 }

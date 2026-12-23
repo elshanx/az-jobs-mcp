@@ -5,29 +5,12 @@ import { relatedTerms, withRelated } from './related.ts';
 const jobs = (...slugs: string[]) => slugs.map((slug) => ({ slug }));
 
 describe('relatedTerms', () => {
-  test('widens a framework to the role words', () => {
-    deepStrictEqual(relatedTerms('React'), [
-      'frontend',
-      'front-end',
-      'full-stack',
-      'javascript',
-      'developer',
-      'proqramçı',
-      'proqramlaşdırma',
-      'программист',
-    ]);
-  });
-
-  test('tries the other spellings first', () => {
-    deepStrictEqual(relatedTerms('front-end').slice(0, 2), ['frontend', 'front end']);
-  });
-
   test('translates a Russian role', () => {
     deepStrictEqual(relatedTerms('бухгалтер'), ['accountant', 'mühasib']);
   });
 
-  test('splits a phrase into words', () => {
-    strictEqual(relatedTerms('developer java').includes('java'), true);
+  test('translates a phrase as a whole, so a marketing manager is not any manager', () => {
+    deepStrictEqual(relatedTerms('marketing manager'), ['marketinq menecer', 'маркетинг менеджер']);
   });
 
   test('gives nothing for an unknown word', () => {
@@ -44,7 +27,7 @@ describe('withRelated', () => {
 
   test('does not search again when there are enough matches', async () => {
     let calls = 0;
-    await withRelated({ jobs: jobs('a', 'b', 'c', 'd', 'e') }, 'react', async (): Promise<{ slug: string }[]> => {
+    await withRelated({ jobs: jobs('a', 'b', 'c', 'd', 'e') }, 'accountant', async (): Promise<{ slug: string }[]> => {
       calls++;
       return [];
     });
@@ -53,7 +36,7 @@ describe('withRelated', () => {
   });
 
   test('keeps the exact matches when a related search fails', async () => {
-    const page = await withRelated({ jobs: jobs('a') }, 'react', async (): Promise<{ slug: string }[]> => {
+    const page = await withRelated({ jobs: jobs('a') }, 'accountant', async (): Promise<{ slug: string }[]> => {
       throw new Error('429');
     });
 

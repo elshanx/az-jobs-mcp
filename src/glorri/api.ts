@@ -1,56 +1,13 @@
 import { withRelated } from '../related.ts';
+import { onlyStack } from '../stack-search.ts';
+import { findStack } from '../stack.ts';
 import { htmlToText, request, type Lang } from '../shared.ts';
 import { findCityId } from './cities.ts';
+import type { CATEGORIES, LEVELS, SORTS, TYPES } from './filters.ts';
 
 const SITE = 'https://jobs.glorri.az';
 const CITIES = 'https://api.glorri.az/common-service/v1/cities?country=AZ&limit=500';
 const PAGE_SIZE = 18;
-
-export const TYPES = [
-  'fullTime',
-  'partTime',
-  'intern',
-  'freelancer',
-  'shift',
-  'permanent',
-  'season',
-  'tempora',
-  'volunter',
-  'commi',
-  'scholar',
-] as const;
-export const CATEGORIES = [
-  'science-technology-engineering',
-  'finance-business-admin',
-  'sales-customer-services',
-  'marketing-pr',
-  'logistics-transportation',
-  'construction-real-estate',
-  'design-arts-creative',
-  'education',
-  'healthcare-services',
-  'industry-agriculture',
-  'insu_and_lis',
-  'legal-services',
-  'restaurant-tourism-accomodation',
-  'services',
-  'social-services',
-  'other-vacancies',
-  'oother',
-] as const;
-export const LEVELS = [
-  'student',
-  'graduate',
-  'entry',
-  'mid',
-  'prof',
-  'supervisor',
-  'associate',
-  'executive',
-  'seniorExecutive',
-  'other',
-] as const;
-export const SORTS = ['-date', 'date', 'alphabet', '-alphabet'] as const;
 
 export interface SearchParams {
   query?: string;
@@ -127,16 +84,44 @@ export function jobPage(entities: Job[], totalCount: number, offset: number, lan
   };
 }
 
+interface Found {
+  entities: Job[];
+  totalCount: number;
+}
+
+const CACHE_MS = 5 * 60_000;
+const recent = new Map<string, { at: number; found: Found }>();
+
 async function search(params: SearchParams) {
-  const url = new URL(`${SITE}/api/jobs/public?${await searchQuery(params)}`);
-  const { entities, totalCount } = await getJson<{ entities: Job[]; totalCount: number }>(url, params.lang);
+  const url = `${SITE}/api/jobs/public?${await searchQuery(params)}`;
+  const key = `${params.lang} ${url}`;
+  const saved = recent.get(key);
+  const fresh = saved && Date.now() - saved.at < CACHE_MS;
+  const found = fresh ? saved.found : await getJson<Found>(url, params.lang);
+  if (!fresh) recent.set(key, { at: Date.now(), found });
+  const { entities, totalCount } = found;
   return jobPage(entities, totalCount, params.offset ?? 0, params.lang);
+}
+
+const jobTexts = new Map<string, string>();
+
+async function readJob(company: string, slug: string, lang: Lang) {
+  const text = jobTexts.get(slug) ?? (await getJob(company, slug, lang)).details;
+  jobTexts.set(slug, text);
+  return text;
 }
 
 export async function searchJobs(params: SearchParams) {
   const page = await search(params);
-  if (!params.query?.trim() || params.offset) return page;
-  return withRelated(page, params.query, async (query) => (await search({ ...params, query })).jobs);
+  if (!params.query?.trim()) return page;
+  const searchFor = async (query: string) => (await search({ ...params, query })).jobs;
+  const stack = findStack(params.query);
+  if (stack) {
+    const { total: _, ...rest } = page;
+    const read = (job: { slug: string; company_slug: string }) => readJob(job.company_slug, job.slug, params.lang);
+    return onlyStack(rest, stack, !params.offset, { search: searchFor, read, titlesOnly: true });
+  }
+  return params.offset ? page : withRelated(page, params.query, searchFor);
 }
 
 export function jobText(page: string): string {
