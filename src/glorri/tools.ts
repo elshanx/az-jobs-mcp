@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import { annotations, langInput, safely, slug, type Lang } from '../shared.ts';
+import { annotations, input, langInput, safely, slug, type Lang } from '../shared.ts';
 import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES } from './api.ts';
 
 const lang = langInput('Language of labels and page text');
@@ -11,12 +11,12 @@ export function registerGlorri(server: McpServer): void {
     {
       description:
         'Search jobs and internships on jobs.glorri.az (Azerbaijan hiring platform used by many large employers). Up to 18 results per call, newest first.',
-      inputSchema: z.object({
+      inputSchema: input({
         query: z
           .string()
           .optional()
           .describe(
-            'Matches the exact text in job titles and company names, not descriptions, e.g. "java". A total of 0 does not prove there are no such jobs: use one word, try other spellings (front-end, frontend) or browse a category',
+            'Glorri matches the exact text in job titles and company names, not descriptions, e.g. "java". With fewer than 5 matches, the result also has `related` jobs found by other spellings, translations and broader words. Read a related job before you say it fits. You can also browse a category',
           ),
         type: z
           .enum(TYPES)
@@ -32,7 +32,7 @@ export function registerGlorri(server: McpServer): void {
       }),
       annotations,
     },
-    safely(searchJobs),
+    safely('glorri.az', searchJobs),
   );
 
   server.registerTool(
@@ -40,14 +40,14 @@ export function registerGlorri(server: McpServer): void {
     {
       description:
         'Get the full text of one Glorri job (pass company_slug and slug from glorri_search_jobs): description, duties, requirements, deadline and category.',
-      inputSchema: z.object({
+      inputSchema: input({
         company_slug: slug('barkodelectronics'),
         slug: slug('barkodelectronics-anbar-xidmet-iscisi-2948315'),
         lang,
       }),
       annotations,
     },
-    safely(({ company_slug, slug, lang }: { company_slug: string; slug: string; lang: Lang }) =>
+    safely('glorri.az', ({ company_slug, slug, lang }: { company_slug: string; slug: string; lang: Lang }) =>
       getJob(company_slug, slug, lang),
     ),
   );

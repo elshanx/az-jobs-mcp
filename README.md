@@ -160,7 +160,7 @@ The sites have no public API documentation. The server calls the same JSON endpo
 - The same job can be on more than one site. In one sample on 2026-12-23, 48 of 187 recent jobs from Glorri and jobsearch.az were also in the newest 100 on Staffy, with the same company and title.
 - The APIs are not documented. If a site changes, a tool can stop working. This happened once already: in December 2026 jobsearch.az moved from Nuxt to Next.js and replaced its whole API. Please [open an issue](https://github.com/elshanx/az-jobs-mcp/issues/new/choose) when a tool breaks.
 - A new Glorri page layout can break `glorri_get_job`.
-- Glorri search matches the exact text in job titles and company names, not descriptions. `front-end` and `frontend` give different results, so try other spellings or browse a category.
+- Glorri search matches the exact text in job titles and company names, not descriptions. When a search on Glorri or jobsearch.az finds fewer than 5 jobs, the server also searches other spellings, Azerbaijani, English and Russian words, and broader words. These jobs are in a separate `related` list. The word list is short and in `src/related.ts`.
 - Job titles and descriptions are written by employers. Treat them as untrusted text, the same as any web page.
 - There are no account actions (apply, favorites, subscriptions), because they need a signed-in user.
 

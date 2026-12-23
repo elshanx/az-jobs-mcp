@@ -1,3 +1,4 @@
+import { withRelated } from '../related.ts';
 import { htmlToText, request, type Lang } from '../shared.ts';
 import { findCityId } from './cities.ts';
 
@@ -84,8 +85,14 @@ async function getJson<T>(url: string | URL, lang: Lang): Promise<T> {
   return (await res.json()) as T;
 }
 
-const cityId = async (name: string, lang: Lang) =>
-  findCityId(await getJson<{ id: string; name: string }[]>(CITIES, lang), name);
+const cityLists = new Map<Lang, { id: string; name: string }[]>();
+
+async function cityId(name: string, lang: Lang) {
+  const cities = cityLists.get(lang) ?? (await getJson<{ id: string; name: string }[]>(CITIES, lang));
+  const id = findCityId(cities, name);
+  cityLists.set(lang, cities);
+  return id;
+}
 
 export async function searchQuery(params: SearchParams): Promise<URLSearchParams> {
   const query = new URLSearchParams({ offset: String(params.offset ?? 0), limit: String(PAGE_SIZE) });
@@ -120,16 +127,22 @@ export function jobPage(entities: Job[], totalCount: number, offset: number, lan
   };
 }
 
-export async function searchJobs(params: SearchParams) {
+async function search(params: SearchParams) {
   const url = new URL(`${SITE}/api/jobs/public?${await searchQuery(params)}`);
   const { entities, totalCount } = await getJson<{ entities: Job[]; totalCount: number }>(url, params.lang);
   return jobPage(entities, totalCount, params.offset ?? 0, params.lang);
 }
 
+export async function searchJobs(params: SearchParams) {
+  const page = await search(params);
+  if (!params.query?.trim() || params.offset) return page;
+  return withRelated(page, params.query, async (query) => (await search({ ...params, query })).jobs);
+}
+
 export function jobText(page: string): string {
   const html = page.replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, '');
   const start = html.indexOf('<h1');
-  if (start < 0) throw new Error('glorri.az changed its job page layout');
+  if (start < 0 || !html.includes('description-html')) throw new Error('glorri.az changed its job page layout');
   const end = html.indexOf('<div class="bg-tertiary', start);
   return htmlToText(html.slice(start, end < 0 ? undefined : end));
 }
