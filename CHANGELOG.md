@@ -7,6 +7,7 @@
 - Other searches with fewer than 5 jobs also return `related` jobs found by the same words in Azerbaijani, English and Russian.
 - Keep Glorri search results for 5 minutes, to send fewer requests.
 - Lock `mcp-publisher` to one version in the release workflow and check its SHA-256 before it runs.
+- Lock every GitHub Action to an exact commit.
 - Reject unknown inputs instead of ignoring them.
 - Report an error, not an empty list, when a site shows a page or answer that the server cannot read.
 - Name the site in network and timeout errors.
