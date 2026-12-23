@@ -1,7 +1,7 @@
 import { withRelated } from '../related.ts';
 import { onlyStack } from '../stack-search.ts';
 import { findStack } from '../stack.ts';
-import { htmlToText, request, type Lang } from '../shared.ts';
+import { htmlToText, httpError, request, type Lang } from '../shared.ts';
 import { findCityId } from './cities.ts';
 import type { CATEGORIES, LEVELS, SORTS, TYPES } from './filters.ts';
 
@@ -38,7 +38,7 @@ const pagePath = (lang: Lang, path: string) => `${SITE}${lang === 'az' ? '' : `/
 
 async function getJson<T>(url: string | URL, lang: Lang): Promise<T> {
   const res = await request(url, { Accept: 'application/json', 'Accept-Language': lang });
-  if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
+  if (!res.ok) throw httpError('glorri.az', res.status);
   return (await res.json()) as T;
 }
 
@@ -135,6 +135,6 @@ export function jobText(page: string): string {
 export async function getJob(company: string, slug: string, lang: Lang) {
   const url = pagePath(lang, `/vacancies/${encodeURIComponent(company)}/${encodeURIComponent(slug)}`);
   const res = await request(url, { 'Accept-Language': lang });
-  if (!res.ok) throw new Error(`glorri.az returned HTTP ${res.status}`);
+  if (!res.ok) throw httpError('glorri.az', res.status);
   return { url, details: jobText(await res.text()) };
 }

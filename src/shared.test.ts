@@ -1,9 +1,9 @@
-import { match, rejects } from 'node:assert';
+import { match, rejects, strictEqual } from 'node:assert';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { test } from 'node:test';
-import { request, safely } from './shared.ts';
+import { httpError, request, safely } from './shared.ts';
 
 test('request stops when the site does not answer in time', async (t) => {
   const server = createServer(() => {}).listen(0, '127.0.0.1');
@@ -23,4 +23,12 @@ test('a broken answer names the site and does not read as no jobs', async () => 
   const result = await tool({});
 
   match(result.content[0]?.text ?? '', /example\.az sent an answer this server cannot read/);
+});
+
+test('a rate limit tells the user to wait', () => {
+  match(httpError('glorri.az', 429).message, /Wait a minute, then try again/);
+});
+
+test('another HTTP error keeps the status and the detail from the site', () => {
+  strictEqual(httpError('jobsearch.az', 422, 'Too deep').message, 'jobsearch.az returned HTTP 422: Too deep');
 });

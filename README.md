@@ -4,11 +4,11 @@
 [![CI](https://github.com/elshanx/az-jobs-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/elshanx/az-jobs-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-MCP server for job boards in Azerbaijan. Ask Claude, Codex, Gemini CLI, Cursor, Copilot or any MCP app to find jobs, internships, trainings and companies on [jobsearch.az](https://jobsearch.az), [Glorri](https://jobs.glorri.az) and [Staffy](https://staffy.az).
+MCP server for job boards in Azerbaijan. Ask Claude, Codex, Gemini CLI, Cursor, Copilot or any MCP app to find jobs, internships, trainings and companies on [jobsearch.az](https://jobsearch.az), [Glorri](https://jobs.glorri.az), [Staffy](https://staffy.az) and [SmartJob](https://smartjob.az).
 
 No login. No API key.
 
-> Unofficial. Not affiliated with jobsearch.az, Glorri or Staffy.
+> Unofficial. Not affiliated with jobsearch.az, Glorri, Staffy or SmartJob.
 
 ## Try it
 
@@ -142,9 +142,19 @@ extensions:
 - Staffy has no text search here, because its `robots.txt` does not allow search pages. Browse by category.
 - For the next page, pass `next_page` back as `page`.
 
+### SmartJob
+
+| Tool                   | What it does                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `smartjob_search_jobs` | Search all open jobs by title. 20 results per call.                           |
+| `smartjob_get_job`     | Get the description, company, deadline, conditions and apply link of one job. |
+
+- Company, location and salary are in the search results only for the newest 100 jobs. For older jobs the title comes from the link, so it has no Azerbaijani letters.
+- For the next results, pass `next_offset` back as `offset`.
+
 ### All sites
 
-- Every tool takes `lang`: `az`, `en` (default) or `ru`. Labels are translated. Job titles and descriptions stay in the language of the employer.
+- Every tool except the SmartJob tools takes `lang`: `az`, `en` (default) or `ru`. Labels are translated. Job titles and descriptions stay in the language of the employer.
 - All tools are read-only.
 
 ## How it works
@@ -154,13 +164,14 @@ The sites have no public API documentation. The server calls the same JSON endpo
 - jobsearch.az: `api.jobsearch.az`, with a random anonymous `X-Guest-Token`, the same as the website makes for each new visitor.
 - Glorri: the public job search API. Job details come from the job page HTML, because there is no API for them.
 - Staffy: the public list and job pages. The server uses only pages that its `robots.txt` allows, and names itself in `User-Agent`.
+- SmartJob: the public job feed, the sitemap and the job pages, all allowed by its `robots.txt`. The server keeps the job list for 5 minutes.
 
 ## Limits
 
 - The same job can be on more than one site. In one sample on 2026-12-23, 48 of 187 recent jobs from Glorri and jobsearch.az were also in the newest 100 on Staffy, with the same company and title.
 - The APIs are not documented. If a site changes, a tool can stop working. This happened once already: in December 2026 jobsearch.az moved from Nuxt to Next.js and replaced its whole API. Please [open an issue](https://github.com/elshanx/az-jobs-mcp/issues/new/choose) when a tool breaks.
 - A new Glorri page layout can break `glorri_get_job`.
-- Glorri search matches the exact text in job titles and company names, not descriptions. When a search on Glorri or jobsearch.az finds fewer than 5 jobs, the server also searches the same words in Azerbaijani, English and Russian, and puts those jobs in a separate `related` list.
+- Glorri search matches the exact text in job titles and company names, not descriptions. When a search on Glorri, jobsearch.az or SmartJob finds fewer than 5 jobs, the server also searches the same words in Azerbaijani, English and Russian, and puts those jobs in a separate `related` list.
 - A search for a stack (`frontend`, `backend`, `react`, `java`) returns only jobs of that stack. The server drops titles that name another stack and reads up to 10 unclear jobs per search step to check them. The words are in `src/stack.ts`.
 - Job titles and descriptions are written by employers. Treat them as untrusted text, the same as any web page.
 - There are no account actions (apply, favorites, subscriptions), because they need a signed-in user.

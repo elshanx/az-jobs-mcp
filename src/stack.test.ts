@@ -78,4 +78,14 @@ describe('onlyStack', () => {
 
     deepStrictEqual(result, { jobs: [], not_checked: [job('a', 'Developer')] });
   });
+
+  test('warns when an extra search fails, so an empty result is not read as no jobs', async () => {
+    const result = await onlyStack({ jobs: [] }, stack('react'), true, {
+      search: async (): Promise<{ slug: string; title: string }[]> => Promise.reject(new Error('429')),
+      read: async () => '',
+      titlesOnly: false,
+    });
+
+    deepStrictEqual(result.warning, '5 extra searches failed, so some jobs can be missing.');
+  });
 });

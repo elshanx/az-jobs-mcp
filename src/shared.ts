@@ -1,5 +1,7 @@
 import * as z from 'zod/v4';
 
+export const AGENT = 'az-jobs-mcp (+https://github.com/elshanx/az-jobs-mcp)';
+
 export type Lang = 'az' | 'en' | 'ru';
 
 export const langInput = (what: string) => z.enum(['az', 'en', 'ru']).default('en').describe(what);
@@ -20,6 +22,16 @@ export async function request(url: string | URL, headers: Record<string, string>
     throw new Error(`${host} ${problem}. Try again later.`, { cause });
   }
 }
+
+export const plain = (name: string) =>
+  name.trim().toLocaleLowerCase('az').replaceAll('ə', 'e').replaceAll('ı', 'i').normalize('NFD').replace(/\p{M}/gu, '');
+
+export const httpError = (site: string, status: number, detail = '') =>
+  new Error(
+    status === 429
+      ? `${site} limits how many requests it accepts. Wait a minute, then try again. This does not mean there are no jobs.`
+      : `${site} returned HTTP ${status}${detail && `: ${detail}`}`,
+  );
 
 export const unreadable = (site: string) =>
   `${site} sent an answer this server cannot read. The site may be down or may have changed. This does not mean there are no jobs.`;
@@ -54,7 +66,7 @@ export const htmlToText = (html: string): string =>
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
-    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&#x27;|&#39;|&apos;/g, "'")
     .replace(/[ \t]+/g, ' ')
     .replace(/\n\s*\n+/g, '\n')
     .trim();

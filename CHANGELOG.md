@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Add Staffy (`staffy.az`): `staffy_search_jobs` and `staffy_get_job`.
+- Add SmartJob (`smartjob.az`): `smartjob_search_jobs` and `smartjob_get_job`.
 - Stack searches (`frontend`, `backend`, `react`, `java`...) return only jobs of that stack.
 - Other searches with fewer than 5 jobs also return `related` jobs found by the same words in Azerbaijani, English and Russian.
 - Keep Glorri search results for 5 minutes, to send fewer requests.
@@ -10,7 +11,7 @@
 - Lock every GitHub Action to an exact commit.
 - Reject unknown inputs instead of ignoring them.
 - Report an error, not an empty list, when a site shows a page or answer that the server cannot read.
-- Name the site in network and timeout errors.
+- Name the site in network and timeout errors, and say to wait when a site limits requests.
 - Reject a Glorri page that has no job description.
 
 ## 0.4.3 - 2026-12-23

@@ -1,7 +1,7 @@
-import { htmlToText, request, unreadable, type Lang } from '../shared.ts';
+import { readJobPosting } from '../job-posting.ts';
+import { AGENT, htmlToText, httpError, request, unreadable, type Lang } from '../shared.ts';
 
 const SITE = 'https://staffy.az';
-const AGENT = 'az-jobs-mcp (+https://github.com/elshanx/az-jobs-mcp)';
 
 export const CATEGORIES = [
   'administrative-customersupport',
@@ -67,18 +67,6 @@ export function jobList(html: string, params: SearchParams) {
   };
 }
 
-interface JobPosting {
-  '@type': string;
-  title: string;
-  description: string;
-  datePosted: string;
-  validThrough?: string;
-  url: string;
-  hiringOrganization?: { name: string };
-  jobLocation?: { address: { addressLocality?: string } }[];
-  baseSalary?: { currency: string; value: { value?: number; minValue?: number; maxValue?: number; unitText: string } };
-}
-
 function pageText(html: string, url: string) {
   const start = html.indexOf('<h1 id="job-title"');
   const end = html.indexOf('<section aria-labelledby="similar-title"', start);
@@ -88,35 +76,12 @@ function pageText(html: string, url: string) {
   return { title, details: htmlToText(text), url };
 }
 
-export function jobDetail(html: string, url: string) {
-  const job = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
-    .map((m) => JSON.parse(m[1] ?? '') as JobPosting)
-    .find((data) => data['@type'] === 'JobPosting');
-  if (!job) return pageText(html, url);
-  const salary = job.baseSalary;
-  return {
-    title: job.title,
-    company: job.hiringOrganization?.name ?? null,
-    locations: (job.jobLocation ?? []).flatMap((place) => place.address.addressLocality ?? []),
-    salary: salary
-      ? {
-          min: salary.value.minValue ?? salary.value.value ?? null,
-          max: salary.value.maxValue ?? salary.value.value ?? null,
-          currency: salary.currency,
-          per: salary.value.unitText.toLowerCase(),
-        }
-      : null,
-    posted: job.datePosted.slice(0, 10),
-    deadline: job.validThrough?.slice(0, 10) ?? null,
-    description: htmlToText(job.description),
-    url: job.url,
-  };
-}
+export const jobDetail = (html: string, url: string) => readJobPosting(html) ?? pageText(html, url);
 
 async function getPage(path: string): Promise<string> {
   const res = await request(`${SITE}${path}`, { 'User-Agent': AGENT });
   if (res.status === 404) throw new Error('staffy.az has no page for this city or job');
-  if (!res.ok) throw new Error(`staffy.az returned HTTP ${res.status}`);
+  if (!res.ok) throw httpError('staffy.az', res.status);
   return res.text();
 }
 

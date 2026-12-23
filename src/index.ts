@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { registerGlorri } from './glorri/tools.ts';
 import { registerJobsearchAz } from './jobsearch-az/tools.ts';
+import { registerSmartjob } from './smartjob/tools.ts';
 import { registerStaffy } from './staffy/tools.ts';
 
 function createServer(): McpServer {
@@ -10,6 +11,7 @@ function createServer(): McpServer {
   registerJobsearchAz(server);
   registerGlorri(server);
   registerStaffy(server);
+  registerSmartjob(server);
   return server;
 }
 

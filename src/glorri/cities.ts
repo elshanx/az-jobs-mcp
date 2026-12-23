@@ -1,3 +1,5 @@
+import { plain } from '../shared.ts';
+
 interface City {
   id: string;
   name: string;
@@ -19,9 +21,6 @@ const ENGLISH_NAMES: Record<string, string> = {
   sumgait: 'sumqayit',
   sumgayit: 'sumqayit',
 };
-
-const plain = (name: string) =>
-  name.trim().toLocaleLowerCase('az').replaceAll('ə', 'e').replaceAll('ı', 'i').normalize('NFD').replace(/\p{M}/gu, '');
 
 export function findCityId(cities: City[], name: string): string {
   const wanted = ENGLISH_NAMES[plain(name)] ?? plain(name);

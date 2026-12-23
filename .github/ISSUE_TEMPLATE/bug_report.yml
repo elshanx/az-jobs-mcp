@@ -6,7 +6,7 @@ body:
     id: site
     attributes:
       label: Site
-      options: [jobsearch.az, Glorri, Staffy, Several]
+      options: [jobsearch.az, Glorri, Staffy, SmartJob, Several]
     validations:
       required: true
   - type: input

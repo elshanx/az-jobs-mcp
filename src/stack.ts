@@ -1,3 +1,5 @@
+import { plain } from './shared.ts';
+
 type Side = 'frontend' | 'backend' | 'full-stack';
 
 const ROLES: Record<Side, string[]> = {
@@ -35,8 +37,8 @@ const OTHER_TITLES = ['1c', '1с', 'sap'];
 const SIDES = Object.keys(ROLES) as Side[];
 
 const names = (text: string, word: string) => {
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}+#])`, 'u').test(text.toLowerCase());
+  const escaped = plain(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}+#])`, 'u').test(plain(text));
 };
 const namesAny = (text: string, words: string[]) => words.some((word) => names(text, word));
 const sideWords = (side: Side) => [...ROLES[side], ...TECHS[side].flat()];
@@ -63,7 +65,7 @@ export function titleFits(title: string, { techs, sides }: Stack): boolean | 're
   if (techs.length && techs.every((words) => namesAny(title, words))) return true;
   if (namesAny(title, OTHER_TITLES)) return false;
   const named = SIDES.filter((side) => namesAny(title, sideWords(side)));
-  if (!named.length && !DEVELOPER_TITLES.some((word) => title.toLowerCase().includes(word))) return false;
+  if (!named.length && !DEVELOPER_TITLES.some((word) => plain(title).includes(plain(word)))) return false;
   if (techs.length) {
     const foreign = named.length > 0 && !named.some((side) => side === 'full-stack' || sides.includes(side));
     return foreign ? false : 'read';

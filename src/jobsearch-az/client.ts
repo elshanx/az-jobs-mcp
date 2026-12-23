@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { request, unreadable, type Lang } from '../shared.ts';
+import { httpError, request, unreadable, type Lang } from '../shared.ts';
 
 export type { Lang };
 
@@ -31,7 +31,7 @@ export async function getData<T>(path: string, lang: Lang, query: Query = {}): P
     'X-Accept-Language': lang,
   });
   const body = (await res.json().catch(() => null)) as Envelope<T> | null;
-  if (!res.ok) throw new Error(`jobsearch.az returned HTTP ${res.status}${body?.message ? `: ${body.message}` : ''}`);
+  if (!res.ok) throw httpError('jobsearch.az', res.status, body?.message);
   if (body?.data === undefined) throw new Error(unreadable('jobsearch.az'));
   return body.data;
 }
