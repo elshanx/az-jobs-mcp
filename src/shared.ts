@@ -1,5 +1,9 @@
 import * as z from 'zod/v4';
 
+export type Lang = 'az' | 'en' | 'ru';
+
+export const langInput = (what: string) => z.enum(['az', 'en', 'ru']).default('en').describe(what);
+
 export const slug = (example: string) =>
   z
     .string()

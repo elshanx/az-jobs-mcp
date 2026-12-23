@@ -1,11 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import { getCompany, listFilters, listTree, searchCompanies } from './catalog.ts';
-import { annotations, safely, slug } from '../shared.ts';
+import { annotations, langInput, safely, slug } from '../shared.ts';
 import type { Lang } from './client.ts';
 import { getJob, LISTING_TYPES, searchJobs, type ListingType } from './jobs.ts';
 
-const lang = z.enum(['az', 'en', 'ru']).default('en').describe('Language of titles and descriptions');
+const lang = langInput('Language of titles and descriptions');
 const id = (what: string) => z.number().int().positive().optional().describe(what);
 const page = z.number().int().positive().optional().describe('Page number. Use next_page from the previous result');
 const listingTypes = Object.keys(LISTING_TYPES) as [ListingType, ...ListingType[]];

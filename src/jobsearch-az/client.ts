@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { request } from '../shared.ts';
+import { request, type Lang } from '../shared.ts';
 
-export type Lang = 'az' | 'en' | 'ru';
+export type { Lang };
 
 export const SITE = 'https://jobsearch.az';
 const API = 'https://api.jobsearch.az/api';

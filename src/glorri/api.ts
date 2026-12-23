@@ -1,7 +1,5 @@
-import { htmlToText, request } from '../shared.ts';
+import { htmlToText, request, type Lang } from '../shared.ts';
 import { findCityId } from './cities.ts';
-
-export type Lang = 'az' | 'en' | 'ru';
 
 const SITE = 'https://jobs.glorri.az';
 const CITIES = 'https://api.glorri.az/common-service/v1/cities?country=AZ&limit=500';

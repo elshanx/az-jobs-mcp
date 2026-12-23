@@ -1,9 +1,9 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
-import { annotations, safely, slug } from '../shared.ts';
-import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES, type Lang } from './api.ts';
+import { annotations, langInput, safely, slug, type Lang } from '../shared.ts';
+import { CATEGORIES, getJob, LEVELS, searchJobs, SORTS, TYPES } from './api.ts';
 
-const lang = z.enum(['az', 'en', 'ru']).default('en').describe('Language of labels and page text');
+const lang = langInput('Language of labels and page text');
 
 export function registerGlorri(server: McpServer): void {
   server.registerTool(
