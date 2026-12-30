@@ -6,7 +6,7 @@ export async function SearchForm({ input }: { input: SearchInput }) {
   const filters = await getFilters().catch(() => null);
 
   return (
-    <Form action="/search" className="grid gap-4">
+    <Form action="/search" className="grid grid-cols-1 gap-4">
       <div className="surface flex items-center gap-3 rounded-[18px] py-2.5 pr-2.5 pl-4.5 has-[input:focus-visible]:shadow-[inset_0_0_0_1.5px_var(--color-lit)]">
         <label htmlFor="query" className="sr-only">
           Job title, skill or company
