@@ -11,7 +11,7 @@ export function Examples({ recordings, onReplay }: ExamplesProps) {
 
   return (
     <div className="border-t border-edge p-2">
-      <h2 className="px-3.5 pt-2 pb-1 text-sm text-soft">Recorded examples, replayed as they happened</h2>
+      <h2 className="px-3.5 pt-2 pb-1 text-sm text-soft">Recorded examples: real answers, saved with their date</h2>
       <ul>
         {recordings.map(({ id, question, recordedAt }) => (
           <li key={id}>

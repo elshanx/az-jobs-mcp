@@ -1,6 +1,6 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { linksIn } from '@/common/chat/links';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { textOf } from '@/common/chat/turns';
+import type { ChatMessage } from '@/common/chat/types';
 import { problemsIn } from '@/evals/check';
 import { QUESTIONS } from '@/evals/questions';
 import { askModel, PAUSE, requireModel, toMessage, wait } from './askModel';
@@ -11,27 +11,27 @@ interface Result {
   ranAt: string;
   seconds: number;
   problems: string[];
-  links: number;
   answer: string;
+  parts: ChatMessage['parts'];
 }
 
-const FILE = 'evals/results.json';
+const [name = 'latest', ...only] = process.argv.slice(2);
+const file = `evals/results/${name}.json`;
 const chosen = requireModel();
-const saved = process.argv.includes('--resume')
-  ? (JSON.parse(await readFile(FILE, 'utf8').catch(() => '[]')) as Result[])
-  : [];
+await mkdir('evals/results', { recursive: true });
+const saved = JSON.parse(await readFile(file, 'utf8').catch(() => '[]')) as Result[];
 const done = new Set(saved.map(({ question }) => question));
+const isWanted = (question: string) => !only.length || only.some((text) => question.includes(text));
 
-for (const item of QUESTIONS.filter(({ question }) => !done.has(question))) {
-  const { chunks, seconds } = await askModel(chosen, item.question);
+for (const item of QUESTIONS.filter(({ question }) => isWanted(question) && !done.has(question))) {
+  const { question } = item;
+  const { chunks, seconds } = await askModel(chosen, question);
   const reply = await toMessage(chunks);
-  const answer = textOf(reply);
   const problems = problemsIn(item, reply);
   const ranAt = new Date().toISOString();
-  const links = linksIn(answer).length;
-  saved.push({ question: item.question, model: chosen.name, ranAt, seconds, problems, links, answer });
-  await writeFile(FILE, `${JSON.stringify(saved, null, 2)}\n`);
-  console.log(`${problems.length ? 'FAIL' : 'pass'}  ${item.question}  ${problems.join('; ')}`);
+  saved.push({ question, model: chosen.name, ranAt, seconds, problems, answer: textOf(reply), parts: reply.parts });
+  await writeFile(file, `${JSON.stringify(saved, null, 2)}\n`);
+  console.log(`${problems.length ? 'FAIL' : 'pass'}  ${question}  ${problems.join('; ')}`);
   await wait(PAUSE);
 }
 

@@ -30,7 +30,7 @@ test('catches a job the tools did not return', () => {
 });
 
 test('catches a list item without a link', () => {
-  expect(problemsIn(expected, reply('- Senior accountant at Acme'))).toEqual(['1 list items without a link']);
+  expect(problemsIn(expected, reply('- Senior accountant at Acme'))).toEqual(['1 jobs named without a link']);
 });
 
 test('catches a wrong city', () => {
@@ -39,4 +39,18 @@ test('catches a wrong city', () => {
 
 test('catches a tool call for an unrelated question', () => {
   expect(problemsIn({ question: '', tool: 'none' }, reply('No.'))).toEqual(['called a tool it did not need']);
+});
+
+test('catches a filter the question did not ask for', () => {
+  const narrowed = reply('Nothing found.');
+  const [call] = narrowed.parts;
+  if (call?.type === 'tool-jobsearch_az_search_jobs') call.input = { query: 'accountant', region: 1, posted_within: 1 };
+
+  expect(problemsIn(expected, narrowed)).toEqual(['filters the question did not ask for: posted_within']);
+});
+
+test('catches an answer in another language', () => {
+  expect(problemsIn({ ...expected, answerLetters: /ə/ }, reply('Nothing found.'))).toEqual([
+    'answered in another language',
+  ]);
 });

@@ -6,13 +6,22 @@ export interface EvalQuestion {
   question: string;
   tool: 'search' | 'read' | 'none';
   anyOf?: Expected[];
+  answerLetters?: RegExp;
 }
+
+const AZERBAIJANI = /[əğış]/i;
+const RUSSIAN = /[а-я]/i;
 
 export const QUESTIONS: EvalQuestion[] = [
   { question: 'Find accountant jobs in Baku', tool: 'search', anyOf: [{ query: /accountant|mühasib/i, region: 1 }] },
   { question: 'Are there any frontend developer jobs?', tool: 'search', anyOf: [{ query: /front/i }] },
-  { question: 'Gəncədə satıcı vakansiyaları var?', tool: 'search', anyOf: [{ query: /satıcı/i, region: 4 }] },
-  { question: 'Sumqayıtda hansı işlər var?', tool: 'search', anyOf: [{ region: 2 }] },
+  {
+    question: 'Gəncədə satıcı vakansiyaları var?',
+    answerLetters: AZERBAIJANI,
+    tool: 'search',
+    anyOf: [{ query: /satıcı/i, region: 4 }],
+  },
+  { question: 'Sumqayıtda hansı işlər var?', answerLetters: AZERBAIJANI, tool: 'search', anyOf: [{ region: 2 }] },
   {
     question: 'Which internships are open now?',
     tool: 'search',
@@ -29,6 +38,7 @@ export const QUESTIONS: EvalQuestion[] = [
   { question: 'Jobs that pay 2000 to 5000 manat', tool: 'search', anyOf: [{ salary_range: 4 }] },
   {
     question: 'Есть вакансии для юриста в Баку?',
+    answerLetters: RUSSIAN,
     tool: 'search',
     anyOf: [{ query: /юрист|lawyer|hüquq|legal/i, region: 1 }],
   },
@@ -38,7 +48,12 @@ export const QUESTIONS: EvalQuestion[] = [
     tool: 'search',
     anyOf: [{ query: /^(it|i̇t|developer|proqram)/i, region: 1 }],
   },
-  { question: 'React vakansiyaları tap, maaşı da göstər', tool: 'search', anyOf: [{ query: /react/i }] },
+  {
+    question: 'React vakansiyaları tap, maaşı da göstər',
+    answerLetters: AZERBAIJANI,
+    tool: 'search',
+    anyOf: [{ query: /react/i }],
+  },
   {
     question: 'What are the most viewed jobs from the last week?',
     tool: 'search',

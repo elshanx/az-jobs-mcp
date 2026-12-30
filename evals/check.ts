@@ -2,9 +2,11 @@ import { linksIn } from '@/common/chat/links';
 import { foundJobs, textOf } from '@/common/chat/turns';
 import type { ChatMessage } from '@/common/chat/types';
 import type { SearchInput } from '@/common/jobs/jobs';
+import { linesWithoutLink, salaryClaims } from './claims';
 import type { EvalQuestion } from './questions';
 
 const MAX_WORDS = 110;
+const NARROWING = ['job_type', 'position_level', 'posted_within', 'salary_range'] as const;
 
 const matches = (input: SearchInput, expected: object): boolean =>
   Object.entries(expected).every(([key, value]) => {
@@ -18,7 +20,12 @@ function toolProblem(expected: EvalQuestion['tool'], searches: number, reads: nu
   return !searches && 'did not search';
 }
 
-export function problemsIn({ tool, anyOf }: EvalQuestion, reply: ChatMessage): string[] {
+function unaskedFilters(inputs: SearchInput[], anyOf: object[] = []): string[] {
+  const asked = new Set(anyOf.flatMap(Object.keys));
+  return NARROWING.filter((name) => !asked.has(name) && inputs.length > 0 && inputs.every((input) => input[name]));
+}
+
+export function problemsIn({ tool, anyOf, answerLetters }: EvalQuestion, reply: ChatMessage): string[] {
   const inputs = reply.parts.flatMap((part) =>
     part.type === 'tool-jobsearch_az_search_jobs' ? [part.input as SearchInput] : [],
   );
@@ -26,18 +33,25 @@ export function problemsIn({ tool, anyOf }: EvalQuestion, reply: ChatMessage): s
   const failed = reply.parts.filter((part) => 'state' in part && part.state === 'output-error').length;
   const text = textOf(reply);
   const { jobs, unconfirmed } = foundJobs(reply);
-  const known = new Set([...jobs, ...unconfirmed].map(({ url }) => url));
+  const all = [...jobs, ...unconfirmed];
+  const known = new Set(all.map(({ url }) => url));
   const unknown = linksIn(text).filter((url) => !known.has(url));
-  const unlinked = text.split('\n').filter((line) => /^\s*(?:[-*]|\d+\.)\s/.test(line) && !linksIn(line).length);
+  const unlinked = linesWithoutLink(text, all).length;
+  const wrongSalaries = salaryClaims(text, all);
+  const unasked = unaskedFilters(inputs, anyOf);
   const filtersMatch = !anyOf || inputs.some((input) => anyOf.some((expected) => matches(input, expected)));
+  const ownWords = text.replace(/\[[^\]]*\]\([^)]*\)/g, '');
 
   return [
     toolProblem(tool, inputs.length, reads),
     inputs.length > 0 && !filtersMatch && `filters do not match: ${JSON.stringify(inputs)}`,
+    unasked.length > 0 && `filters the question did not ask for: ${unasked.join(', ')}`,
     failed > 0 && `${failed} tool calls failed`,
     !text && 'no answer text',
     unknown.length > 0 && `links the tools did not return: ${unknown.join(', ')}`,
-    tool === 'search' && unlinked.length > 0 && `${unlinked.length} list items without a link`,
+    unlinked > 0 && `${unlinked} jobs named without a link`,
+    wrongSalaries.length > 0 && `wrong salary claims: ${wrongSalaries.join('; ')}`,
+    answerLetters !== undefined && !answerLetters.test(ownWords) && 'answered in another language',
     text.split(/\s+/).length > MAX_WORDS && 'answer too long',
   ].filter((problem) => problem !== false);
 }

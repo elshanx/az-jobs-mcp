@@ -39,6 +39,11 @@ async function filterTitles(input: SearchInput): Promise<Partial<Record<FilterNa
   return Object.fromEntries(used.map((name) => [name, titleOf(name)]).filter(([, title]) => title));
 }
 
+const NOT_NARROWING = new Set(['region', 'type', 'sort', 'page']);
+
+const isNarrow = (input: SearchInput): boolean =>
+  Object.entries(input).some(([key, value]) => value && !NOT_NARROWING.has(key));
+
 const search = async (input: SearchInput, limit?: number, city?: string): Promise<SearchResult> =>
   slimSearch(rawSearch.parse(await callTool('jobsearch_az_search_jobs', { ...input })), city, limit);
 
@@ -46,7 +51,7 @@ export async function searchJobs(input: SearchInput, limit?: number): Promise<Se
   const titles = await filterTitles(input);
   const filters = Object.values(titles);
   const result = { ...(await search(input, limit, titles.region)), ...(filters.length && { filters }) };
-  if (!input.region || !input.query || result.jobs.length >= FEW_JOBS) return result;
+  if (!input.region || !isNarrow(input) || result.jobs.length >= FEW_JOBS) return result;
   return withUnconfirmed(result, await search({ ...input, region: undefined }));
 }
 

@@ -91,6 +91,7 @@
 
 @utility answer {
   overflow-wrap: anywhere;
+  line-height: 1.75;
 
   & > * + * {
     margin-top: 0.75rem;

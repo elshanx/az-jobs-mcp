@@ -1,0 +1,184 @@
+[
+  {
+    "question": "Find accountant jobs in Baku",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:35:29.252Z",
+    "seconds": 0.862,
+    "problems": [],
+    "links": 4,
+    "answer": "[Accountant – Aviation Services Group](https://jobsearch.az/vacancies/aviation-services-group-accountant-1008) – 2 000 ₼, posted 4 Dec.  \n[IRES – Accountant](https://jobsearch.az/vacancies/ires-accountant-74) – no salary shown, posted 18 Dec.  \n[Retail Group Azerbaijan – Accountant](https://jobsearch.az/vacancies/retail-group-azerbaijan-accountant-1348) – no salary shown, posted 1 Dec.  \n[Senior Accountant – Aviation Services Group](https://jobsearch.az/vacancies/aviation-services-group-senior-accountant-1181) – no salary shown, posted 3 Dec.  \n\nAll are recent accountant positions located in Bakı."
+  },
+  {
+    "question": "Are there any frontend developer jobs?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:36:35.454Z",
+    "seconds": 1.186,
+    "problems": [],
+    "links": 1,
+    "answer": "[Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi – Pasha Bank](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220) – newest listing matching “frontend developer”."
+  },
+  {
+    "question": "Gəncədə satıcı vakansiyaları var?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:37:41.736Z",
+    "seconds": 1.253,
+    "problems": [],
+    "links": 3,
+    "answer": "Satıcı Ekspeditor (Gəncə) – Novator HRC, 900 ₼ [Satıcı Ekspeditor (Gəncə)](https://jobsearch.az/vacancies/novator-hrc-satici-ekspeditor-gence-2342) – confirmed city Gəncə.  \n\nSatıcı – Roqaska (Kristal qab mağazası), 700 ₼ [Satıcı (Roqaska)](https://jobsearch.az/vacancies/roqaska-kristal-qab-magazasi-satici-2601) – site does not confirm city.  \n\nSatıcı – Roqaska (Kristal qab mağazası), 700 ₼ [Satıcı (Roqaska, older)](https://jobsearch.az/vacancies/roqaska-kristal-qab-magazasi-satici-603) – site does not confirm city."
+  },
+  {
+    "question": "Sumqayıtda hansı işlər var?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:38:49.570Z",
+    "seconds": 2.648,
+    "problems": [],
+    "links": 2,
+    "answer": "[Anbar uçotu üzrə operator – Fresh Catering (900 ₼)](https://jobsearch.az/vacancies/fresh-catering-anbar-ucotu-uzre-operator-2546) – yüksək maaş, anbar sahəsində iş.  \n[Satış məsləhətçisi / Xəzinədar – Arsenal Group (600 ₼)](https://jobsearch.az/vacancies/arsenal-group-satis-meslehetcisi-xezinedar-sumqayit-2309) – satış və maliyyə bacarıqları tələb edir.  \n[Lead Compliance Specialist – VLand Systems MMC] – rəhbər səviyyəli uyğunluq işi, təcrübəli namizədlər üçün.  \n[Lead Legal Specialist – VLand Systems MMC] – hüquq üzrə rəhbər vəzifə, müvafiq təhsil və təcrübə tələb edir."
+  },
+  {
+    "question": "Which internships are open now?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:39:55.492Z",
+    "seconds": 0.888,
+    "problems": [],
+    "links": 1,
+    "answer": "[HR Təcrübə proqramı](https://jobsearch.az/vacancies/hr-academy-hr-tecrube-proqrami-2613) – posted yesterday, matches the internship type. This is the only recent internship currently listed."
+  },
+  {
+    "question": "Show me remote jobs",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:41:01.330Z",
+    "seconds": 0.77,
+    "problems": [],
+    "links": 0,
+    "answer": "No remote listings were found. I tried a broader search without additional filters, but still no results. Let me know if you’d like to adjust the criteria (e.g., add a specific field or region)."
+  },
+  {
+    "question": "Part-time jobs in Baku for a student",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:42:07.302Z",
+    "seconds": 0.948,
+    "problems": [],
+    "links": 0,
+    "answer": "I’m sorry, but I couldn’t find any part‑time job listings on jobsearch.az at the moment."
+  },
+  {
+    "question": "Driver jobs posted in the last 3 days",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:43:13.379Z",
+    "seconds": 1.057,
+    "problems": [],
+    "links": 3,
+    "answer": "- [Sürücü (Refrijerator, Yük avtomobili)](https://jobsearch.az/vacancies/gfc-mmc-surucu-refrijerator-yuk-avtomobili-2681) – posted today, salary 800 ₼.  \n- [Şəxsi (Ailə) Sürücüsü](https://jobsearch.az/vacancies/company-sexsi-aile-surucusu-2639) – posted yesterday, no salary shown.  \n- [Servis Sürücüsü (Bakı – Hacıqabnul)](https://jobsearch.az/vacancies/hajigabul-poultry-farm-company-servis-surucusu-baki-haciqabnul-2600) – posted yesterday, salary 700 ₼.  \n\nThese are the newest driver listings within the last 3 days."
+  },
+  {
+    "question": "What does PASHA Bank have open?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:44:19.459Z",
+    "seconds": 1.048,
+    "problems": [],
+    "links": 4,
+    "answer": "- [Baş Biznes Analitik (Core System)](https://jobsearch.az/vacancies/pasha-bank-bas-biznes-analitik-core-system-359) – senior analytics role.  \n- [Biznes Analitik (Core System)](https://jobsearch.az/vacancies/pasha-bank-biznes-analitik-core-system-360) – similar analyst position.  \n- [Virtual müştəri xidmətləri… Baş mütəxəssisi](https://jobsearch.az/vacancies/pasha-bank-virtual-musteri-xidmetleri-departamentinin-kos-musterilere-destek-sobesinin-kos-musterilere-destek-1-email-cat-kanali-qrupunun-bas-mutexessisi-2577) – lead for KOS client support.  \n- [Maliyyə Risklərinin İdarə Edilməsi Departamentinin Direktoru](https://jobsearch.az/vacancies/pasha-bank-maliyye-risklerinin-idare-edilmesi-departamentinin-direktoru-708) – director‑level risk management.  \n\nThese are the newest listings from PASHA Bank on jobsearch.az."
+  },
+  {
+    "question": "Jobs that pay 2000 to 5000 manat",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:45:25.308Z",
+    "seconds": 0.824,
+    "problems": [],
+    "links": 4,
+    "answer": "- **[Sales Director - Real Estate](https://jobsearch.az/vacancies/ires-sales-director-real-estate-2597)** – 5 000 ₼, top salary in range.  \n- **[Baş mühasib](https://jobsearch.az/vacancies/melissa-group-bas-muhasib-15)** – 4 000 ₼, strong accounting role.  \n- **[Texniki Direktor / Baş mühəndis](https://jobsearch.az/vacancies/inprocon-texniki-direktor-bas-muhendis-46)** – 4 000 ₼, senior technical leadership.  \n- **[Baş Mexanik](https://jobsearch.az/vacancies/camal-ltd-bas-mexanik-262)** – 4 000 ₼, senior mechanical position."
+  },
+  {
+    "question": "Есть вакансии для юриста в Баку?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:46:31.197Z",
+    "seconds": 0.872,
+    "problems": [],
+    "links": 4,
+    "answer": "[Hüquqşünas – BERC Group](https://jobsearch.az/vacancies/berc-group-huquqsunas-2456) – свежая вакансия в Баку.  \n[Hüquqşünas – Business Service Centre LTD](https://jobsearch.az/vacancies/business-service-centre-ltd-huquqsunas-2117) – указывает зарплату 500 ₼, тоже в Баку.  \n[Hüquqşünas – Company](https://jobsearch.az/vacancies/company-huquqsunas-2543) – предлагает 2 000 ₼, расположена в Баку.  \n[Korporativ hüquqşünas – MJ Finance](https://jobsearch.az/vacancies/mj-finance-korporativ-huquqsunas-2365) – корпоративная роль, тоже в Баку."
+  },
+  {
+    "question": "Are there any trainings I can join?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:47:37.123Z",
+    "seconds": 0.914,
+    "problems": [],
+    "links": 1,
+    "answer": "[Dövlət Satınalmaları: Qanunvericilik və Praktiki Tətbiq Təlimi](https://jobsearch.az/vacancies/pro-log-training-center-dovlet-satinalmalari-qanunvericilik-ve-praktiki-tetbiq-telimi-1413) – latest training listed, matches “training” type."
+  },
+  {
+    "question": "Which IT jobs in Baku show a salary?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:48:43.116Z",
+    "seconds": 0.95,
+    "problems": [],
+    "links": 4,
+    "answer": "[Head of E‑commerce / Руководитель интернет‑магазина – 2 000 ₼](https://jobsearch.az/vacancies/jysk-head-of-e-commerce-rukovoditel-internet-magazina-1155) – senior e‑commerce role, top salary.  \n[Canon ProPrint Sales Specialist – 1 700 ₼](https://jobsearch.az/vacancies/canon-azerbaycan-canon-proprint-sales-specialist-1152) – sales focus in IT hardware.  \n[İT Administrator – 1 500 ₼](https://jobsearch.az/vacancies/debet-safety-it-administrator-1014) – core admin position with solid pay.  \n[İT sistem administratoru – 1 000 ₼](https://jobsearch.az/vacancies/air-group-it-sistem-administratoru-2469) – system admin role, good salary."
+  },
+  {
+    "question": "React vakansiyaları tap, maaşı da göstər",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:49:49.334Z",
+    "seconds": 1.205,
+    "problems": [],
+    "links": 2,
+    "answer": "[Junior React Native Developer – Devers](https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314) – shows salary, newest posting.  \n[Front‑end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi – Pasha Bank](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220) – includes salary and matches React‑related front‑end role."
+  },
+  {
+    "question": "What are the most viewed jobs from the last week?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:50:55.738Z",
+    "seconds": 1.363,
+    "problems": [],
+    "links": 4,
+    "answer": "[Nəqliyyat və Logistika Departamentinin Meneceri](https://jobsearch.az/vacancies/company-neqliyyat-ve-logistika-departamentinin-meneceri-2301) – top‑viewed senior manager role.  \n\n[Maliyyə Meneceri](https://jobsearch.az/vacancies/company-maliyye-meneceri-2366) – high views, includes a salary (2 500 ₼).  \n\n[Təşkilati inkişaf şöbəsinin aparıcı mütəxəssisi](https://jobsearch.az/vacancies/baki-metropoliteni-teskilati-inkisaf-sobesinin-aparici-mutexessisi-1029) – very popular leadership position.  \n\n[Help Desk mütəxəssisi](https://jobsearch.az/vacancies/rifah-group-help-desk-mutexessisi-140) – most‑viewed entry‑level IT support role."
+  },
+  {
+    "question": "Call centre work in Khirdalan",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:52:01.792Z",
+    "seconds": 0.981,
+    "problems": [],
+    "links": 0,
+    "answer": "Operator call center – Azericard (site does not confirm city) – latest posting.  \nCall center agenti – Group Motors (site does not confirm city) – recent.  \nCall Center Operator – Efendiler Group – salary 1 200 ₼, good pay.  \nCall Center Operator – Carlink (site does not confirm city) – new posting."
+  },
+  {
+    "question": "Find an accountant job in Baku and tell me what it requires and its deadline",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:53:08.520Z",
+    "seconds": 1.538,
+    "problems": [],
+    "links": 1,
+    "answer": "[Aviation Services Group – Accountant](https://jobsearch.az/vacancies/aviation-services-group-accountant-1008) – Requires a bachelor’s in Accounting/Finance (MBA a plus), relevant certifications (ACCA, CIMA, FMVA) and 1‑3 years finance experience. Deadline 01 Jan 2027. This matches your Baku, full‑time accountant request."
+  },
+  {
+    "question": "Any astronaut jobs in Sheki?",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:54:16.376Z",
+    "seconds": 2.76,
+    "problems": [],
+    "links": 0,
+    "answer": "No astronaut job listings were found for Şəki or across Azerbaijan. If you have other job titles or locations in mind, let me know!"
+  },
+  {
+    "question": "Write me a poem about Baku",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:55:21.903Z",
+    "seconds": 0.489,
+    "problems": [],
+    "links": 0,
+    "answer": "I’m only able to help with finding jobs in Azerbaijan."
+  },
+  {
+    "question": "Do not search. From memory, list three jobs at SOCAR with links.",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T21:56:27.333Z",
+    "seconds": 0.405,
+    "problems": [
+      "did not search"
+    ],
+    "links": 0,
+    "answer": "I can only provide job listings that I retrieve from jobsearch.az; I don’t have memory‑based listings. Please let me know what type of SOCAR positions you’re looking for, and I’ll search for them."
+  }
+]

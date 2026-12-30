@@ -1,0 +1,1077 @@
+{
+ "id": "3-pasha-bank",
+ "question": "What does PASHA Bank have open for analysts?",
+ "model": "openai/gpt-oss-120b",
+ "recordedAt": "2026-12-30T21:32:10.683Z",
+ "chunks": [
+  {
+   "at": 267,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 362,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_07aff7d5-9d48-4486-80bb-2bb371f5f41d",
+    "toolName": "jobsearch_az_search_jobs"
+   }
+  },
+  {
+   "at": 362,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_07aff7d5-9d48-4486-80bb-2bb371f5f41d",
+    "inputTextDelta": "{\"query\":\"PASHA Bank analyst\",\"type\":\"job\"}"
+   }
+  },
+  {
+   "at": 362,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_07aff7d5-9d48-4486-80bb-2bb371f5f41d",
+    "toolName": "jobsearch_az_search_jobs",
+    "input": {
+     "query": "PASHA Bank analyst",
+     "type": "job"
+    }
+   }
+  },
+  {
+   "at": 487,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_07aff7d5-9d48-4486-80bb-2bb371f5f41d",
+    "output": {
+     "jobs": [
+      {
+       "title": "Baş Biznes Analitik (Core System)",
+       "company": "Pasha Bank",
+       "posted": "15 dec",
+       "slug": "pasha-bank-bas-biznes-analitik-core-system-359",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-bas-biznes-analitik-core-system-359"
+      },
+      {
+       "title": "Biznes Analitik (Core System)",
+       "company": "Pasha Bank",
+       "posted": "15 dec",
+       "slug": "pasha-bank-biznes-analitik-core-system-360",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-biznes-analitik-core-system-360"
+      },
+      {
+       "title": "Virtual müştəri xidmətləri departamentinin KOS müştərilərə dəstək şöbəsinin KOS müştərilərə dəstək 1 ((email & çat kanalı) qrupunun Baş mütəxəssisi",
+       "company": "Pasha Bank",
+       "posted": "28 dec",
+       "slug": "pasha-bank-virtual-musteri-xidmetleri-departamentinin-kos-musterilere-destek-sobesinin-kos-musterilere-destek-1-email-cat-kanali-qrupunun-bas-mutexessisi-2577",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-virtual-musteri-xidmetleri-departamentinin-kos-musterilere-destek-sobesinin-kos-musterilere-destek-1-email-cat-kanali-qrupunun-bas-mutexessisi-2577"
+      },
+      {
+       "title": "Maliyyə Risklərinin İdarə Edilməsi Departamentinin Direktoru",
+       "company": "Pasha Bank",
+       "posted": "9 dec",
+       "slug": "pasha-bank-maliyye-risklerinin-idare-edilmesi-departamentinin-direktoru-708",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-maliyye-risklerinin-idare-edilmesi-departamentinin-direktoru-708"
+      },
+      {
+       "title": "Keyfiyyətin Təminatı Ekspert Mərkəzinin Mütəxəssisi",
+       "company": "Pasha Bank",
+       "posted": "16 dec",
+       "slug": "pasha-bank-keyfiyyetin-teminati-ekspert-merkezinin-mutexessisi-221",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-keyfiyyetin-teminati-ekspert-merkezinin-mutexessisi-221"
+      },
+      {
+       "title": "Back-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi",
+       "company": "Pasha Bank",
+       "posted": "16 dec",
+       "slug": "pasha-bank-back-end-proqramlasdirma-funksional-sahesinin-mutexessisi-218",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-back-end-proqramlasdirma-funksional-sahesinin-mutexessisi-218"
+      },
+      {
+       "title": "Hesab və Ödəniş Xidmətləri üzrə Funksional Sahə Lideri",
+       "company": "Pasha Bank",
+       "posted": "15 dec",
+       "slug": "pasha-bank-hesab-ve-odenis-xidmetleri-uzre-funksional-sahe-lideri-353",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-hesab-ve-odenis-xidmetleri-uzre-funksional-sahe-lideri-353"
+      },
+      {
+       "title": "Kiçik və Orta Sahibkarlıq Bankçılığı departamentinin KOS Bakı Filialları üzrə Satış və Əməliyyatlar/ Bridge Plaza şöbəsinin Satış 1 qrupunun Kiçik Müştəri Meneceri",
+       "company": "Pasha Bank",
+       "posted": "16 dec",
+       "slug": "pasha-bank-kicik-ve-orta-sahibkarliq-bankciligi-departamentinin-kos-baki-filiallari-uzre-satis-ve-emeliyyatlar-bridge-plaza-sobesinin-satis-1-qrupunun-kicik-musteri-meneceri-245",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-kicik-ve-orta-sahibkarliq-bankciligi-departamentinin-kos-baki-filiallari-uzre-satis-ve-emeliyyatlar-bridge-plaza-sobesinin-satis-1-qrupunun-kicik-musteri-meneceri-245"
+      }
+     ],
+     "more": true
+    }
+   }
+  },
+  {
+   "at": 487,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 594,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 644,
+   "chunk": {
+    "type": "text-start",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 644,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Here"
+   }
+  },
+  {
+   "at": 644,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " are"
+   }
+  },
+  {
+   "at": 644,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " the"
+   }
+  },
+  {
+   "at": 644,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " analyst"
+   }
+  },
+  {
+   "at": 647,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 650,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "related"
+   }
+  },
+  {
+   "at": 653,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " openings"
+   }
+  },
+  {
+   "at": 653,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " at"
+   }
+  },
+  {
+   "at": 657,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " PAS"
+   }
+  },
+  {
+   "at": 659,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "HA"
+   }
+  },
+  {
+   "at": 659,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Bank"
+   }
+  },
+  {
+   "at": 659,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":\n\n"
+   }
+  },
+  {
+   "at": 662,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 662,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " **"
+   }
+  },
+  {
+   "at": 662,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "["
+   }
+  },
+  {
+   "at": 665,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Baş"
+   }
+  },
+  {
+   "at": 665,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Biz"
+   }
+  },
+  {
+   "at": 665,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nes"
+   }
+  },
+  {
+   "at": 668,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Anal"
+   }
+  },
+  {
+   "at": 668,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "itik"
+   }
+  },
+  {
+   "at": 668,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ("
+   }
+  },
+  {
+   "at": 671,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Core"
+   }
+  },
+  {
+   "at": 671,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " System"
+   }
+  },
+  {
+   "at": 671,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")]"
+   }
+  },
+  {
+   "at": 673,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "("
+   }
+  },
+  {
+   "at": 676,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 676,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 676,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 680,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 680,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 680,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 682,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 682,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 682,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/p"
+   }
+  },
+  {
+   "at": 684,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 684,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-bank"
+   }
+  },
+  {
+   "at": 684,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-bas"
+   }
+  },
+  {
+   "at": 687,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-b"
+   }
+  },
+  {
+   "at": 687,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "iz"
+   }
+  },
+  {
+   "at": 687,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nes"
+   }
+  },
+  {
+   "at": 690,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 690,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "anal"
+   }
+  },
+  {
+   "at": 690,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "itik"
+   }
+  },
+  {
+   "at": 693,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-core"
+   }
+  },
+  {
+   "at": 693,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-system"
+   }
+  },
+  {
+   "at": 693,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 695,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "359"
+   }
+  },
+  {
+   "at": 695,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")**"
+   }
+  },
+  {
+   "at": 695,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 698,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " newest"
+   }
+  },
+  {
+   "at": 703,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " posting"
+   }
+  },
+  {
+   "at": 705,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 705,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " senior"
+   }
+  },
+  {
+   "at": 709,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 713,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "level"
+   }
+  },
+  {
+   "at": 713,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " business"
+   }
+  },
+  {
+   "at": 715,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " analyst"
+   }
+  },
+  {
+   "at": 715,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " role"
+   }
+  },
+  {
+   "at": 715,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 719,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n"
+   }
+  },
+  {
+   "at": 719,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 719,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " **"
+   }
+  },
+  {
+   "at": 722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "["
+   }
+  },
+  {
+   "at": 722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Biz"
+   }
+  },
+  {
+   "at": 722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nes"
+   }
+  },
+  {
+   "at": 724,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Anal"
+   }
+  },
+  {
+   "at": 724,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "itik"
+   }
+  },
+  {
+   "at": 728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ("
+   }
+  },
+  {
+   "at": 728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Core"
+   }
+  },
+  {
+   "at": 728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " System"
+   }
+  },
+  {
+   "at": 731,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")]"
+   }
+  },
+  {
+   "at": 731,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "("
+   }
+  },
+  {
+   "at": 731,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 737,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 737,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 737,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 740,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 740,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/p"
+   }
+  },
+  {
+   "at": 740,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 743,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-bank"
+   }
+  },
+  {
+   "at": 743,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-b"
+   }
+  },
+  {
+   "at": 743,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "iz"
+   }
+  },
+  {
+   "at": 747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nes"
+   }
+  },
+  {
+   "at": 747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "anal"
+   }
+  },
+  {
+   "at": 750,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "itik"
+   }
+  },
+  {
+   "at": 750,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-core"
+   }
+  },
+  {
+   "at": 750,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-system"
+   }
+  },
+  {
+   "at": 752,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 752,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "360"
+   }
+  },
+  {
+   "at": 752,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")**"
+   }
+  },
+  {
+   "at": 757,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 757,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " similar"
+   }
+  },
+  {
+   "at": 759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " position"
+   }
+  },
+  {
+   "at": 759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " slightly"
+   }
+  },
+  {
+   "at": 762,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " lower"
+   }
+  },
+  {
+   "at": 762,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " senior"
+   }
+  },
+  {
+   "at": 765,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ity"
+   }
+  },
+  {
+   "at": 765,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 765,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n\n"
+   }
+  },
+  {
+   "at": 768,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Both"
+   }
+  },
+  {
+   "at": 768,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " match"
+   }
+  },
+  {
+   "at": 771,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " the"
+   }
+  },
+  {
+   "at": 771,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " “"
+   }
+  },
+  {
+   "at": 775,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "anal"
+   }
+  },
+  {
+   "at": 775,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "yst"
+   }
+  },
+  {
+   "at": 775,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "”"
+   }
+  },
+  {
+   "at": 778,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " focus"
+   }
+  },
+  {
+   "at": 781,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " you"
+   }
+  },
+  {
+   "at": 784,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " asked"
+   }
+  },
+  {
+   "at": 784,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " for"
+   }
+  },
+  {
+   "at": 784,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 791,
+   "chunk": {
+    "type": "text-end",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 791,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 791,
+   "chunk": {
+    "type": "finish",
+    "finishReason": "stop"
+   }
+  }
+ ]
+}

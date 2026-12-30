@@ -1,8 +1,17 @@
 import { tool } from 'ai';
 import { z } from 'zod';
 import { getJob, searchJobs } from '@/common/jobs/jobs';
+import type { Job, SearchResult } from '@/common/jobs/slim';
 
 const id = z.number().int().positive().optional();
+
+const withSalary = (jobs: Job[]) => jobs.map((job) => ({ ...job, salary: job.salary ?? 'not shown' }));
+
+const forModel = ({ jobs, city_not_confirmed: unconfirmed, ...rest }: SearchResult) => ({
+  ...rest,
+  jobs: withSalary(jobs),
+  ...(unconfirmed && { city_not_confirmed: withSalary(unconfirmed) }),
+});
 
 export const tools = {
   jobsearch_az_search_jobs: tool({
@@ -22,6 +31,7 @@ export const tools = {
       page: id,
     }),
     execute: (input) => searchJobs(input),
+    toModelOutput: ({ output }) => ({ type: 'json', value: forModel(output) }),
   }),
   jobsearch_az_get_job: tool({
     description: 'Read one listing: requirements, category and deadline.',

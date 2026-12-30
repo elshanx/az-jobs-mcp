@@ -2,5 +2,5 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
   "printWidth": 120,
-  "ignorePatterns": ["recordings", "tests/fixtures", "evals/results.json", "AGENTS.md"]
+  "ignorePatterns": ["recordings", "tests/fixtures", "evals/results", "AGENTS.md"]
 }

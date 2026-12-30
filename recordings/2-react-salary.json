@@ -1,0 +1,1095 @@
+{
+ "id": "2-react-salary",
+ "question": "React vakansiyaları tap, maaşı da göstər",
+ "model": "openai/gpt-oss-120b",
+ "recordedAt": "2026-12-30T21:31:04.863Z",
+ "chunks": [
+  {
+   "at": 262,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 413,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_5a7dace0-593e-424f-b50a-f3a5628aeda4",
+    "toolName": "jobsearch_az_search_jobs"
+   }
+  },
+  {
+   "at": 413,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_5a7dace0-593e-424f-b50a-f3a5628aeda4",
+    "inputTextDelta": "{\"query\":\"React\",\"sort\":1,\"type\":\"job\"}"
+   }
+  },
+  {
+   "at": 416,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_5a7dace0-593e-424f-b50a-f3a5628aeda4",
+    "toolName": "jobsearch_az_search_jobs",
+    "input": {
+     "query": "React",
+     "type": "job",
+     "sort": 1
+    }
+   }
+  },
+  {
+   "at": 777,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_5a7dace0-593e-424f-b50a-f3a5628aeda4",
+    "output": {
+     "jobs": [
+      {
+       "title": "Junior React Native Developer",
+       "company": "Devers",
+       "posted": "1 dec",
+       "slug": "devers-junior-react-native-developer-1314",
+       "url": "https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314"
+      },
+      {
+       "title": "Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi",
+       "company": "Pasha Bank",
+       "posted": "16 dec",
+       "slug": "pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220"
+      }
+     ],
+     "more": false,
+     "filters": [
+      "By salary"
+     ]
+    }
+   }
+  },
+  {
+   "at": 777,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 885,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 903,
+   "chunk": {
+    "type": "text-start",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 903,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 907,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 910,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Junior"
+   }
+  },
+  {
+   "at": 910,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " React"
+   }
+  },
+  {
+   "at": 910,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Native"
+   }
+  },
+  {
+   "at": 911,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Developer"
+   }
+  },
+  {
+   "at": 911,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 916,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " De"
+   }
+  },
+  {
+   "at": 916,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "vers"
+   }
+  },
+  {
+   "at": 916,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 918,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 918,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 918,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 927,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 927,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 927,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 928,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 928,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 928,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/de"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "vers"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-j"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "un"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ior"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-react"
+   }
+  },
+  {
+   "at": 933,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-native"
+   }
+  },
+  {
+   "at": 933,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-de"
+   }
+  },
+  {
+   "at": 933,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "veloper"
+   }
+  },
+  {
+   "at": 936,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 936,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "131"
+   }
+  },
+  {
+   "at": 936,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "4"
+   }
+  },
+  {
+   "at": 938,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")"
+   }
+  },
+  {
+   "at": 938,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 938,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " entry"
+   }
+  },
+  {
+   "at": 940,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "level"
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " salary"
+   }
+  },
+  {
+   "at": 946,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 947,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " in"
+   }
+  },
+  {
+   "at": 949,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " the"
+   }
+  },
+  {
+   "at": 949,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " listing"
+   }
+  },
+  {
+   "at": 949,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 952,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n"
+   }
+  },
+  {
+   "at": 952,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 952,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 954,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Front"
+   }
+  },
+  {
+   "at": 954,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-end"
+   }
+  },
+  {
+   "at": 957,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Pro"
+   }
+  },
+  {
+   "at": 957,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 957,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "laşdır"
+   }
+  },
+  {
+   "at": 959,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ma"
+   }
+  },
+  {
+   "at": 959,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Fun"
+   }
+  },
+  {
+   "at": 959,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ks"
+   }
+  },
+  {
+   "at": 963,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ional"
+   }
+  },
+  {
+   "at": 963,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " sah"
+   }
+  },
+  {
+   "at": 963,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "əsinin"
+   }
+  },
+  {
+   "at": 965,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " M"
+   }
+  },
+  {
+   "at": 965,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "üt"
+   }
+  },
+  {
+   "at": 965,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 969,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "x"
+   }
+  },
+  {
+   "at": 969,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 972,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ss"
+   }
+  },
+  {
+   "at": 972,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 972,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 974,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " P"
+   }
+  },
+  {
+   "at": 974,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 974,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Bank"
+   }
+  },
+  {
+   "at": 976,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 979,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 979,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 979,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 984,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 984,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 984,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 986,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 986,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 986,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/p"
+   }
+  },
+  {
+   "at": 987,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 988,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-bank"
+   }
+  },
+  {
+   "at": 988,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-front"
+   }
+  },
+  {
+   "at": 990,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-end"
+   }
+  },
+  {
+   "at": 990,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-pro"
+   }
+  },
+  {
+   "at": 990,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 992,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "las"
+   }
+  },
+  {
+   "at": 992,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "dir"
+   }
+  },
+  {
+   "at": 992,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ma"
+   }
+  },
+  {
+   "at": 997,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-f"
+   }
+  },
+  {
+   "at": 997,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "unks"
+   }
+  },
+  {
+   "at": 1000,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ional"
+   }
+  },
+  {
+   "at": 1000,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-s"
+   }
+  },
+  {
+   "at": 1000,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ah"
+   }
+  },
+  {
+   "at": 1002,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "es"
+   }
+  },
+  {
+   "at": 1002,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "inin"
+   }
+  },
+  {
+   "at": 1002,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-m"
+   }
+  },
+  {
+   "at": 1005,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "utex"
+   }
+  },
+  {
+   "at": 1005,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ess"
+   }
+  },
+  {
+   "at": 1007,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 1008,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 1008,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "220"
+   }
+  },
+  {
+   "at": 1010,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")"
+   }
+  },
+  {
+   "at": 1010,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 1010,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " senior"
+   }
+  },
+  {
+   "at": 1012,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " front"
+   }
+  },
+  {
+   "at": 1015,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 1015,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "end"
+   }
+  },
+  {
+   "at": 1015,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " role"
+   }
+  },
+  {
+   "at": 1018,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1018,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " salary"
+   }
+  },
+  {
+   "at": 1018,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " displayed"
+   }
+  },
+  {
+   "at": 1021,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 1021,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n\n"
+   }
+  },
+  {
+   "at": 1024,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "These"
+   }
+  },
+  {
+   "at": 1024,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " listings"
+   }
+  },
+  {
+   "at": 1027,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " mention"
+   }
+  },
+  {
+   "at": 1029,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " React"
+   }
+  },
+  {
+   "at": 1029,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 1032,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "related"
+   }
+  },
+  {
+   "at": 1032,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " work"
+   }
+  },
+  {
+   "at": 1035,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " and"
+   }
+  },
+  {
+   "at": 1035,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " include"
+   }
+  },
+  {
+   "at": 1035,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " salary"
+   }
+  },
+  {
+   "at": 1040,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " information"
+   }
+  },
+  {
+   "at": 1040,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "."
+   }
+  },
+  {
+   "at": 1041,
+   "chunk": {
+    "type": "text-end",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 1041,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 1041,
+   "chunk": {
+    "type": "finish",
+    "finishReason": "stop"
+   }
+  }
+ ]
+}
