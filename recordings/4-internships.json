@@ -2,95 +2,154 @@
  "id": "4-internships",
  "question": "Which internships are open now?",
  "model": "openai/gpt-oss-120b",
- "recordedAt": "2026-12-30T21:33:16.468Z",
+ "recordedAt": "2026-12-30T22:00:40.849Z",
  "chunks": [
   {
-   "at": 245,
+   "at": 1457,
    "chunk": {
     "type": "start-step"
    }
   },
   {
-   "at": 475,
+   "at": 1636,
    "chunk": {
     "type": "tool-input-start",
-    "toolCallId": "fc_0b524ce4-07e7-4b84-adec-1e77a02bdc50",
+    "toolCallId": "fc_344f5e11-84e0-4531-971e-8176ecef73db",
     "toolName": "jobsearch_az_search_jobs"
    }
   },
   {
-   "at": 475,
+   "at": 1636,
    "chunk": {
     "type": "tool-input-delta",
-    "toolCallId": "fc_0b524ce4-07e7-4b84-adec-1e77a02bdc50",
-    "inputTextDelta": "{\"job_type\":3,\"posted_within\":1,\"type\":\"internship\"}"
+    "toolCallId": "fc_344f5e11-84e0-4531-971e-8176ecef73db",
+    "inputTextDelta": "{\"job_type\":3,\"page\":1,\"sort\":4,\"type\":\"internship\"}"
    }
   },
   {
-   "at": 480,
+   "at": 1663,
    "chunk": {
     "type": "tool-input-available",
-    "toolCallId": "fc_0b524ce4-07e7-4b84-adec-1e77a02bdc50",
+    "toolCallId": "fc_344f5e11-84e0-4531-971e-8176ecef73db",
     "toolName": "jobsearch_az_search_jobs",
     "input": {
      "type": "internship",
      "job_type": 3,
-     "posted_within": 1
+     "sort": 4,
+     "page": 1
     }
    }
   },
   {
-   "at": 590,
+   "at": 1996,
    "chunk": {
     "type": "tool-output-available",
-    "toolCallId": "fc_0b524ce4-07e7-4b84-adec-1e77a02bdc50",
+    "toolCallId": "fc_344f5e11-84e0-4531-971e-8176ecef73db",
     "output": {
      "jobs": [
       {
-       "title": "HR Təcrübə proqramı",
-       "company": "HR Academy",
-       "posted": "Yesterday",
-       "slug": "hr-academy-hr-tecrube-proqrami-2613",
-       "url": "https://jobsearch.az/vacancies/hr-academy-hr-tecrube-proqrami-2613"
+       "title": "HR Təcrübə Proqramı",
+       "company": "Port Education Center",
+       "posted": "21 dec",
+       "slug": "port-education-center-hr-tecrube-proqrami-2103",
+       "url": "https://jobsearch.az/vacancies/port-education-center-hr-tecrube-proqrami-2103"
+      },
+      {
+       "title": "HR Karyera Proqramı",
+       "company": "Port Education Center",
+       "posted": "8 dec",
+       "slug": "port-education-center-hr-karyera-proqrami-897",
+       "url": "https://jobsearch.az/vacancies/port-education-center-hr-karyera-proqrami-897"
+      },
+      {
+       "title": " 1C Əməliyyatçı (Təchizat üzrə)",
+       "company": "Ram Holding",
+       "posted": "24 dec",
+       "slug": "ram-holding-1c-emeliyyatci-techizat-uzre-2432",
+       "url": "https://jobsearch.az/vacancies/ram-holding-1c-emeliyyatci-techizat-uzre-2432"
+      },
+      {
+       "title": "Təcrübəçi mühasib",
+       "company": "Fintech Lab MMC",
+       "posted": "23 dec",
+       "slug": "fintech-lab-mmc-tecrubeci-muhasib-2321",
+       "url": "https://jobsearch.az/vacancies/fintech-lab-mmc-tecrubeci-muhasib-2321"
+      },
+      {
+       "title": "Təcrübə proqramı - Kredit mütəxəssisi",
+       "company": "İnternational BOKT",
+       "salary": "400 ₼",
+       "posted": "15 dec",
+       "slug": "international-bokt-tecrube-proqrami-kredit-mutexessisi-283",
+       "url": "https://jobsearch.az/vacancies/international-bokt-tecrube-proqrami-kredit-mutexessisi-283"
+      },
+      {
+       "title": "Mühasibatlıq üzrə təcrübə proqramı ",
+       "company": "Business Accounting",
+       "posted": "25 dec",
+       "slug": "business-accounting-muhasibatliq-uzre-tecrube-proqrami-2473",
+       "url": "https://jobsearch.az/vacancies/business-accounting-muhasibatliq-uzre-tecrube-proqrami-2473"
+      },
+      {
+       "title": "Kredit mütəxəssisi təcrübə proqramı",
+       "company": "GL ASC",
+       "posted": "7 dec",
+       "slug": "gl-asc-kredit-mutexessisi-tecrube-proqrami-909",
+       "url": "https://jobsearch.az/vacancies/gl-asc-kredit-mutexessisi-tecrube-proqrami-909"
+      },
+      {
+       "title": "Kredit mütəxəssisi təcrübə proqramı",
+       "company": "GL ASC",
+       "posted": "25 dec",
+       "slug": "gl-asc-kredit-mutexessisi-tecrube-proqrami-2451",
+       "url": "https://jobsearch.az/vacancies/gl-asc-kredit-mutexessisi-tecrube-proqrami-2451"
       }
      ],
-     "more": false,
+     "more": true,
      "filters": [
       "Internship",
-      "1 day"
+      "Most viewed"
      ]
     }
    }
   },
   {
-   "at": 590,
+   "at": 2000,
    "chunk": {
     "type": "finish-step"
    }
   },
   {
-   "at": 697,
+   "at": 2181,
    "chunk": {
     "type": "start-step"
    }
   },
   {
-   "at": 715,
+   "at": 2248,
    "chunk": {
     "type": "text-start",
     "id": "txt-0"
    }
   },
   {
-   "at": 715,
+   "at": 2248,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "["
+    "delta": "-"
    }
   },
   {
-   "at": 717,
+   "at": 2251,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 2251,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -98,7 +157,7 @@
    }
   },
   {
-   "at": 717,
+   "at": 2251,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -106,7 +165,7 @@
    }
   },
   {
-   "at": 721,
+   "at": 2254,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -114,7 +173,7 @@
    }
   },
   {
-   "at": 721,
+   "at": 2254,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -122,175 +181,15 @@
    }
   },
   {
-   "at": 721,
+   "at": 2256,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " proqram"
+    "delta": " Pro"
    }
   },
   {
-   "at": 723,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ı"
-   }
-  },
-  {
-   "at": 723,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "]("
-   }
-  },
-  {
-   "at": 723,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "https"
-   }
-  },
-  {
-   "at": 726,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "://"
-   }
-  },
-  {
-   "at": 726,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "job"
-   }
-  },
-  {
-   "at": 729,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "search"
-   }
-  },
-  {
-   "at": 730,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ".az"
-   }
-  },
-  {
-   "at": 730,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "/v"
-   }
-  },
-  {
-   "at": 732,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ac"
-   }
-  },
-  {
-   "at": 732,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ancies"
-   }
-  },
-  {
-   "at": 732,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "/hr"
-   }
-  },
-  {
-   "at": 735,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-ac"
-   }
-  },
-  {
-   "at": 735,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "adem"
-   }
-  },
-  {
-   "at": 735,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "y"
-   }
-  },
-  {
-   "at": 738,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-"
-   }
-  },
-  {
-   "at": 738,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "hr"
-   }
-  },
-  {
-   "at": 738,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-te"
-   }
-  },
-  {
-   "at": 740,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "cr"
-   }
-  },
-  {
-   "at": 740,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ube"
-   }
-  },
-  {
-   "at": 740,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-pro"
-   }
-  },
-  {
-   "at": 743,
+   "at": 2257,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -298,15 +197,103 @@
    }
   },
   {
-   "at": 743,
+   "at": 2257,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "i"
+    "delta": "ı"
    }
   },
   {
-   "at": 743,
+   "at": 2312,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 2312,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 2312,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 2313,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 2313,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 2314,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 2314,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 2314,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 2314,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 2316,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/"
+   }
+  },
+  {
+   "at": 2316,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "port"
+   }
+  },
+  {
+   "at": 2316,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -314,15 +301,103 @@
    }
   },
   {
-   "at": 747,
+   "at": 2322,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "261"
+    "delta": "education"
    }
   },
   {
-   "at": 747,
+   "at": 2325,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-center"
+   }
+  },
+  {
+   "at": 2326,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2326,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "hr"
+   }
+  },
+  {
+   "at": 2326,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-te"
+   }
+  },
+  {
+   "at": 2326,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "cr"
+   }
+  },
+  {
+   "at": 2372,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ube"
+   }
+  },
+  {
+   "at": 2372,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-pro"
+   }
+  },
+  {
+   "at": 2372,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 2374,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "i"
+   }
+  },
+  {
+   "at": 2374,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2375,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "210"
+   }
+  },
+  {
+   "at": 2375,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -330,39 +405,63 @@
    }
   },
   {
-   "at": 747,
+   "at": 2394,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": ")"
+    "delta": "),"
    }
   },
   {
-   "at": 749,
+   "at": 2395,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " –"
+    "delta": " Port"
    }
   },
   {
-   "at": 749,
+   "at": 2395,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " posted"
+    "delta": " Education"
    }
   },
   {
-   "at": 753,
+   "at": 2395,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " yesterday"
+    "delta": " Center"
    }
   },
   {
-   "at": 753,
+   "at": 2395,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 2396,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " not"
+   }
+  },
+  {
+   "at": 2396,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 2396,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -370,100 +469,1324 @@
    }
   },
   {
-   "at": 753,
+   "at": 2396,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " matches"
+    "delta": " posted"
    }
   },
   {
-   "at": 756,
+   "at": 2396,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " the"
+    "delta": " "
    }
   },
   {
-   "at": 760,
+   "at": 2396,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " internship"
+    "delta": "21"
    }
   },
   {
-   "at": 763,
+   "at": 2397,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " type"
+    "delta": " "
    }
   },
   {
-   "at": 767,
+   "at": 2433,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " and"
+    "delta": "dec"
    }
   },
   {
-   "at": 771,
+   "at": 2433,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " is"
+    "delta": "  \n"
    }
   },
   {
-   "at": 771,
+   "at": 2433,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " the"
+    "delta": "-"
    }
   },
   {
-   "at": 775,
+   "at": 2436,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " newest"
+    "delta": " ["
    }
   },
   {
-   "at": 775,
+   "at": 2436,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " listing"
+    "delta": "HR"
    }
   },
   {
-   "at": 779,
+   "at": 2436,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "."
+    "delta": " K"
    }
   },
   {
-   "at": 780,
+   "at": 2437,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ary"
+   }
+  },
+  {
+   "at": 2437,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "era"
+   }
+  },
+  {
+   "at": 2437,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Pro"
+   }
+  },
+  {
+   "at": 2443,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 2443,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ı"
+   }
+  },
+  {
+   "at": 2443,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 2443,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 2444,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 2444,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 2444,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 2444,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 2444,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 2446,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 2446,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 2446,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/"
+   }
+  },
+  {
+   "at": 2446,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "port"
+   }
+  },
+  {
+   "at": 2449,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2450,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "education"
+   }
+  },
+  {
+   "at": 2450,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-center"
+   }
+  },
+  {
+   "at": 2450,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2450,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "hr"
+   }
+  },
+  {
+   "at": 2451,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-k"
+   }
+  },
+  {
+   "at": 2451,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ary"
+   }
+  },
+  {
+   "at": 2452,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "era"
+   }
+  },
+  {
+   "at": 2452,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-pro"
+   }
+  },
+  {
+   "at": 2452,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 2452,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "i"
+   }
+  },
+  {
+   "at": 2452,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2453,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "897"
+   }
+  },
+  {
+   "at": 2453,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 2453,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Port"
+   }
+  },
+  {
+   "at": 2453,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Education"
+   }
+  },
+  {
+   "at": 2453,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Center"
+   }
+  },
+  {
+   "at": 2454,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 2454,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " not"
+   }
+  },
+  {
+   "at": 2454,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 2455,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 2455,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " posted"
+   }
+  },
+  {
+   "at": 2455,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2456,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "8"
+   }
+  },
+  {
+   "at": 2456,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2456,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "dec"
+   }
+  },
+  {
+   "at": 2458,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n"
+   }
+  },
+  {
+   "at": 2458,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2458,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 2458,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "T"
+   }
+  },
+  {
+   "at": 2459,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 2459,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "crüb"
+   }
+  },
+  {
+   "at": 2459,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 2459,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "çi"
+   }
+  },
+  {
+   "at": 2459,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " mü"
+   }
+  },
+  {
+   "at": 2460,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "has"
+   }
+  },
+  {
+   "at": 2461,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ib"
+   }
+  },
+  {
+   "at": 2462,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 2462,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 2462,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 2462,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 2463,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 2463,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 2463,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 2465,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 2465,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 2467,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/"
+   }
+  },
+  {
+   "at": 2467,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "fin"
+   }
+  },
+  {
+   "at": 2468,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "tech"
+   }
+  },
+  {
+   "at": 2468,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-l"
+   }
+  },
+  {
+   "at": 2468,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ab"
+   }
+  },
+  {
+   "at": 2468,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-m"
+   }
+  },
+  {
+   "at": 2468,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "mc"
+   }
+  },
+  {
+   "at": 2469,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-te"
+   }
+  },
+  {
+   "at": 2470,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "cr"
+   }
+  },
+  {
+   "at": 2470,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ub"
+   }
+  },
+  {
+   "at": 2470,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "eci"
+   }
+  },
+  {
+   "at": 2470,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-m"
+   }
+  },
+  {
+   "at": 2470,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "uh"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asib"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "232"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "1"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 2471,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Fin"
+   }
+  },
+  {
+   "at": 2472,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "tech"
+   }
+  },
+  {
+   "at": 2472,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Lab"
+   }
+  },
+  {
+   "at": 2473,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " MMC"
+   }
+  },
+  {
+   "at": 2473,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 2473,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " not"
+   }
+  },
+  {
+   "at": 2474,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 2474,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 2474,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " posted"
+   }
+  },
+  {
+   "at": 2474,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "23"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "dec"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "T"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 2475,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "crüb"
+   }
+  },
+  {
+   "at": 2476,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 2477,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " proqram"
+   }
+  },
+  {
+   "at": 2478,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ı"
+   }
+  },
+  {
+   "at": 2478,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " -"
+   }
+  },
+  {
+   "at": 2478,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Kredit"
+   }
+  },
+  {
+   "at": 2478,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " mü"
+   }
+  },
+  {
+   "at": 2479,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "tə"
+   }
+  },
+  {
+   "at": 2479,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "x"
+   }
+  },
+  {
+   "at": 2479,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 2480,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ss"
+   }
+  },
+  {
+   "at": 2480,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 2481,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 2481,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 2481,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 2481,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 2482,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 2483,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 2483,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 2483,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 2483,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 2483,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/in"
+   }
+  },
+  {
+   "at": 2484,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ternational"
+   }
+  },
+  {
+   "at": 2484,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-b"
+   }
+  },
+  {
+   "at": 2484,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "okt"
+   }
+  },
+  {
+   "at": 2484,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-te"
+   }
+  },
+  {
+   "at": 2484,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "cr"
+   }
+  },
+  {
+   "at": 2485,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ube"
+   }
+  },
+  {
+   "at": 2485,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-pro"
+   }
+  },
+  {
+   "at": 2485,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 2485,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "i"
+   }
+  },
+  {
+   "at": 2486,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-k"
+   }
+  },
+  {
+   "at": 2486,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "redit"
+   }
+  },
+  {
+   "at": 2486,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-m"
+   }
+  },
+  {
+   "at": 2486,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "utex"
+   }
+  },
+  {
+   "at": 2489,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ess"
+   }
+  },
+  {
+   "at": 2489,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 2489,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 2490,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "283"
+   }
+  },
+  {
+   "at": 2490,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 2490,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " International"
+   }
+  },
+  {
+   "at": 2490,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " B"
+   }
+  },
+  {
+   "at": 2490,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "OK"
+   }
+  },
+  {
+   "at": 2491,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "T"
+   }
+  },
+  {
+   "at": 2491,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "400"
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "₼"
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 2492,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " posted"
+   }
+  },
+  {
+   "at": 2493,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2493,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "15"
+   }
+  },
+  {
+   "at": 2493,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 2493,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "dec"
+   }
+  },
+  {
+   "at": 2495,
    "chunk": {
     "type": "text-end",
     "id": "txt-0"
    }
   },
   {
-   "at": 780,
+   "at": 2495,
    "chunk": {
     "type": "finish-step"
    }
   },
   {
-   "at": 780,
+   "at": 2495,
    "chunk": {
     "type": "finish",
     "finishReason": "stop"

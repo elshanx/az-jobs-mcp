@@ -2,49 +2,49 @@
  "id": "5-requirements",
  "question": "Find a driver job in Baku and tell me what it requires",
  "model": "openai/gpt-oss-120b",
- "recordedAt": "2026-12-30T21:34:22.406Z",
+ "recordedAt": "2026-12-30T22:01:47.654Z",
  "chunks": [
   {
-   "at": 206,
+   "at": 669,
    "chunk": {
     "type": "start-step"
    }
   },
   {
-   "at": 313,
+   "at": 801,
    "chunk": {
     "type": "tool-input-start",
-    "toolCallId": "fc_d216bdcd-905d-448b-8fa6-af284c14c44a",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
     "toolName": "jobsearch_az_search_jobs"
    }
   },
   {
-   "at": 313,
+   "at": 801,
    "chunk": {
     "type": "tool-input-delta",
-    "toolCallId": "fc_d216bdcd-905d-448b-8fa6-af284c14c44a",
-    "inputTextDelta": "{\"job_type\":1,\"page\":1,\"query\":\"driver\",\"region\":1}"
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
+    "inputTextDelta": "{\"page\":1,\"query\":\"driver\",\"region\":1,\"type\":\"job\"}"
    }
   },
   {
-   "at": 315,
+   "at": 803,
    "chunk": {
     "type": "tool-input-available",
-    "toolCallId": "fc_d216bdcd-905d-448b-8fa6-af284c14c44a",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
     "toolName": "jobsearch_az_search_jobs",
     "input": {
      "query": "driver",
+     "type": "job",
      "region": 1,
-     "job_type": 1,
      "page": 1
     }
    }
   },
   {
-   "at": 527,
+   "at": 1053,
    "chunk": {
     "type": "tool-output-available",
-    "toolCallId": "fc_d216bdcd-905d-448b-8fa6-af284c14c44a",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
     "output": {
      "jobs": [
       {
@@ -99,6 +99,14 @@
        "url": "https://jobsearch.az/vacancies/motor-clinic-mmc-surucu-407"
       },
       {
+       "title": "Şəxsi sürücü ",
+       "company": "Sos Media AZ",
+       "city": "Bakı",
+       "posted": "24 dec",
+       "slug": "sos-media-az-sexsi-surucu-2408",
+       "url": "https://jobsearch.az/vacancies/sos-media-az-sexsi-surucu-2408"
+      },
+      {
        "title": "Sürücü",
        "company": "Phonezo Az",
        "city": "Bakı",
@@ -106,54 +114,108 @@
        "posted": "7 dec",
        "slug": "phonezo-az-surucu-931",
        "url": "https://jobsearch.az/vacancies/phonezo-az-surucu-931"
-      },
-      {
-       "title": "Sürücü",
-       "company": "Diamed Co.",
-       "city": "Bakı",
-       "salary": "600 ₼",
-       "posted": "10 dec",
-       "slug": "diamed-co-surucu-605",
-       "url": "https://jobsearch.az/vacancies/diamed-co-surucu-605"
       }
      ],
      "more": true,
      "filters": [
-      "Bakı",
-      "Full time"
+      "Bakı"
      ]
     }
    }
   },
   {
-   "at": 527,
+   "at": 1054,
    "chunk": {
     "type": "finish-step"
    }
   },
   {
-   "at": 668,
+   "at": 1234,
    "chunk": {
     "type": "start-step"
    }
   },
   {
-   "at": 730,
+   "at": 1329,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "toolName": "jobsearch_az_get_job"
+   }
+  },
+  {
+   "at": 1329,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "inputTextDelta": "{\"slug\":\"hotel-indigo-baku-driver-346\"}"
+   }
+  },
+  {
+   "at": 1331,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "toolName": "jobsearch_az_get_job",
+    "input": {
+     "slug": "hotel-indigo-baku-driver-346"
+    }
+   }
+  },
+  {
+   "at": 1415,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "output": {
+     "title": "Driver",
+     "company": "Hotel İndigo Baku",
+     "posted": "15 dec 2026",
+     "slug": "hotel-indigo-baku-driver-346",
+     "url": "https://jobsearch.az/vacancies/hotel-indigo-baku-driver-346",
+     "category": "Driving",
+     "deadline": "15 jan 2027",
+     "description": "At Hotel Indigo, we believe that every neighborhood has a story to tell. Inspired by the character, culture and local spirit of our surroundings, we create memorable experiences that connect our guests with the destination. We are looking for a friendly, responsible and service-oriented Driver to join our team and help our guests discover Baku with comfort and confidence.\nYour Day to Day\n - Do you enjoy driving and meeting people from different backgrounds? As a Hotel Driver, you will be one of the first friendly faces our guests meet.\nYour responsibilities will include:\n - Welcoming guests at the hotel entrance and assisting with their luggage.\n - Safely transporting hotel guests and clients upon request.\n - Providing airport pick-up and drop-off services, including VIP transfers.\n - Ensuring the vehicle is clean, well-maintained and ready for use.\n - Demonstrating excellent knowledge of Baku, its neighborhoods, landmarks and surrounding areas.\n - Creating a warm and welcoming first impression through attentive and professional service.\nWhat's your passion? Whether it's exploring the city, discovering local culture or meeting new people, at Hotel Indigo we value individuality and the unique experiences you bring to our team.\nWhat We Need From You\n - Valid B and D category driving licence.\n - High School diploma or equivalent.\n - At least one year of guest service or doorperson experience is preferred.\n - Fluent English is required; knowledge of other languages is an advantag"
+    }
+   }
+  },
+  {
+   "at": 1415,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 1597,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 1621,
    "chunk": {
     "type": "text-start",
     "id": "txt-0"
    }
   },
   {
-   "at": 730,
+   "at": 1621,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "["
+    "delta": "-"
    }
   },
   {
-   "at": 733,
+   "at": 1623,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 1623,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -161,63 +223,7 @@
    }
   },
   {
-   "at": 733,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " –"
-   }
-  },
-  {
-   "at": 737,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " Hotel"
-   }
-  },
-  {
-   "at": 737,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " İ"
-   }
-  },
-  {
-   "at": 739,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "nd"
-   }
-  },
-  {
-   "at": 740,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "igo"
-   }
-  },
-  {
-   "at": 740,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " B"
-   }
-  },
-  {
-   "at": 742,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "aku"
-   }
-  },
-  {
-   "at": 742,
+   "at": 1691,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -225,7 +231,7 @@
    }
   },
   {
-   "at": 742,
+   "at": 1691,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -233,7 +239,7 @@
    }
   },
   {
-   "at": 744,
+   "at": 1712,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -241,7 +247,7 @@
    }
   },
   {
-   "at": 744,
+   "at": 1712,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -249,7 +255,7 @@
    }
   },
   {
-   "at": 744,
+   "at": 1712,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -257,7 +263,7 @@
    }
   },
   {
-   "at": 748,
+   "at": 1713,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -265,7 +271,7 @@
    }
   },
   {
-   "at": 748,
+   "at": 1713,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -273,7 +279,7 @@
    }
   },
   {
-   "at": 748,
+   "at": 1720,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -281,7 +287,7 @@
    }
   },
   {
-   "at": 750,
+   "at": 1720,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -289,7 +295,7 @@
    }
   },
   {
-   "at": 750,
+   "at": 1721,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -297,7 +303,7 @@
    }
   },
   {
-   "at": 750,
+   "at": 1721,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -305,7 +311,7 @@
    }
   },
   {
-   "at": 753,
+   "at": 1721,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -313,7 +319,7 @@
    }
   },
   {
-   "at": 753,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -321,7 +327,7 @@
    }
   },
   {
-   "at": 753,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -329,7 +335,7 @@
    }
   },
   {
-   "at": 756,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -337,7 +343,7 @@
    }
   },
   {
-   "at": 756,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -345,7 +351,7 @@
    }
   },
   {
-   "at": 756,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -353,23 +359,47 @@
    }
   },
   {
-   "at": 759,
+   "at": 1722,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": ")"
+    "delta": "),"
    }
   },
   {
-   "at": 759,
+   "at": 1726,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " –"
+    "delta": " Hotel"
    }
   },
   {
-   "at": 759,
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " İ"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nd"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "igo"
+   }
+  },
+  {
+   "at": 1726,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -377,7 +407,7 @@
    }
   },
   {
-   "at": 762,
+   "at": 1727,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -385,7 +415,7 @@
    }
   },
   {
-   "at": 762,
+   "at": 1727,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -393,15 +423,135 @@
    }
   },
   {
-   "at": 792,
+   "at": 1728,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " full"
+    "delta": " Bakı"
    }
   },
   {
-   "at": 792,
+   "at": 1728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " not"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " **"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Requirements"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":**"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " valid"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " B"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " &"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " D"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " category"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " licence"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " high"
+   }
+  },
+  {
+   "at": 1734,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -409,263 +559,23 @@
    }
   },
   {
-   "at": 792,
+   "at": 1734,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "time"
+    "delta": "school"
    }
   },
   {
-   "at": 792,
+   "at": 1741,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "."
+    "delta": " diploma"
    }
   },
   {
-   "at": 793,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "  \n"
-   }
-  },
-  {
-   "at": 793,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "[S"
-   }
-  },
-  {
-   "at": 793,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ürü"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "cü"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " –"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " On"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "volt"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " MMC"
-   }
-  },
-  {
-   "at": 794,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "]("
-   }
-  },
-  {
-   "at": 795,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "https"
-   }
-  },
-  {
-   "at": 795,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "://"
-   }
-  },
-  {
-   "at": 795,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "job"
-   }
-  },
-  {
-   "at": 796,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "search"
-   }
-  },
-  {
-   "at": 796,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ".az"
-   }
-  },
-  {
-   "at": 796,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "/v"
-   }
-  },
-  {
-   "at": 797,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ac"
-   }
-  },
-  {
-   "at": 797,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ancies"
-   }
-  },
-  {
-   "at": 797,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "/on"
-   }
-  },
-  {
-   "at": 799,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "volt"
-   }
-  },
-  {
-   "at": 799,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-m"
-   }
-  },
-  {
-   "at": 799,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "mc"
-   }
-  },
-  {
-   "at": 800,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-sur"
-   }
-  },
-  {
-   "at": 800,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ucu"
-   }
-  },
-  {
-   "at": 800,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-"
-   }
-  },
-  {
-   "at": 801,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "114"
-   }
-  },
-  {
-   "at": 801,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "9"
-   }
-  },
-  {
-   "at": 801,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ")"
-   }
-  },
-  {
-   "at": 802,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " –"
-   }
-  },
-  {
-   "at": 802,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " B"
-   }
-  },
-  {
-   "at": 802,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "aku"
-   }
-  },
-  {
-   "at": 803,
+   "at": 1741,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -673,31 +583,23 @@
    }
   },
   {
-   "at": 803,
+   "at": 1741,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " salary"
+    "delta": " ≥"
    }
   },
   {
-   "at": 849,
+   "at": 1745,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " "
+    "delta": "1"
    }
   },
   {
-   "at": 849,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "800"
-   }
-  },
-  {
-   "at": 849,
+   "at": 1745,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
@@ -705,508 +607,180 @@
    }
   },
   {
-   "at": 851,
+   "at": 1745,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "₼"
+    "delta": "year"
    }
   },
   {
-   "at": 851,
+   "at": 1746,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "."
+    "delta": " guest"
    }
   },
   {
-   "at": 851,
+   "at": 1746,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "  \n"
+    "delta": "‑"
    }
   },
   {
-   "at": 856,
+   "at": 1747,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "[S"
+    "delta": "service"
    }
   },
   {
-   "at": 856,
+   "at": 1747,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "ürü"
+    "delta": " or"
    }
   },
   {
-   "at": 856,
+   "at": 1747,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "cü"
+    "delta": " door"
    }
   },
   {
-   "at": 856,
+   "at": 1748,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " –"
+    "delta": "‑"
    }
   },
   {
-   "at": 856,
+   "at": 1749,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " Motor"
+    "delta": "person"
    }
   },
   {
-   "at": 856,
+   "at": 1749,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " Clinic"
+    "delta": " experience"
    }
   },
   {
-   "at": 856,
+   "at": 1749,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": " MMC"
+    "delta": " ("
    }
   },
   {
-   "at": 856,
+   "at": 1759,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "]("
+    "delta": "preferred"
    }
   },
   {
-   "at": 858,
+   "at": 1759,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "https"
+    "delta": "),"
    }
   },
   {
-   "at": 858,
+   "at": 1759,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "://"
+    "delta": " fluent"
    }
   },
   {
-   "at": 858,
+   "at": 1763,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "job"
+    "delta": " English"
    }
   },
   {
-   "at": 858,
+   "at": 1763,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "search"
+    "delta": " ("
    }
   },
   {
-   "at": 858,
+   "at": 1763,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": ".az"
+    "delta": "other"
    }
   },
   {
-   "at": 858,
+   "at": 1763,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "/v"
+    "delta": " languages"
    }
   },
   {
-   "at": 858,
+   "at": 1763,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "ac"
+    "delta": " a"
    }
   },
   {
-   "at": 858,
+   "at": 1764,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "ancies"
+    "delta": " plus"
    }
   },
   {
-   "at": 858,
+   "at": 1765,
    "chunk": {
     "type": "text-delta",
     "id": "txt-0",
-    "delta": "/m"
+    "delta": ")."
    }
   },
   {
-   "at": 859,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "otor"
-   }
-  },
-  {
-   "at": 860,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-cl"
-   }
-  },
-  {
-   "at": 860,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "inic"
-   }
-  },
-  {
-   "at": 860,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-m"
-   }
-  },
-  {
-   "at": 860,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "mc"
-   }
-  },
-  {
-   "at": 860,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-sur"
-   }
-  },
-  {
-   "at": 861,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "ucu"
-   }
-  },
-  {
-   "at": 862,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "-"
-   }
-  },
-  {
-   "at": 862,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "407"
-   }
-  },
-  {
-   "at": 864,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ")"
-   }
-  },
-  {
-   "at": 864,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " –"
-   }
-  },
-  {
-   "at": 864,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " B"
-   }
-  },
-  {
-   "at": 865,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "aku"
-   }
-  },
-  {
-   "at": 865,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ","
-   }
-  },
-  {
-   "at": 865,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " salary"
-   }
-  },
-  {
-   "at": 867,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " "
-   }
-  },
-  {
-   "at": 867,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "600"
-   }
-  },
-  {
-   "at": 867,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " "
-   }
-  },
-  {
-   "at": 921,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "₼"
-   }
-  },
-  {
-   "at": 921,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "."
-   }
-  },
-  {
-   "at": 921,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "  \n\n"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "To"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " see"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " the"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " specific"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " requirements"
-   }
-  },
-  {
-   "at": 922,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " for"
-   }
-  },
-  {
-   "at": 923,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " any"
-   }
-  },
-  {
-   "at": 923,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " of"
-   }
-  },
-  {
-   "at": 923,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " these"
-   }
-  },
-  {
-   "at": 923,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " listings"
-   }
-  },
-  {
-   "at": 924,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": ","
-   }
-  },
-  {
-   "at": 924,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " ask"
-   }
-  },
-  {
-   "at": 924,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " for"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " the"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " details"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " of"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " the"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " chosen"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": " job"
-   }
-  },
-  {
-   "at": 926,
-   "chunk": {
-    "type": "text-delta",
-    "id": "txt-0",
-    "delta": "."
-   }
-  },
-  {
-   "at": 927,
+   "at": 1768,
    "chunk": {
     "type": "text-end",
     "id": "txt-0"
    }
   },
   {
-   "at": 927,
+   "at": 1768,
    "chunk": {
     "type": "finish-step"
    }
   },
   {
-   "at": 927,
+   "at": 1768,
    "chunk": {
     "type": "finish",
     "finishReason": "stop"

@@ -2,7 +2,7 @@ import { linksIn } from '@/common/chat/links';
 import { foundJobs, textOf } from '@/common/chat/turns';
 import type { ChatMessage } from '@/common/chat/types';
 import type { SearchInput } from '@/common/jobs/jobs';
-import { linesWithoutLink, salaryClaims } from './claims';
+import { cityClaims, linesWithoutLink, salaryClaims } from './claims';
 import type { EvalQuestion } from './questions';
 
 const MAX_WORDS = 110;
@@ -38,6 +38,7 @@ export function problemsIn({ tool, anyOf, answerLetters }: EvalQuestion, reply: 
   const unknown = linksIn(text).filter((url) => !known.has(url));
   const unlinked = linesWithoutLink(text, all).length;
   const wrongSalaries = salaryClaims(text, all);
+  const unsureCities = cityClaims(text, unconfirmed).length;
   const unasked = unaskedFilters(inputs, anyOf);
   const filtersMatch = !anyOf || inputs.some((input) => anyOf.some((expected) => matches(input, expected)));
   const ownWords = text.replace(/\[[^\]]*\]\([^)]*\)/g, '');
@@ -51,6 +52,7 @@ export function problemsIn({ tool, anyOf, answerLetters }: EvalQuestion, reply: 
     unknown.length > 0 && `links the tools did not return: ${unknown.join(', ')}`,
     unlinked > 0 && `${unlinked} jobs named without a link`,
     wrongSalaries.length > 0 && `wrong salary claims: ${wrongSalaries.join('; ')}`,
+    unsureCities > 0 && `${unsureCities} jobs without a warning that the city is not confirmed`,
     answerLetters !== undefined && !answerLetters.test(ownWords) && 'answered in another language',
     text.split(/\s+/).length > MAX_WORDS && 'answer too long',
   ].filter((problem) => problem !== false);

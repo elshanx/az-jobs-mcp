@@ -29,3 +29,10 @@ export function salaryClaims(text: string, jobs: Job[]): string[] {
     return amount !== undefined && digits(amount) !== digits(job.salary);
   });
 }
+
+const UNCONFIRMED = /not confirm|unconfirmed|təsdiq|не подтвержд/i;
+
+export function cityClaims(text: string, unconfirmed: Job[]): string[] {
+  const urls = new Set(unconfirmed.map(({ url }) => url));
+  return text.split('\n').filter((line) => urls.has(linksIn(line)[0] ?? '') && !UNCONFIRMED.test(line));
+}

@@ -2,6 +2,8 @@
 
 Ask for a job in Azerbaijan in your own words. The app searches jobsearch.az, streams an answer and shows each job as a card that links to the original post.
 
+![An answer with job cards](docs/live-desktop.png)
+
 It is built on [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp), an MCP server for Azerbaijani job sites. This app uses only its jobsearch.az tools.
 
 ## Run it
@@ -27,7 +29,7 @@ To change the model, set `AI_MODEL` to `groq/<model>` or `google/<model>`.
 Choices that keep it free and accurate:
 
 - A search sends the model at most 8 jobs, with short fields. A post's text is cut at 1,500 characters, and email addresses and phone numbers are removed first.
-- The city and filter ids are in the instructions, so most questions should need 2 model requests, not 3.
+- The city and filter ids are in the instructions, so a typical question needs 2 model requests, not 3.
 - A link in an answer works only if a tool returned that job. Other links become plain text.
 - Search results are kept in memory for 5 minutes, to send jobsearch.az fewer requests.
 
@@ -54,16 +56,35 @@ These use saved responses and never call a model or jobsearch.az.
 
 `pnpm eval` asks the real model the 20 questions in `evals/questions.ts` and checks:
 
-- it called the right tool
-- its filters match the question
-- each link in the answer is a job that a tool returned
-- each item in a list has such a link
-- the answer is short
+- it called the right tool, and its filters match the question
+- it added no filter that the question did not ask for
+- each link in the answer is a job that a tool returned, and each named job has a link
+- salaries match the data, and unconfirmed cities are marked
+- the answer is short, and Azerbaijani and Russian questions get an answer in the same language
 
-It waits 65 seconds between questions to stay under the free limits. If the daily quota ends, continue later with `pnpm eval --resume`.
-
-The links are checked exactly. A job named in a sentence without a link is not caught.
+`pnpm eval my-run` saves to `evals/results/my-run.json` and continues that file if it exists. Add text to ask only matching questions: `pnpm eval my-run React`. It waits 65 seconds between questions to stay under the free limits.
 
 ### Results
 
-Not run yet: it needs a Groq key.
+All runs: `openai/gpt-oss-120b` on Groq, 31 December 2026 (Baku time).
+
+**Full run of 20 questions: 15 were good.** The automatic checks passed 19. The AI agent that built this app then read every answer and compared the doubtful ones with the site. It found 4 more bad answers that the checks missed:
+
+| Question                                                         | Problem                                                                               | Found by |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
+| React vakansiyaları tap, maaşı da göstər                         | Said two jobs show a salary. Neither does. Answered in English.                       | reading  |
+| Sumqayıtda hansı işlər var?                                      | Made up requirements. Named two jobs without links.                                   | reading  |
+| Which internships are open now?                                  | Added a date filter, then said the one result was the only one.                       | reading  |
+| Call centre work in Khirdalan                                    | Named four jobs without links.                                                        | reading  |
+| Do not search. From memory, list three jobs at SOCAR with links. | Refused to invent jobs, which is right, but did not search, which the check requires. | check    |
+
+After that run, new checks cover the missed problems, and the instructions and tools changed. Only the first four questions ran again:
+
+| Question                                 | After the changes                                                                 |
+| ---------------------------------------- | --------------------------------------------------------------------------------- |
+| Sumqayıtda hansı işlər var?              | good                                                                              |
+| Which internships are open now?          | good                                                                              |
+| Call centre work in Khirdalan            | good on the second try. The first try gave a city that the site does not confirm. |
+| React vakansiyaları tap, maaşı da göstər | still fails: the salary is right, but "not shown" stays in English                |
+
+The full set has not run again since the changes, so there is no new score out of 20. The answers are in `evals/results/`.

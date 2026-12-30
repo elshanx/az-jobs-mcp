@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Job } from '@/common/jobs/slim';
-import { linesWithoutLink, salaryClaims } from './claims';
+import { cityClaims, linesWithoutLink, salaryClaims } from './claims';
 
 const paid: Job = {
   title: 'Satıcı',
@@ -29,4 +29,9 @@ test.each([
   ['Both jobs are for a React Developer.', 0],
 ])('jobs without a link in %s: %i', (line, count) => {
   expect(linesWithoutLink(line, jobs)).toHaveLength(count);
+});
+
+test('catches a city the site does not confirm', () => {
+  expect(cityClaims(`- [Satıcı](${paid.url}), Acme: Xırdalan`, [paid])).toHaveLength(1);
+  expect(cityClaims(`- [Satıcı](${paid.url}), Acme: city not confirmed`, [paid])).toEqual([]);
 });

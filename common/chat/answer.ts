@@ -19,7 +19,7 @@ async function* modelChunks({ messages, chosen, signal }: Question): AsyncGenera
   let failure: unknown;
   const result = streamText({
     model: chosen.model,
-    instructions: instructions(await getFilters()),
+    instructions: instructions(await getFilters(), messages.at(-1)?.content ?? ''),
     messages,
     tools,
     reasoning: 'low',

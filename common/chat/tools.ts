@@ -10,7 +10,9 @@ const withSalary = (jobs: Job[]) => jobs.map((job) => ({ ...job, salary: job.sal
 const forModel = ({ jobs, city_not_confirmed: unconfirmed, ...rest }: SearchResult) => ({
   ...rest,
   jobs: withSalary(jobs),
-  ...(unconfirmed && { city_not_confirmed: withSalary(unconfirmed) }),
+  ...(unconfirmed && {
+    city_not_confirmed: withSalary(unconfirmed).map((job) => ({ ...job, city: 'not confirmed' })),
+  }),
 });
 
 export const tools = {
