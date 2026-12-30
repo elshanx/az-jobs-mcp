@@ -4,6 +4,7 @@ import { foundJobs, textOf, type Turn } from '@/common/chat/turns';
 import { JobResults } from '@/common/components/JobResults';
 import { formatDay } from '@/common/utils/formatDay';
 import { Answer } from './Answer';
+import { Failure } from './Failure';
 import { Fallback } from './Fallback';
 import { JobsLoading } from './JobsLoading';
 import { Steps } from './Steps';
@@ -13,12 +14,14 @@ export type TurnState = 'running' | 'done' | 'stopped' | 'failed';
 interface TurnPanelProps {
   turn: Turn;
   state: TurnState;
-  onRetry: () => void;
+  onRetry?: () => void;
 }
 
 export function TurnPanel({ turn: { question, reply }, state, onRetry }: TurnPanelProps) {
   const panel = useRef<HTMLElement>(null);
-  useEffect(() => panel.current?.scrollIntoView({ block: 'start' }), []);
+  useEffect(() => {
+    void panel.current?.scrollIntoView({ block: 'start' });
+  }, []);
 
   const found = foundJobs(reply);
   const all = [...found.jobs, ...found.unconfirmed];
@@ -50,15 +53,8 @@ export function TurnPanel({ turn: { question, reply }, state, onRetry }: TurnPan
           <Steps parts={reply?.parts ?? []} state={state} />
           {text && <Answer text={text} jobs={all} running={state === 'running'} />}
           {state === 'stopped' && <p className="text-soft">You stopped this answer.</p>}
-          {state === 'failed' && (
-            <div role="alert" className="grid justify-items-start gap-3">
-              <p className="text-bad">The answer did not arrive. Check your connection, then try again.</p>
-              <button type="button" onClick={onRetry} className="button bg-raised hover:bg-hover">
-                Try again
-              </button>
-            </div>
-          )}
-          {model && state !== 'running' && (
+          {state === 'failed' && <Failure onRetry={onRetry} />}
+          {model && text && state === 'done' && (
             <p className="text-sm text-soft">Answered by {model}. Check the post before you apply.</p>
           )}
         </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import type { RecordingSummary } from '@/common/chat/recordings';
-import { foundJobs } from '@/common/chat/turns';
+import { foundJobs, type Turn } from '@/common/chat/turns';
 import { Composer } from './Composer';
 import { Examples } from './Examples';
 import { TurnPanel, type TurnState } from './TurnPanel';
@@ -18,16 +18,16 @@ export function Chat({ aiReady, initialLeft, recordings }: ChatProps) {
   const last = turns.at(-1);
   const isEmpty = !last;
 
-  function stateOf(id: string): TurnState {
+  function stateOf({ id, reply }: Turn): TurnState {
     if (stoppedIds.includes(id)) return 'stopped';
-    if (id !== last?.id) return 'done';
+    if (id !== last?.id) return reply?.parts.length ? 'done' : 'failed';
     if (failed) return 'failed';
     return busy ? 'running' : 'done';
   }
 
   function announcement(): string {
     if (!last) return '';
-    const state = stateOf(last.id);
+    const state = stateOf(last);
     if (state !== 'done') return { running: 'Searching', stopped: 'Stopped', failed: 'The answer failed' }[state];
     const { jobs, unconfirmed } = foundJobs(last.reply);
     return `Answer ready. ${jobs.length + unconfirmed.length} jobs shown.`;
@@ -47,7 +47,9 @@ export function Chat({ aiReady, initialLeft, recordings }: ChatProps) {
       {turns.length > 0 && (
         <div className="grid gap-5 pb-8">
           {turns.map((turn) => (
-            <TurnPanel key={turn.id} turn={turn} state={stateOf(turn.id)} onRetry={retry} />
+            <div key={turn.id} className={turn === last && turns.length > 1 ? 'min-h-[calc(100dvh-15rem)]' : undefined}>
+              <TurnPanel turn={turn} state={stateOf(turn)} onRetry={turn === last ? retry : undefined} />
+            </div>
           ))}
         </div>
       )}

@@ -50,7 +50,7 @@ async function ask(question = 'accountant in Baku') {
 }
 
 beforeEach(() => {
-  Element.prototype.scrollIntoView = vi.fn();
+  Element.prototype.scrollIntoView = vi.fn(() => Promise.resolve());
 });
 afterEach(cleanup);
 

@@ -15,12 +15,23 @@ export function JobCard({ job, named = false }: JobCardProps) {
         href={url}
         target="_blank"
         rel="noreferrer"
-        className="font-medium leading-snug wrap-anywhere after:absolute after:inset-0 after:rounded-[13px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-lit"
+        className={`${salary ? '' : 'col-span-2'} font-medium leading-snug wrap-anywhere after:absolute after:inset-0 after:rounded-[13px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-lit`}
       >
-        {title}
+        {title}&nbsp;
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          aria-hidden="true"
+          className="ml-1 inline w-2.5 text-soft"
+        >
+          <path d="M2 10 10 2M4 2h6v6" />
+        </svg>
         <span className="sr-only"> (opens the post on jobsearch.az)</span>
       </a>
-      <span className="text-right font-medium whitespace-nowrap text-lit">{salary}</span>
+      {salary && <span className="text-right font-medium whitespace-nowrap text-lit">{salary}</span>}
       <span className="text-sm text-soft wrap-anywhere">{company ?? 'Company not shown'}</span>
       <span className="text-right text-sm whitespace-nowrap text-soft">{facts}</span>
       {named && <span className="col-span-2 mt-1 text-sm text-lit">Named in the answer</span>}
