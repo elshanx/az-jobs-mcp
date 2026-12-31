@@ -1,0 +1,151 @@
+[
+  {
+    "question": "React vakansiyaları tap, maaşı da göstər",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T22:08:56.075Z",
+    "seconds": 1.18,
+    "problems": [
+      "answered in another language"
+    ],
+    "answer": "- [Junior React Native Developer](https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314), Devers: not shown  \n- [Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220), Pasha Bank: not shown",
+    "parts": [
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "tool-jobsearch_az_search_jobs",
+        "toolCallId": "fc_def3f681-88ab-40e2-8f6c-22f11214c5a0",
+        "state": "output-available",
+        "input": {
+          "query": "React",
+          "type": "job"
+        },
+        "output": {
+          "jobs": [
+            {
+              "title": "Junior React Native Developer",
+              "company": "Devers",
+              "posted": "1 dec",
+              "slug": "devers-junior-react-native-developer-1314",
+              "url": "https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314"
+            },
+            {
+              "title": "Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi",
+              "company": "Pasha Bank",
+              "posted": "16 dec",
+              "slug": "pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220",
+              "url": "https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220"
+            }
+          ],
+          "more": false
+        }
+      },
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "text",
+        "text": "- [Junior React Native Developer](https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314), Devers: not shown  \n- [Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220), Pasha Bank: not shown",
+        "state": "done"
+      }
+    ]
+  },
+  {
+    "question": "Call centre work in Khirdalan",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-30T22:10:02.021Z",
+    "seconds": 0.934,
+    "problems": [],
+    "answer": "- [Operator call center](https://jobsearch.az/vacancies/azericard-operator-call-center-1374), Azericard: not confirmed, not shown  \n- [Call center agenti](https://jobsearch.az/vacancies/group-motors-call-center-agenti-528), Group Motors: not confirmed, not shown  \n- [Call Center Operator](https://jobsearch.az/vacancies/efendiler-group-call-center-operator-301), Efendiler Group: not confirmed, 1 200 ₼  \n- [Call center üzrə əməkdaş](https://jobsearch.az/vacancies/rifah-group-call-center-uzre-emekdas-2369), Rifah Group: not confirmed, 500 ₼",
+    "parts": [
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "tool-jobsearch_az_search_jobs",
+        "toolCallId": "fc_2085eb9d-29a5-41d9-ac1c-d79f475d59fc",
+        "state": "output-available",
+        "input": {
+          "query": "Call centre",
+          "type": "job",
+          "region": 3
+        },
+        "output": {
+          "jobs": [],
+          "more": false,
+          "filters": [
+            "Xırdalan"
+          ],
+          "city_not_confirmed": [
+            {
+              "title": "Operator call center",
+              "company": "Azericard",
+              "posted": "1 dec",
+              "slug": "azericard-operator-call-center-1374",
+              "url": "https://jobsearch.az/vacancies/azericard-operator-call-center-1374"
+            },
+            {
+              "title": "Call center agenti",
+              "company": "Group Motors",
+              "posted": "11 dec",
+              "slug": "group-motors-call-center-agenti-528",
+              "url": "https://jobsearch.az/vacancies/group-motors-call-center-agenti-528"
+            },
+            {
+              "title": "Operator call center",
+              "company": "Azericard",
+              "posted": "24 dec",
+              "slug": "azericard-operator-call-center-2433",
+              "url": "https://jobsearch.az/vacancies/azericard-operator-call-center-2433"
+            },
+            {
+              "title": "Call Center Operator",
+              "company": "Carlink",
+              "posted": "21 dec",
+              "slug": "carlink-call-center-operator-2142",
+              "url": "https://jobsearch.az/vacancies/carlink-call-center-operator-2142"
+            },
+            {
+              "title": "Call Center Operator",
+              "company": "Efendiler Group",
+              "salary": "1 200 ₼",
+              "posted": "15 dec",
+              "slug": "efendiler-group-call-center-operator-301",
+              "url": "https://jobsearch.az/vacancies/efendiler-group-call-center-operator-301"
+            },
+            {
+              "title": "Call center şöbəsinin mütəxəssisi",
+              "company": "Merkuri BOKT",
+              "posted": "16 dec",
+              "slug": "merkuri-bokt-call-center-sobesinin-mutexessisi-256",
+              "url": "https://jobsearch.az/vacancies/merkuri-bokt-call-center-sobesinin-mutexessisi-256"
+            },
+            {
+              "title": "Call center üzrə əməkdaş",
+              "company": "Rifah Group",
+              "salary": "500 ₼",
+              "posted": "23 dec",
+              "slug": "rifah-group-call-center-uzre-emekdas-2369",
+              "url": "https://jobsearch.az/vacancies/rifah-group-call-center-uzre-emekdas-2369"
+            },
+            {
+              "title": "Оператор в call center",
+              "company": "Sağlam Ailə",
+              "posted": "23 dec",
+              "slug": "saglam-aile-operator-v-call-center-2270",
+              "url": "https://jobsearch.az/vacancies/saglam-aile-operator-v-call-center-2270"
+            }
+          ]
+        }
+      },
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "text",
+        "text": "- [Operator call center](https://jobsearch.az/vacancies/azericard-operator-call-center-1374), Azericard: not confirmed, not shown  \n- [Call center agenti](https://jobsearch.az/vacancies/group-motors-call-center-agenti-528), Group Motors: not confirmed, not shown  \n- [Call Center Operator](https://jobsearch.az/vacancies/efendiler-group-call-center-operator-301), Efendiler Group: not confirmed, 1 200 ₼  \n- [Call center üzrə əməkdaş](https://jobsearch.az/vacancies/rifah-group-call-center-uzre-emekdas-2369), Rifah Group: not confirmed, 500 ₼",
+        "state": "done"
+      }
+    ]
+  }
+]

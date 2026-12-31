@@ -1,0 +1,923 @@
+{
+ "id": "2-react-salary",
+ "question": "React vakansiyaları tap, maaşı da göstər",
+ "model": "openai/gpt-oss-120b",
+ "recordedAt": "2026-12-31T11:38:33.863Z",
+ "chunks": [
+  {
+   "at": 232,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 338,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_57a96d8b-87e6-4ed3-aa06-c7af6973f03f",
+    "toolName": "jobsearch_az_search_jobs"
+   }
+  },
+  {
+   "at": 338,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_57a96d8b-87e6-4ed3-aa06-c7af6973f03f",
+    "inputTextDelta": "{\"query\":\"React\",\"type\":\"job\"}"
+   }
+  },
+  {
+   "at": 343,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_57a96d8b-87e6-4ed3-aa06-c7af6973f03f",
+    "toolName": "jobsearch_az_search_jobs",
+    "input": {
+     "query": "React",
+     "type": "job"
+    }
+   }
+  },
+  {
+   "at": 716,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_57a96d8b-87e6-4ed3-aa06-c7af6973f03f",
+    "output": {
+     "jobs": [
+      {
+       "title": "Junior React Native Developer",
+       "company": "Devers",
+       "posted": "1 dec",
+       "slug": "devers-junior-react-native-developer-1314",
+       "url": "https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314"
+      },
+      {
+       "title": "Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi",
+       "company": "Pasha Bank",
+       "posted": "16 dec",
+       "slug": "pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220",
+       "url": "https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220"
+      }
+     ],
+     "more": false
+    }
+   }
+  },
+  {
+   "at": 717,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 829,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 845,
+   "chunk": {
+    "type": "text-start",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 845,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 845,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 848,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Junior"
+   }
+  },
+  {
+   "at": 848,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " React"
+   }
+  },
+  {
+   "at": 848,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Native"
+   }
+  },
+  {
+   "at": 850,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Developer"
+   }
+  },
+  {
+   "at": 850,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 852,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 852,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 853,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 855,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 856,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 856,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 858,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 861,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 861,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/de"
+   }
+  },
+  {
+   "at": 861,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "vers"
+   }
+  },
+  {
+   "at": 864,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-j"
+   }
+  },
+  {
+   "at": 864,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "un"
+   }
+  },
+  {
+   "at": 864,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ior"
+   }
+  },
+  {
+   "at": 867,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-react"
+   }
+  },
+  {
+   "at": 867,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-native"
+   }
+  },
+  {
+   "at": 867,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-de"
+   }
+  },
+  {
+   "at": 869,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "veloper"
+   }
+  },
+  {
+   "at": 869,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 869,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "131"
+   }
+  },
+  {
+   "at": 872,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "4"
+   }
+  },
+  {
+   "at": 872,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 878,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " De"
+   }
+  },
+  {
+   "at": 878,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "vers"
+   }
+  },
+  {
+   "at": 878,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 879,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " maa"
+   }
+  },
+  {
+   "at": 879,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ş"
+   }
+  },
+  {
+   "at": 879,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " göstər"
+   }
+  },
+  {
+   "at": 881,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ilm"
+   }
+  },
+  {
+   "at": 881,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "əy"
+   }
+  },
+  {
+   "at": 881,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ib"
+   }
+  },
+  {
+   "at": 883,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "  \n"
+   }
+  },
+  {
+   "at": 883,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 883,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 885,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Front"
+   }
+  },
+  {
+   "at": 888,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 892,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "end"
+   }
+  },
+  {
+   "at": 892,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Pro"
+   }
+  },
+  {
+   "at": 892,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 894,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "laşdır"
+   }
+  },
+  {
+   "at": 894,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ma"
+   }
+  },
+  {
+   "at": 894,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Fun"
+   }
+  },
+  {
+   "at": 897,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ks"
+   }
+  },
+  {
+   "at": 901,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ional"
+   }
+  },
+  {
+   "at": 901,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " sah"
+   }
+  },
+  {
+   "at": 901,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "əsinin"
+   }
+  },
+  {
+   "at": 903,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " M"
+   }
+  },
+  {
+   "at": 903,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "üt"
+   }
+  },
+  {
+   "at": 903,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 906,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "x"
+   }
+  },
+  {
+   "at": 906,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ə"
+   }
+  },
+  {
+   "at": 909,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ss"
+   }
+  },
+  {
+   "at": 909,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 909,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 914,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 914,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 915,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 915,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 915,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 917,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 917,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 917,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 919,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/p"
+   }
+  },
+  {
+   "at": 919,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 919,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-bank"
+   }
+  },
+  {
+   "at": 922,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-front"
+   }
+  },
+  {
+   "at": 922,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-end"
+   }
+  },
+  {
+   "at": 922,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-pro"
+   }
+  },
+  {
+   "at": 925,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "qram"
+   }
+  },
+  {
+   "at": 928,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "las"
+   }
+  },
+  {
+   "at": 928,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "dir"
+   }
+  },
+  {
+   "at": 929,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ma"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-f"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "unks"
+   }
+  },
+  {
+   "at": 930,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ional"
+   }
+  },
+  {
+   "at": 933,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-s"
+   }
+  },
+  {
+   "at": 933,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ah"
+   }
+  },
+  {
+   "at": 936,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "es"
+   }
+  },
+  {
+   "at": 936,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "inin"
+   }
+  },
+  {
+   "at": 939,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-m"
+   }
+  },
+  {
+   "at": 939,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "utex"
+   }
+  },
+  {
+   "at": 939,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ess"
+   }
+  },
+  {
+   "at": 942,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "isi"
+   }
+  },
+  {
+   "at": 942,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 942,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "220"
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " P"
+   }
+  },
+  {
+   "at": 944,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "asha"
+   }
+  },
+  {
+   "at": 948,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Bank"
+   }
+  },
+  {
+   "at": 948,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":"
+   }
+  },
+  {
+   "at": 948,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " maa"
+   }
+  },
+  {
+   "at": 950,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ş"
+   }
+  },
+  {
+   "at": 950,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " göstər"
+   }
+  },
+  {
+   "at": 950,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ilm"
+   }
+  },
+  {
+   "at": 952,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "əy"
+   }
+  },
+  {
+   "at": 956,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ib"
+   }
+  },
+  {
+   "at": 959,
+   "chunk": {
+    "type": "text-end",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 959,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 960,
+   "chunk": {
+    "type": "finish",
+    "finishReason": "stop"
+   }
+  }
+ ]
+}

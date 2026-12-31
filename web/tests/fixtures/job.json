@@ -1,0 +1,48 @@
+{
+ "success": true,
+ "message": "Success",
+ "data": {
+  "vacancy": {
+   "id": 569,
+   "title": "Mühasib",
+   "slug": "premium-mining-muhasib-569",
+   "description": "<p><span style=\"color:#000000\"><strong>Namizədə tələblər:</strong></span></p>\n\n<ul>\n\t<li><span style=\"color:#000000\">Ali iqtisadi təhsil. Mühasibat uçotu ixtisasını bitirənlərə üstünlük veriləcək.</span></li>\n\t<li><span style=\"color:#000000\">Mühasib kimi minimal 3 il iş təcrübəsi;</span></li>\n\t<li><span style=\"color:#000000\">1C və excel proqramlarını mükəmməl bilmək</span></li>\n</ul>\n\n<p><span style=\"color:#000000\"><strong>Vəzifə öhdəlikləri:</strong></span></p>\n\n<ul>\n\t<li><span style=\"color:#000000\">Daxil olan qaimələrin, aktların, hesab-fakturaların qəbul olunması, yoxlanılması və saxlanılması;</span></li>\n\t<li><span style=\"color:#000000\">Yaranan uyğunsuzluqların təchizatçılar ilə həll edilməsi və onların 1 c mühasibatlıq proqramına işlənməsi;</span></li>\n\t<li><span style=\"color:#000000\">Qarşı tərəf (təchizatçılarla) ilə əlaqələrin yaradılması və lazımi ilkin sənədlərin düzgün dövriyyə<p>CV: hr@example.com, +994 50 123 45 67</p>",
+   "hide_company": false,
+   "company": {
+    "id": 2213,
+    "title": "Premium Mining",
+    "first_char": "P",
+    "slug": "premium-mining-2213",
+    "icon": "https://cdn.jobsearch.az/storage/companies/a10f8c74df3b8c4019be2162bb139541.png",
+    "cover_image": "https://cdn.jobsearch.az/storage/companies/6614dcbef799c22e3aadef1f00e55c62.jpg",
+    "has_story": false,
+    "has_company_info": true,
+    "industry": [
+     {
+      "id": 79,
+      "title": "Mining, Oil & Gas"
+     },
+     {
+      "id": 82,
+      "title": "Oilfield Services"
+     }
+    ]
+   },
+   "category": {
+    "id": 8,
+    "title": "Accounting"
+   },
+   "salary": null,
+   "request_type": "show_email",
+   "link": null,
+   "email": "hr@example.com",
+   "phone": null,
+   "start_date": "11 dec 2026",
+   "end_date": "11 jan 2027",
+   "view_count": 1780,
+   "has_other_vacancies": false,
+   "is_favorite": false
+  },
+  "similar_vacancies": []
+ }
+}

@@ -1,0 +1,238 @@
+{
+ "success": true,
+ "message": "Success",
+ "data": {
+  "items": [
+   {
+    "id": 896,
+    "title": "Junior Developer",
+    "slug": "ata-pack-mmc-junior-developer-896",
+    "hide_company": false,
+    "company": {
+     "id": 1102,
+     "title": "ATA PACK MMC",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/9a65cce10989820da09c6fe139c0529e.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "8 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 2212
+   },
+   {
+    "id": 1216,
+    "title": "Optimallaşdırma bölməsinin aparıcı eksperti (Kamunda developer)",
+    "slug": "bank-of-baku-optimallasdirma-bolmesinin-aparici-eksperti-kamunda-developer-1216",
+    "hide_company": false,
+    "company": {
+     "id": 19,
+     "title": "Bank of Baku",
+     "first_char": "B",
+     "icon": "https://cdn.jobsearch.az/storage/companies/206047375a51a785257657f324940bd2.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "2 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 462
+   },
+   {
+    "id": 2212,
+    "title": "Kiçik NET Developer",
+    "slug": "xalq-sigorta-kicik-net-developer-2212",
+    "hide_company": false,
+    "company": {
+     "id": 1957,
+     "title": "Xalq Sığorta",
+     "first_char": "X",
+     "icon": "https://cdn.jobsearch.az/storage/companies/d5b6ac055497f88ecc533def2cbdb306.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "22 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 2062
+   },
+   {
+    "id": 259,
+    "title": "Senior Backend Developer",
+    "slug": "ss-logistics-senior-backend-developer-259",
+    "hide_company": false,
+    "company": {
+     "id": 5145,
+     "title": "SS Logistics",
+     "first_char": "S",
+     "icon": null,
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "15 dec",
+    "vip_start": "2026-12-15",
+    "is_vip": false,
+    "view_count": 1904
+   },
+   {
+    "id": 2110,
+    "title": "Java backend developer (Senior)",
+    "slug": "express-bank-java-backend-developer-senior-2110",
+    "hide_company": false,
+    "company": {
+     "id": 102,
+     "title": "Express Bank",
+     "first_char": "E",
+     "icon": "https://cdn.jobsearch.az/storage/companies/82654a152eb3c2e847287626fe7f283c.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "21 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 726
+   },
+   {
+    "id": 1314,
+    "title": "Junior React Native Developer",
+    "slug": "devers-junior-react-native-developer-1314",
+    "hide_company": false,
+    "company": {
+     "id": 220,
+     "title": "Devers",
+     "first_char": "D",
+     "icon": null,
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "1 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 1893
+   },
+   {
+    "id": 2506,
+    "title": "Leading back-end developer (.NET)",
+    "slug": "azintelecom-leading-back-end-developer-net-2506",
+    "hide_company": false,
+    "company": {
+     "id": 430,
+     "title": "AZINTELECOM",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/12a8be53596a3587861cc89a46f8ef47.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "25 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 971
+   },
+   {
+    "id": 121,
+    "title": "Business Developer (Biznesin inkişafı üzrə mütəxəssis / Şöbə müdiri)",
+    "slug": "yigim-payment-services-business-developer-biznesin-inkisafi-uzre-mutexessis-sobe-mudiri-121",
+    "hide_company": false,
+    "company": {
+     "id": 2235,
+     "title": "Yığım Payment Services",
+     "first_char": "Y",
+     "icon": "https://cdn.jobsearch.az/storage/companies/de12c59262169c87847d341ba14a133c.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "17 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 861
+   },
+   {
+    "id": 1419,
+    "title": "C# Developer - Proqramlaşdırma İdarəsinin Tətbiqi proqramlaşdırma şöbəsinin kiçik mütəxəssisi",
+    "slug": "xalq-bank-c-developer-proqramlasdirma-idaresinin-tetbiqi-proqramlasdirma-sobesinin-kicik-mutexessisi-1419",
+    "hide_company": false,
+    "company": {
+     "id": 15,
+     "title": "Xalq Bank",
+     "first_char": "X",
+     "icon": "https://cdn.jobsearch.az/storage/companies/a2fa35d1c11a159e88333fed351bd05c.svg",
+     "has_story": true
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "30 nov",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 604
+   },
+   {
+    "id": 767,
+    "title": "Junior QA Engineer",
+    "slug": "devers-junior-qa-engineer-767",
+    "hide_company": false,
+    "company": {
+     "id": 220,
+     "title": "Devers",
+     "first_char": "D",
+     "icon": null,
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "9 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 2069
+   },
+   {
+    "id": 58,
+    "title": "Product support specialist",
+    "slug": "azintelecom-product-support-specialist-58",
+    "hide_company": false,
+    "company": {
+     "id": 430,
+     "title": "AZINTELECOM",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/12a8be53596a3587861cc89a46f8ef47.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "18 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 2663
+   }
+  ],
+  "ad_banners": [
+   {
+    "id": 2,
+    "title": null,
+    "link": "https://bolt.eu/az-az/food/courier/?utm_source=jobsearch_az&utm_medium=paid_listing&utm_campaign=courier_az_december2026_new_leads",
+    "image_url": "https://cdn.jobsearch.az/storage/ad-banners/dc6528e8d27b5fc797599bfe77fe7463.png",
+    "position": 6
+   },
+   {
+    "id": 1,
+    "title": "Whatsapp",
+    "link": "https://whatsapp.com/channel/0029VaCU1Lx2kNFojk17sw39",
+    "image_url": "https://cdn.jobsearch.az/storage/ad-banners/01M11NDAE230W19KHQXSZR26NH.webp",
+    "position": 30
+   }
+  ],
+  "pagination": {
+   "current_page": 1,
+   "next_page": null,
+   "per_page": 50
+  }
+ }
+}

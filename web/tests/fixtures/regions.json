@@ -1,0 +1,480 @@
+{
+ "success": true,
+ "message": "Success",
+ "data": [
+  {
+   "id": 1,
+   "title": "Bakı",
+   "order": 1,
+   "vacancy_count": 886
+  },
+  {
+   "id": 2,
+   "title": "Sumqayıt",
+   "order": 2,
+   "vacancy_count": 36
+  },
+  {
+   "id": 3,
+   "title": "Xırdalan",
+   "order": 3,
+   "vacancy_count": 20
+  },
+  {
+   "id": 4,
+   "title": "Gəncə",
+   "order": 4,
+   "vacancy_count": 18
+  },
+  {
+   "id": 21,
+   "title": "Salyan",
+   "order": 21,
+   "vacancy_count": 15
+  },
+  {
+   "id": 22,
+   "title": "Şamaxı",
+   "order": 22,
+   "vacancy_count": 12
+  },
+  {
+   "id": 29,
+   "title": "İmişli",
+   "order": 29,
+   "vacancy_count": 12
+  },
+  {
+   "id": 13,
+   "title": "Şəki",
+   "order": 13,
+   "vacancy_count": 10
+  },
+  {
+   "id": 12,
+   "title": "Qəbələ",
+   "order": 12,
+   "vacancy_count": 9
+  },
+  {
+   "id": 18,
+   "title": "Qusar",
+   "order": 18,
+   "vacancy_count": 9
+  },
+  {
+   "id": 5,
+   "title": "Lənkəran",
+   "order": 5,
+   "vacancy_count": 8
+  },
+  {
+   "id": 8,
+   "title": "Hacıqabul",
+   "order": 8,
+   "vacancy_count": 8
+  },
+  {
+   "id": 33,
+   "title": "Ağcabədi",
+   "order": 33,
+   "vacancy_count": 8
+  },
+  {
+   "id": 47,
+   "title": "Cəlilabad",
+   "order": 47,
+   "vacancy_count": 8
+  },
+  {
+   "id": 49,
+   "title": "Goranboy",
+   "order": 49,
+   "vacancy_count": 7
+  },
+  {
+   "id": 55,
+   "title": "Şuşa",
+   "order": 55,
+   "vacancy_count": 7
+  },
+  {
+   "id": 14,
+   "title": "Şirvan",
+   "order": 14,
+   "vacancy_count": 6
+  },
+  {
+   "id": 19,
+   "title": "Beyləqan",
+   "order": 19,
+   "vacancy_count": 6
+  },
+  {
+   "id": 23,
+   "title": "Ağdərə",
+   "order": 23,
+   "vacancy_count": 6
+  },
+  {
+   "id": 50,
+   "title": "Xankəndi",
+   "order": 50,
+   "vacancy_count": 6
+  },
+  {
+   "id": 77,
+   "title": "Yevlax",
+   "order": 77,
+   "vacancy_count": 6
+  },
+  {
+   "id": 7,
+   "title": "Şəmkir",
+   "order": 7,
+   "vacancy_count": 5
+  },
+  {
+   "id": 10,
+   "title": "Bərdə",
+   "order": 10,
+   "vacancy_count": 5
+  },
+  {
+   "id": 11,
+   "title": "Kürdəmir",
+   "order": 11,
+   "vacancy_count": 5
+  },
+  {
+   "id": 16,
+   "title": "Göyçay",
+   "order": 16,
+   "vacancy_count": 5
+  },
+  {
+   "id": 17,
+   "title": "Xaçmaz",
+   "order": 17,
+   "vacancy_count": 5
+  },
+  {
+   "id": 64,
+   "title": "Gədəbəy",
+   "order": 64,
+   "vacancy_count": 5
+  },
+  {
+   "id": 31,
+   "title": "Naxçıvan",
+   "order": 31,
+   "vacancy_count": 4
+  },
+  {
+   "id": 38,
+   "title": "İsmayıllı",
+   "order": 38,
+   "vacancy_count": 4
+  },
+  {
+   "id": 39,
+   "title": "Kəlbəcər",
+   "order": 39,
+   "vacancy_count": 4
+  },
+  {
+   "id": 45,
+   "title": "Ağdam",
+   "order": 45,
+   "vacancy_count": 4
+  },
+  {
+   "id": 34,
+   "title": "Ağdaş",
+   "order": 34,
+   "vacancy_count": 3
+  },
+  {
+   "id": 48,
+   "title": "Füzuli",
+   "order": 48,
+   "vacancy_count": 3
+  },
+  {
+   "id": 60,
+   "title": "Cəbrayıl",
+   "order": 60,
+   "vacancy_count": 3
+  },
+  {
+   "id": 6,
+   "title": "Mingəçevir",
+   "order": 6,
+   "vacancy_count": 2
+  },
+  {
+   "id": 9,
+   "title": "Quba",
+   "order": 9,
+   "vacancy_count": 2
+  },
+  {
+   "id": 20,
+   "title": "Neftçala",
+   "order": 20,
+   "vacancy_count": 2
+  },
+  {
+   "id": 24,
+   "title": "Daşkəsən",
+   "order": 24,
+   "vacancy_count": 2
+  },
+  {
+   "id": 25,
+   "title": "Qazax",
+   "order": 25,
+   "vacancy_count": 2
+  },
+  {
+   "id": 27,
+   "title": "Tovuz",
+   "order": 27,
+   "vacancy_count": 2
+  },
+  {
+   "id": 30,
+   "title": "Qax",
+   "order": 30,
+   "vacancy_count": 2
+  },
+  {
+   "id": 32,
+   "title": "Zaqatala",
+   "order": 32,
+   "vacancy_count": 2
+  },
+  {
+   "id": 35,
+   "title": "Ağsu",
+   "order": 35,
+   "vacancy_count": 2
+  },
+  {
+   "id": 36,
+   "title": "Biləsuvar",
+   "order": 36,
+   "vacancy_count": 2
+  },
+  {
+   "id": 37,
+   "title": "Göygöl",
+   "order": 37,
+   "vacancy_count": 2
+  },
+  {
+   "id": 42,
+   "title": "Sabirabad",
+   "order": 42,
+   "vacancy_count": 2
+  },
+  {
+   "id": 43,
+   "title": "Siyəzən",
+   "order": 43,
+   "vacancy_count": 2
+  },
+  {
+   "id": 44,
+   "title": "Şabran",
+   "order": 44,
+   "vacancy_count": 2
+  },
+  {
+   "id": 56,
+   "title": "Ucar",
+   "order": 56,
+   "vacancy_count": 2
+  },
+  {
+   "id": 75,
+   "title": "Şərur",
+   "order": 75,
+   "vacancy_count": 2
+  },
+  {
+   "id": 15,
+   "title": "Xızı",
+   "order": 15,
+   "vacancy_count": 1
+  },
+  {
+   "id": 26,
+   "title": "Laçın",
+   "order": 26,
+   "vacancy_count": 1
+  },
+  {
+   "id": 28,
+   "title": "Balakən",
+   "order": 28,
+   "vacancy_count": 1
+  },
+  {
+   "id": 40,
+   "title": "Masallı",
+   "order": 40,
+   "vacancy_count": 1
+  },
+  {
+   "id": 46,
+   "title": "Ağstafa",
+   "order": 46,
+   "vacancy_count": 1
+  },
+  {
+   "id": 52,
+   "title": "Qubadlı",
+   "order": 52,
+   "vacancy_count": 1
+  },
+  {
+   "id": 54,
+   "title": "Oğuz",
+   "order": 54,
+   "vacancy_count": 1
+  },
+  {
+   "id": 57,
+   "title": "Yardımlı",
+   "order": 57,
+   "vacancy_count": 1
+  },
+  {
+   "id": 58,
+   "title": "Astara",
+   "order": 58,
+   "vacancy_count": 1
+  },
+  {
+   "id": 78,
+   "title": "Zəngilan",
+   "order": 78,
+   "vacancy_count": 1
+  },
+  {
+   "id": 41,
+   "title": "Saatlı",
+   "order": 41,
+   "vacancy_count": 0
+  },
+  {
+   "id": 51,
+   "title": "Xocavənd",
+   "order": 51,
+   "vacancy_count": 0
+  },
+  {
+   "id": 53,
+   "title": "Naftalan",
+   "order": 53,
+   "vacancy_count": 0
+  },
+  {
+   "id": 59,
+   "title": "Babək",
+   "order": 59,
+   "vacancy_count": 0
+  },
+  {
+   "id": 61,
+   "title": "Culfa",
+   "order": 61,
+   "vacancy_count": 0
+  },
+  {
+   "id": 62,
+   "title": "Dəliməmmədli",
+   "order": 62,
+   "vacancy_count": 0
+  },
+  {
+   "id": 63,
+   "title": "Xocalı",
+   "order": 63,
+   "vacancy_count": 0
+  },
+  {
+   "id": 65,
+   "title": "Göytəpə",
+   "order": 65,
+   "vacancy_count": 0
+  },
+  {
+   "id": 66,
+   "title": "Horadiz",
+   "order": 66,
+   "vacancy_count": 0
+  },
+  {
+   "id": 67,
+   "title": "Xudat",
+   "order": 67,
+   "vacancy_count": 0
+  },
+  {
+   "id": 68,
+   "title": "Qobustan",
+   "order": 68,
+   "vacancy_count": 0
+  },
+  {
+   "id": 69,
+   "title": "Qovlar",
+   "order": 69,
+   "vacancy_count": 0
+  },
+  {
+   "id": 70,
+   "title": "Lerik",
+   "order": 70,
+   "vacancy_count": 0
+  },
+  {
+   "id": 71,
+   "title": "Liman",
+   "order": 71,
+   "vacancy_count": 0
+  },
+  {
+   "id": 72,
+   "title": "Ordubad",
+   "order": 72,
+   "vacancy_count": 0
+  },
+  {
+   "id": 73,
+   "title": "Samux",
+   "order": 73,
+   "vacancy_count": 0
+  },
+  {
+   "id": 74,
+   "title": "Şahbuz",
+   "order": 74,
+   "vacancy_count": 0
+  },
+  {
+   "id": 76,
+   "title": "Tərtər",
+   "order": 76,
+   "vacancy_count": 0
+  },
+  {
+   "id": 79,
+   "title": "Zərdab",
+   "order": 79,
+   "vacancy_count": 0
+  }
+ ]
+}

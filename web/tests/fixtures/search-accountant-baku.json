@@ -1,0 +1,257 @@
+{
+ "success": true,
+ "message": "Success",
+ "data": {
+  "items": [
+   {
+    "id": 1008,
+    "title": "Accountant",
+    "slug": "aviation-services-group-accountant-1008",
+    "hide_company": false,
+    "company": {
+     "id": 31,
+     "title": "Aviation Services Group",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/e696b49cbaabc3f8eff41272561c76e3.svg",
+     "has_story": false
+    },
+    "salary": 2000,
+    "is_new": false,
+    "start_date": "4 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 843
+   },
+   {
+    "id": 626,
+    "title": "Chief Accountant",
+    "slug": "ires-chief-accountant-626",
+    "hide_company": false,
+    "company": {
+     "id": 2,
+     "title": "IRES",
+     "first_char": "I",
+     "icon": "https://cdn.jobsearch.az/storage/companies/fb2726dc5ce8d24413332a4c3b3efaab.svg",
+     "has_story": true
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "10 dec",
+    "vip_start": "2026-12-10",
+    "is_vip": false,
+    "view_count": 763
+   },
+   {
+    "id": 74,
+    "title": "Accountant",
+    "slug": "ires-accountant-74",
+    "hide_company": false,
+    "company": {
+     "id": 2,
+     "title": "IRES",
+     "first_char": "I",
+     "icon": "https://cdn.jobsearch.az/storage/companies/fb2726dc5ce8d24413332a4c3b3efaab.svg",
+     "has_story": true
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "18 dec",
+    "vip_start": "2026-12-18",
+    "is_vip": false,
+    "view_count": 1891
+   },
+   {
+    "id": 1348,
+    "title": "Accountant",
+    "slug": "retail-group-azerbaijan-accountant-1348",
+    "hide_company": false,
+    "company": {
+     "id": 162,
+     "title": "Retail Group Azerbaijan",
+     "first_char": "R",
+     "icon": "https://cdn.jobsearch.az/storage/companies/13ad4045ad19451fddfa7454364574e7.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "1 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 654
+   },
+   {
+    "id": 859,
+    "title": "Aparıcı mühasib (Senior Accountant)",
+    "slug": "absp-aparici-muhasib-senior-accountant-859",
+    "hide_company": false,
+    "company": {
+     "id": 4130,
+     "title": "ABSP",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/64280bbe55540db7cbc06437b27a9bc7.jpg",
+     "has_story": false
+    },
+    "salary": 2000,
+    "is_new": false,
+    "start_date": "8 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 1169
+   },
+   {
+    "id": 2651,
+    "title": "Junior Accountant (AR / AP)",
+    "slug": "prime-core-construction-junior-accountant-ar-ap-2651",
+    "hide_company": false,
+    "company": {
+     "id": 136,
+     "title": "Prime Core Construction",
+     "first_char": "P",
+     "icon": "https://cdn.jobsearch.az/storage/companies/921f969e52ea5082b7e512b8275ea143.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": true,
+    "start_date": "Today",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 335
+   },
+   {
+    "id": 1181,
+    "title": "Senior Accountant",
+    "slug": "aviation-services-group-senior-accountant-1181",
+    "hide_company": false,
+    "company": {
+     "id": 31,
+     "title": "Aviation Services Group",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/e696b49cbaabc3f8eff41272561c76e3.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "3 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 595
+   },
+   {
+    "id": 2261,
+    "title": "Junior Accountant (Locals only)",
+    "slug": "sgs-junior-accountant-locals-only-2261",
+    "hide_company": false,
+    "company": {
+     "id": 1825,
+     "title": "SGS",
+     "first_char": "S",
+     "icon": "https://cdn.jobsearch.az/storage/companies/6ff20a31d4da401cf6a608262c9d3b6c.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "23 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 828
+   },
+   {
+    "id": 2231,
+    "title": "Aparıcı mühasib (Senior Accountant)",
+    "slug": "absp-aparici-muhasib-senior-accountant-2231",
+    "hide_company": false,
+    "company": {
+     "id": 4130,
+     "title": "ABSP",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/64280bbe55540db7cbc06437b27a9bc7.jpg",
+     "has_story": false
+    },
+    "salary": 2000,
+    "is_new": false,
+    "start_date": "22 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 1352
+   },
+   {
+    "id": 736,
+    "title": "Baş mühasib (Chief Accountant)",
+    "slug": "trenders-agency-mmc-bas-muhasib-chief-accountant-736",
+    "hide_company": false,
+    "company": {
+     "id": 552,
+     "title": "Trenders Agency MMC",
+     "first_char": "T",
+     "icon": "https://cdn.jobsearch.az/storage/companies/9c7423fd7066e089063c591ccfff179a.svg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "9 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 732
+   },
+   {
+    "id": 735,
+    "title": "Baş mühasib (Chief Accountant)",
+    "slug": "treva-bas-muhasib-chief-accountant-735",
+    "hide_company": false,
+    "company": {
+     "id": 84,
+     "title": "TREVA",
+     "first_char": "T",
+     "icon": "https://cdn.jobsearch.az/storage/companies/cfebf0032b93c5c5278e38349a1f97e2.png",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "9 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 799
+   },
+   {
+    "id": 2434,
+    "title": "Mühasibatlıq və Vergi üzrə Baş mütəxəssis (Senior Accounting and Tax Specialist)",
+    "slug": "agec-muhasibatliq-ve-vergi-uzre-bas-mutexessis-senior-accounting-and-tax-specialist-2434",
+    "hide_company": false,
+    "company": {
+     "id": 4573,
+     "title": "AGEC",
+     "first_char": "A",
+     "icon": "https://cdn.jobsearch.az/storage/companies/dfe626a6ad50c40c1e48d58ead49a5d3.jpg",
+     "has_story": false
+    },
+    "salary": null,
+    "is_new": false,
+    "start_date": "24 dec",
+    "vip_start": null,
+    "is_vip": false,
+    "view_count": 1278
+   }
+  ],
+  "ad_banners": [
+   {
+    "id": 2,
+    "title": null,
+    "link": "https://bolt.eu/az-az/food/courier/?utm_source=jobsearch_az&utm_medium=paid_listing&utm_campaign=courier_az_december2026_new_leads",
+    "image_url": "https://cdn.jobsearch.az/storage/ad-banners/dc6528e8d27b5fc797599bfe77fe7463.png",
+    "position": 6
+   },
+   {
+    "id": 1,
+    "title": "Whatsapp",
+    "link": "https://whatsapp.com/channel/0029VaCU1Lx2kNFojk17sw39",
+    "image_url": "https://cdn.jobsearch.az/storage/ad-banners/01M11NDAE230W19KHQXSZR26NH.webp",
+    "position": 30
+   }
+  ],
+  "pagination": {
+   "current_page": 1,
+   "next_page": null,
+   "per_page": 50
+  }
+ }
+}

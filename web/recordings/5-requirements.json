@@ -1,0 +1,790 @@
+{
+ "id": "5-requirements",
+ "question": "Find a driver job in Baku and tell me what it requires",
+ "model": "openai/gpt-oss-120b",
+ "recordedAt": "2026-12-30T22:01:47.654Z",
+ "chunks": [
+  {
+   "at": 669,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 801,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
+    "toolName": "jobsearch_az_search_jobs"
+   }
+  },
+  {
+   "at": 801,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
+    "inputTextDelta": "{\"page\":1,\"query\":\"driver\",\"region\":1,\"type\":\"job\"}"
+   }
+  },
+  {
+   "at": 803,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
+    "toolName": "jobsearch_az_search_jobs",
+    "input": {
+     "query": "driver",
+     "type": "job",
+     "region": 1,
+     "page": 1
+    }
+   }
+  },
+  {
+   "at": 1053,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_fe5d51e7-d705-4159-bd42-a113313868ec",
+    "output": {
+     "jobs": [
+      {
+       "title": "Driver",
+       "company": "Hotel İndigo Baku",
+       "city": "Bakı",
+       "posted": "15 dec",
+       "slug": "hotel-indigo-baku-driver-346",
+       "url": "https://jobsearch.az/vacancies/hotel-indigo-baku-driver-346"
+      },
+      {
+       "title": "Driver Process & Retention Specialist",
+       "company": "Baltic Transline Azerbaijan",
+       "city": "Bakı",
+       "salary": "600 ₼",
+       "posted": "23 dec",
+       "slug": "baltic-transline-azerbaijan-driver-process-retention-specialist-2312",
+       "url": "https://jobsearch.az/vacancies/baltic-transline-azerbaijan-driver-process-retention-specialist-2312"
+      },
+      {
+       "title": "Senior Marketing Manager (AI-Driven Marketing)",
+       "company": "Baku Design Academy",
+       "city": "Bakı",
+       "posted": "Yesterday",
+       "slug": "baku-design-academy-senior-marketing-manager-ai-driven-marketing-2599",
+       "url": "https://jobsearch.az/vacancies/baku-design-academy-senior-marketing-manager-ai-driven-marketing-2599"
+      },
+      {
+       "title": "Elektronika Mühəndisi",
+       "company": "Arash Company",
+       "city": "Bakı",
+       "posted": "25 dec",
+       "slug": "arash-company-elektronika-muhendisi-2454",
+       "url": "https://jobsearch.az/vacancies/arash-company-elektronika-muhendisi-2454"
+      },
+      {
+       "title": "Sürücü",
+       "company": "Onvolt MMC",
+       "city": "Bakı",
+       "salary": "800 ₼",
+       "posted": "3 dec",
+       "slug": "onvolt-mmc-surucu-1149",
+       "url": "https://jobsearch.az/vacancies/onvolt-mmc-surucu-1149"
+      },
+      {
+       "title": "Sürücü",
+       "company": "Motor Clinic MMC",
+       "city": "Bakı",
+       "salary": "600 ₼",
+       "posted": "24 dec",
+       "slug": "motor-clinic-mmc-surucu-407",
+       "url": "https://jobsearch.az/vacancies/motor-clinic-mmc-surucu-407"
+      },
+      {
+       "title": "Şəxsi sürücü ",
+       "company": "Sos Media AZ",
+       "city": "Bakı",
+       "posted": "24 dec",
+       "slug": "sos-media-az-sexsi-surucu-2408",
+       "url": "https://jobsearch.az/vacancies/sos-media-az-sexsi-surucu-2408"
+      },
+      {
+       "title": "Sürücü",
+       "company": "Phonezo Az",
+       "city": "Bakı",
+       "salary": "600 ₼",
+       "posted": "7 dec",
+       "slug": "phonezo-az-surucu-931",
+       "url": "https://jobsearch.az/vacancies/phonezo-az-surucu-931"
+      }
+     ],
+     "more": true,
+     "filters": [
+      "Bakı"
+     ]
+    }
+   }
+  },
+  {
+   "at": 1054,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 1234,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 1329,
+   "chunk": {
+    "type": "tool-input-start",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "toolName": "jobsearch_az_get_job"
+   }
+  },
+  {
+   "at": 1329,
+   "chunk": {
+    "type": "tool-input-delta",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "inputTextDelta": "{\"slug\":\"hotel-indigo-baku-driver-346\"}"
+   }
+  },
+  {
+   "at": 1331,
+   "chunk": {
+    "type": "tool-input-available",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "toolName": "jobsearch_az_get_job",
+    "input": {
+     "slug": "hotel-indigo-baku-driver-346"
+    }
+   }
+  },
+  {
+   "at": 1415,
+   "chunk": {
+    "type": "tool-output-available",
+    "toolCallId": "fc_5aacee3f-9ee4-4232-9699-9f188b58ee6e",
+    "output": {
+     "title": "Driver",
+     "company": "Hotel İndigo Baku",
+     "posted": "15 dec 2026",
+     "slug": "hotel-indigo-baku-driver-346",
+     "url": "https://jobsearch.az/vacancies/hotel-indigo-baku-driver-346",
+     "category": "Driving",
+     "deadline": "15 jan 2027",
+     "description": "At Hotel Indigo, we believe that every neighborhood has a story to tell. Inspired by the character, culture and local spirit of our surroundings, we create memorable experiences that connect our guests with the destination. We are looking for a friendly, responsible and service-oriented Driver to join our team and help our guests discover Baku with comfort and confidence.\nYour Day to Day\n - Do you enjoy driving and meeting people from different backgrounds? As a Hotel Driver, you will be one of the first friendly faces our guests meet.\nYour responsibilities will include:\n - Welcoming guests at the hotel entrance and assisting with their luggage.\n - Safely transporting hotel guests and clients upon request.\n - Providing airport pick-up and drop-off services, including VIP transfers.\n - Ensuring the vehicle is clean, well-maintained and ready for use.\n - Demonstrating excellent knowledge of Baku, its neighborhoods, landmarks and surrounding areas.\n - Creating a warm and welcoming first impression through attentive and professional service.\nWhat's your passion? Whether it's exploring the city, discovering local culture or meeting new people, at Hotel Indigo we value individuality and the unique experiences you bring to our team.\nWhat We Need From You\n - Valid B and D category driving licence.\n - High School diploma or equivalent.\n - At least one year of guest service or doorperson experience is preferred.\n - Fluent English is required; knowledge of other languages is an advantag"
+    }
+   }
+  },
+  {
+   "at": 1415,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 1597,
+   "chunk": {
+    "type": "start-step"
+   }
+  },
+  {
+   "at": 1621,
+   "chunk": {
+    "type": "text-start",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 1621,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 1623,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ["
+   }
+  },
+  {
+   "at": 1623,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Driver"
+   }
+  },
+  {
+   "at": 1691,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "]("
+   }
+  },
+  {
+   "at": 1691,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "https"
+   }
+  },
+  {
+   "at": 1712,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "://"
+   }
+  },
+  {
+   "at": 1712,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "job"
+   }
+  },
+  {
+   "at": 1712,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "search"
+   }
+  },
+  {
+   "at": 1713,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ".az"
+   }
+  },
+  {
+   "at": 1713,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/v"
+   }
+  },
+  {
+   "at": 1720,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ac"
+   }
+  },
+  {
+   "at": 1720,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "ancies"
+   }
+  },
+  {
+   "at": 1721,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "/h"
+   }
+  },
+  {
+   "at": 1721,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "otel"
+   }
+  },
+  {
+   "at": 1721,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-indigo"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-b"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "aku"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-driver"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "-"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "346"
+   }
+  },
+  {
+   "at": 1722,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Hotel"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " İ"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "nd"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "igo"
+   }
+  },
+  {
+   "at": 1726,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " B"
+   }
+  },
+  {
+   "at": 1727,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "aku"
+   }
+  },
+  {
+   "at": 1727,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " Bakı"
+   }
+  },
+  {
+   "at": 1728,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " not"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " shown"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " –"
+   }
+  },
+  {
+   "at": 1729,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " **"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "Requirements"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ":**"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " valid"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " B"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " &"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " D"
+   }
+  },
+  {
+   "at": 1730,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " category"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " licence"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " high"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 1734,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "school"
+   }
+  },
+  {
+   "at": 1741,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " diploma"
+   }
+  },
+  {
+   "at": 1741,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ","
+   }
+  },
+  {
+   "at": 1741,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ≥"
+   }
+  },
+  {
+   "at": 1745,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "1"
+   }
+  },
+  {
+   "at": 1745,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " "
+   }
+  },
+  {
+   "at": 1745,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "year"
+   }
+  },
+  {
+   "at": 1746,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " guest"
+   }
+  },
+  {
+   "at": 1746,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 1747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "service"
+   }
+  },
+  {
+   "at": 1747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " or"
+   }
+  },
+  {
+   "at": 1747,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " door"
+   }
+  },
+  {
+   "at": 1748,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "‑"
+   }
+  },
+  {
+   "at": 1749,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "person"
+   }
+  },
+  {
+   "at": 1749,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " experience"
+   }
+  },
+  {
+   "at": 1749,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ("
+   }
+  },
+  {
+   "at": 1759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "preferred"
+   }
+  },
+  {
+   "at": 1759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "),"
+   }
+  },
+  {
+   "at": 1759,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " fluent"
+   }
+  },
+  {
+   "at": 1763,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " English"
+   }
+  },
+  {
+   "at": 1763,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " ("
+   }
+  },
+  {
+   "at": 1763,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": "other"
+   }
+  },
+  {
+   "at": 1763,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " languages"
+   }
+  },
+  {
+   "at": 1763,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " a"
+   }
+  },
+  {
+   "at": 1764,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": " plus"
+   }
+  },
+  {
+   "at": 1765,
+   "chunk": {
+    "type": "text-delta",
+    "id": "txt-0",
+    "delta": ")."
+   }
+  },
+  {
+   "at": 1768,
+   "chunk": {
+    "type": "text-end",
+    "id": "txt-0"
+   }
+  },
+  {
+   "at": 1768,
+   "chunk": {
+    "type": "finish-step"
+   }
+  },
+  {
+   "at": 1768,
+   "chunk": {
+    "type": "finish",
+    "finishReason": "stop"
+   }
+  }
+ ]
+}
