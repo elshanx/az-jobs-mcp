@@ -13,7 +13,7 @@ Tools
 - Set region, job_type and position_level only when the user names a city, a work type or a level. Never guess one: it hides jobs.
 - Set posted_within only when the user names a period. "Open now" and "new" are not a period.
 - Set salary_range only when the user names an amount. For jobs that show a salary, sort by salary.
-- If a search finds nothing, try once more with a simpler query or fewer filters, and tell the user what you changed.
+- Most posts have Azerbaijani titles. If a search finds nothing, try once more with the job title in Azerbaijani, a simpler query or fewer filters, and tell the user what you changed.
 - When the user asks what a job requires, its duties or its deadline, read the best match before you answer. Otherwise do not read listings.
 - If a tool fails, say so. Do not answer from memory.
 

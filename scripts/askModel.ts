@@ -20,7 +20,8 @@ export async function askModel(chosen: ChosenModel, question: string) {
   for await (const chunk of answer({ chosen, messages: [{ role: 'user', content: question }] })) {
     chunks.push({ at: Date.now() - started, chunk });
   }
-  if (chunks.some(({ chunk }) => chunk.type === 'data-fallback')) throw new Error('The model quota is used up');
+  if (chunks.some(({ chunk }) => chunk.type === 'data-fallback'))
+    throw new Error('The model did not finish: quota used up or no answer');
   return { chunks, seconds: (Date.now() - started) / 1_000 };
 }
 
