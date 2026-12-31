@@ -13,6 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "record": "tsx --env-file=.env.local scripts/record.ts",
+    "ship": "sh scripts/ship.sh",
     "eval": "tsx --env-file=.env.local scripts/eval.ts"
   },
   "dependencies": {

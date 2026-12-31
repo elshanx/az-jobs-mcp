@@ -28,15 +28,14 @@ To change the model, set `AI_MODEL` to `groq/<model>` or `google/<model>`.
 
 ## Deploy
 
-The app runs on Netlify's free plan. Deploy from a clean clone: Netlify packs a local `.env.local` into the server bundle.
+The app runs on Netlify's free plan. Log in once with `pnpm --package=netlify-cli dlx netlify login`, then:
 
 ```bash
-git clone . ../az-jobs-deploy && cd ../az-jobs-deploy
-pnpm install && pnpm build
-cd web && pnpm install
-pnpm --package=netlify-cli dlx netlify link --name az-jobs-chat
-pnpm --package=netlify-cli dlx netlify deploy --prod
+pnpm ship
+pnpm ship --prod --context production
 ```
+
+The first command makes a draft with its own link, the second changes the live site. Both deploy the last commit from a clean copy of `web`. Netlify's tool skips the server function when a parent folder has its own `package.json`, and it packs a local `.env.local` into the server bundle.
 
 The keys are environment variables of the Netlify project. Each production deploy uses 15 of the 300 free credits a month. Drafts, without `--prod`, are free.
 
