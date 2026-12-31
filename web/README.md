@@ -6,17 +6,21 @@ Ask for a job in Azerbaijan in your own words. The app searches jobsearch.az, st
 
 ![An answer with job cards](docs/live-desktop.png)
 
-It is built on [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp), an MCP server for Azerbaijani job sites. This app uses only its jobsearch.az tools.
+It is built on the [MCP server](../README.md) in this repository and uses only its jobsearch.az tools.
 
 ## Run it
 
-You need Node 22.18 or later and pnpm.
+You need Node 22.18 or later and pnpm. Build the server first, because the app uses its `dist` folder. Run this from the root of the repository:
 
 ```bash
+pnpm install && pnpm build
+cd web
 pnpm install
 cp .env.example .env.local
-pnpm dev --port 3100
+pnpm dev
 ```
+
+The app opens at http://localhost:3100. After you change the server, run `pnpm build` in the root and `pnpm install --force` in `web`.
 
 Add a free [Groq key](https://console.groq.com/keys) to `.env.local` for AI answers. Without a key, questions run as a keyword search and the app says so.
 
@@ -27,8 +31,9 @@ To change the model, set `AI_MODEL` to `groq/<model>` or `google/<model>`.
 The app runs on Netlify's free plan. Deploy from a clean clone: Netlify packs a local `.env.local` into the server bundle.
 
 ```bash
-git clone . ../az-jobs-chat-deploy && cd ../az-jobs-chat-deploy
-pnpm install
+git clone . ../az-jobs-deploy && cd ../az-jobs-deploy
+pnpm install && pnpm build
+cd web && pnpm install
 pnpm --package=netlify-cli dlx netlify link --name az-jobs-chat
 pnpm --package=netlify-cli dlx netlify deploy --prod
 ```

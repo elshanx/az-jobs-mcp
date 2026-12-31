@@ -8,7 +8,7 @@ MCP server for job boards in Azerbaijan. Ask Claude, Codex, Gemini CLI, Cursor, 
 
 No login. No API key.
 
-**[Try it in the browser](https://az-jobs-chat.netlify.app)**: ask a question or search jobsearch.az, with nothing to install. The web page covers jobsearch.az only and gives 3 AI answers a day. The MCP server has all four sites.
+**[Try it in the browser](https://az-jobs-chat.netlify.app)**: ask a question or search jobsearch.az, with nothing to install. The web page covers jobsearch.az only and gives 3 AI answers a day. The MCP server has all four sites. The code of the page is in [`web/`](web): Next.js, the AI SDK and this server over HTTP, with [quality results](web/README.md#results).
 
 > Unofficial. Not affiliated with jobsearch.az, Glorri, Staffy or SmartJob.
 
