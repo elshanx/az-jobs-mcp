@@ -15,7 +15,7 @@ export function JobCard({ job, named = false }: JobCardProps) {
         href={url}
         target="_blank"
         rel="noreferrer"
-        className={`${salary ? '' : 'col-span-2'} font-medium leading-snug wrap-anywhere after:absolute after:inset-0 after:rounded-[13px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-lit`}
+        className={`${salary ? '' : 'col-span-2'} font-medium leading-snug wrap-anywhere after:absolute after:inset-0 after:rounded-[13px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-lit`}
       >
         {title}&nbsp;
         <svg

@@ -1,21 +1,11 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { z } from 'zod';
+import { searchInput } from '@/common/jobs/searchInput';
 import { searchUrl } from '@/common/jobs/searchUrl';
 import { Results } from './_components/Results';
 import { SearchForm } from './_components/SearchForm';
 
 export const metadata: Metadata = { title: 'Search jobs without AI | az-jobs' };
-
-const id = z.coerce.number().int().positive().optional().catch(undefined);
-
-const searchInput = z.object({
-  query: z.string().trim().max(100).optional().catch(undefined),
-  region: id,
-  job_type: id,
-  posted_within: id,
-  page: id,
-});
 
 export default async function SearchPage({ searchParams }: PageProps<'/search'>) {
   const input = searchInput.parse(await searchParams);

@@ -4,6 +4,7 @@ import { slimJob, slimSearch, withUnconfirmed, type JobDetails, type SearchResul
 
 const DAY = 24 * 60;
 const FEW_JOBS = 4;
+const FULL_PAGE = 100;
 
 export interface SearchInput {
   query?: string;
@@ -51,9 +52,11 @@ export async function searchJobs(input: SearchInput, limit?: number): Promise<Se
   const titles = await filterTitles(input);
   const filters = Object.values(titles);
   const result = { ...(await search(input, limit, titles.region)), ...(filters.length && { filters }) };
-  if (!input.region || !isNarrow(input) || result.jobs.length >= FEW_JOBS) return result;
+  if (!input.region || (input.page ?? 1) > 1 || !isNarrow(input) || result.jobs.length >= FEW_JOBS) return result;
   return withUnconfirmed(result, await search({ ...input, region: undefined }));
 }
+
+export const listJobs = (input: SearchInput): Promise<SearchResult> => searchJobs(input, FULL_PAGE);
 
 export const getJob = async (slug: string): Promise<JobDetails> =>
   slimJob(rawJob.parse(await callTool('jobsearch_az_get_job', { slug })));
