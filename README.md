@@ -2,6 +2,8 @@
 
 Ask for a job in Azerbaijan in your own words. The app searches jobsearch.az, streams an answer and shows each job as a card that links to the original post.
 
+**[Open the app](https://az-jobs-chat.netlify.app)**
+
 ![An answer with job cards](docs/live-desktop.png)
 
 It is built on [az-jobs-mcp](https://github.com/elshanx/az-jobs-mcp), an MCP server for Azerbaijani job sites. This app uses only its jobsearch.az tools.
@@ -20,6 +22,19 @@ Add a free [Groq key](https://console.groq.com/keys) to `.env.local` for AI answ
 
 To change the model, set `AI_MODEL` to `groq/<model>` or `google/<model>`.
 
+## Deploy
+
+The app runs on Netlify's free plan. Deploy from a clean clone: Netlify packs a local `.env.local` into the server bundle.
+
+```bash
+git clone . ../az-jobs-chat-deploy && cd ../az-jobs-chat-deploy
+pnpm install
+pnpm --package=netlify-cli dlx netlify link --name az-jobs-chat
+pnpm --package=netlify-cli dlx netlify deploy --prod
+```
+
+The keys are environment variables of the Netlify project. Each production deploy uses 15 of the 300 free credits a month. Drafts, without `--prod`, are free.
+
 ## How it works
 
 1. `app/api/mcp` serves the MCP server over HTTP. Any MCP client can use it.
@@ -37,6 +52,7 @@ Choices that keep it free and accurate:
 
 - Each visitor gets 3 AI questions a day, counted in a cookie. Clearing cookies resets it, so each network also gets at most 10 a day. The number is higher because people in one office or on one mobile network can share an address. The hard limit is the Groq free plan: 10 requests a minute, 100 a day, 8,000 tokens a minute and 200,000 a day for `openai/gpt-oss-120b` ([Groq docs](https://console.groq.com/docs/rate-limits), read on 31 December 2026).
 - When a limit is reached, or no key is set, the app says which one and runs a normal search.
+- If the model finds jobs but writes no answer, the app says so and shows the jobs.
 - Many posts name no city. A city search that finds few jobs also shows matches with no confirmed city, in a separate list.
 - `/api/mcp` accepts 30 requests a minute from each network, then answers 429.
 
@@ -86,5 +102,7 @@ All runs: `openai/gpt-oss-120b` on Groq, 31 December 2026 (Baku time).
 The first run scored 15 of 20 by the same method, with 19 automatic passes. After it, the checks became stricter, and the instructions and tools changed. The model does not answer the same way each time, so a difference of one question says little.
 
 Azerbaijani answers no longer contain the English words "not shown". The first try after that fix added a city and a work type that the question did not name, so the instructions now forbid that for every filter. That try is in `run-4-first-try.json`.
+
+After this run, the instructions gained a retry with the Azerbaijani job title, and the last step now asks for the answer. The 20 questions have not run again since.
 
 All answers are in `evals/results/`. The latest full run is `run-4.json`.
