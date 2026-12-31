@@ -6,7 +6,7 @@ import { cityClaims, isInLanguage, linesWithoutLink, salaryClaims } from './clai
 import type { EvalQuestion } from './questions';
 
 const MAX_WORDS = 110;
-const NARROWING = ['job_type', 'position_level', 'posted_within', 'salary_range'] as const;
+const NARROWING = ['region', 'job_type', 'position_level', 'posted_within', 'salary_range'] as const;
 
 const matches = (input: SearchInput, expected: object): boolean =>
   Object.entries(expected).every(([key, value]) => {
@@ -39,7 +39,7 @@ export function problemsIn({ tool, anyOf, answerLetters }: EvalQuestion, reply: 
   const unlinked = linesWithoutLink(text, all).length;
   const wrongSalaries = salaryClaims(text, all);
   const unsureCities = cityClaims(text, unconfirmed).length;
-  const unasked = unaskedFilters(inputs, anyOf);
+  const unasked = tool === 'none' ? [] : unaskedFilters(inputs, anyOf);
   const filtersMatch = !anyOf || inputs.some((input) => anyOf.some((expected) => matches(input, expected)));
   const ownWords = text.replace(/\[[^\]]*\]\([^)]*\)/g, '');
 

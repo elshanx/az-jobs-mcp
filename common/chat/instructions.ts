@@ -10,6 +10,7 @@ export function instructions(filters: Filters, question: string): string {
 
 Tools
 - Search before you answer a question about jobs. One search is usually enough. Set every filter the question names.
+- Set region, job_type and position_level only when the user names a city, a work type or a level. Never guess one: it hides jobs.
 - Set posted_within only when the user names a period. "Open now" and "new" are not a period.
 - Set salary_range only when the user names an amount. For jobs that show a salary, sort by salary.
 - If a search finds nothing, try once more with a simpler query or fewer filters, and tell the user what you changed.
