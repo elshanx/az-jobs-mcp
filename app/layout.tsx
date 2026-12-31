@@ -7,6 +7,7 @@ const geist = Geist({ variable: '--font-geist', subsets: ['latin', 'latin-ext', 
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin', 'latin-ext'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://az-jobs-chat.netlify.app'),
   title: 'az-jobs: ask for a job in Azerbaijan',
   description: 'Ask in your own words. az-jobs searches jobsearch.az and links to the original posts.',
 };
