@@ -32,7 +32,7 @@ export function TurnPanel({ turn: { question, reply }, state, onRetry }: TurnPan
 
   return (
     <article ref={panel} aria-busy={state === 'running'} className="surface scroll-mt-20 rounded-[18px]">
-      <header className="mx-px mt-px flex items-start justify-between gap-5 rounded-t-[17px] border-b border-edge bg-panel px-4.5 py-4 sm:px-5.5 lg:sticky lg:top-20 lg:z-1">
+      <header className="mx-px mt-px flex items-start justify-between gap-5 rounded-t-[17px] border-b border-edge bg-panel px-[17px] py-4 sm:px-[21px] lg:sticky lg:top-20 lg:z-1">
         <h2 className="text-lg leading-snug tracking-[-0.015em] wrap-anywhere sm:text-xl lg:line-clamp-2">
           {question}
         </h2>
