@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import type { FallbackNotice, FallbackReason } from '@/common/chat/types';
-import { DAILY_QUESTIONS } from '@/common/chat/usage';
+import { DAILY_QUESTIONS, NETWORK_QUESTIONS } from '@/common/chat/usage';
 import { searchUrl } from '@/common/jobs/searchUrl';
 
 const REASONS: Record<FallbackReason, string> = {
   no_key: 'AI answers are off because no model key is set.',
   visitor_limit: `You have used your ${DAILY_QUESTIONS} AI questions for today. You get new ones at midnight, Baku time.`,
+  network_limit: `People on your network have used its ${NETWORK_QUESTIONS} AI questions for today. You get new ones at midnight, Baku time.`,
   model_quota: 'This app runs on a free AI plan, and its quota is used up for now. Try the AI again later.',
 };
 

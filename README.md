@@ -35,10 +35,16 @@ Choices that keep it free and accurate:
 
 ## Limits
 
-- Each visitor gets 3 AI questions a day, counted in a cookie. Clearing cookies resets it. The hard limit is the Groq free plan: 10 requests a minute, 100 a day, 8,000 tokens a minute and 200,000 a day for `openai/gpt-oss-120b` ([Groq docs](https://console.groq.com/docs/rate-limits), read on 31 December 2026).
+- Each visitor gets 3 AI questions a day, counted in a cookie. Clearing cookies resets it, so each network also gets at most 10 a day. The number is higher because people in one office or on one mobile network can share an address. The hard limit is the Groq free plan: 10 requests a minute, 100 a day, 8,000 tokens a minute and 200,000 a day for `openai/gpt-oss-120b` ([Groq docs](https://console.groq.com/docs/rate-limits), read on 31 December 2026).
 - When a limit is reached, or no key is set, the app says which one and runs a normal search.
 - Many posts name no city. A city search that finds few jobs also shows matches with no confirmed city, in a separate list.
-- `/api/mcp` has no limit of its own. Add one before you put the app online.
+- `/api/mcp` accepts 30 requests a minute from each network, then answers 429.
+
+The two network limits need a free [Upstash Redis](https://upstash.com/docs/redis/overall/pricing) database. Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. Without them, the app runs with the cookie limit only, which is enough on your own computer.
+
+- The app never stores an address. It stores a keyed hash that expires within a day.
+- If Upstash does not answer in 1.5 seconds, the request goes through. The Groq limit still applies.
+- The address comes from Netlify's `x-nf-client-connection-ip` header. On another host, change `common/limits/visitor.ts` to that host's header. Until then all visitors share one limit.
 
 ## Recorded examples
 

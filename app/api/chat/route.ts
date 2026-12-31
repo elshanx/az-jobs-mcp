@@ -7,6 +7,7 @@ import { plainSearch } from '@/common/chat/plainSearch';
 import { findRecording, replay } from '@/common/chat/recordings';
 import type { ChatChunk, ChatMessage, ChatMetadata } from '@/common/chat/types';
 import { DAILY_QUESTIONS, questionsLeft, USAGE_COOKIE, usageCookie } from '@/common/chat/usage';
+import { isOverQuestionLimit } from '@/common/limits/limits';
 
 export const maxDuration = 60;
 
@@ -53,6 +54,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const left = questionsLeft((await cookies()).get(USAGE_COOKIE)?.value);
   if (left === 0) return respond(plainSearch(question, 'visitor_limit'), { left });
+  if (await isOverQuestionLimit(request.headers)) return respond(plainSearch(question, 'network_limit'), { left: 0 });
 
   const chunks = answer({ messages, chosen, signal: request.signal });
   const cookie = usageCookie(DAILY_QUESTIONS - left + 1);

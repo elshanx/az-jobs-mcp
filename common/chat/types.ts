@@ -1,7 +1,7 @@
 import type { InferUITools, UIMessage, UIMessageChunk } from 'ai';
 import type { createTools } from './tools';
 
-export type FallbackReason = 'no_key' | 'visitor_limit' | 'model_quota';
+export type FallbackReason = 'no_key' | 'visitor_limit' | 'network_limit' | 'model_quota';
 
 export interface ChatMetadata {
   model?: string;

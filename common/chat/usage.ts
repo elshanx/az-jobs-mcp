@@ -1,4 +1,5 @@
 export const DAILY_QUESTIONS = 3;
+export const NETWORK_QUESTIONS = 10;
 export const USAGE_COOKIE = 'az-jobs-questions';
 
 export const today = (now = new Date()): string => now.toLocaleDateString('en-CA', { timeZone: 'Asia/Baku' });
