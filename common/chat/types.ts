@@ -1,5 +1,5 @@
 import type { InferUITools, UIMessage, UIMessageChunk } from 'ai';
-import type { tools } from './tools';
+import type { createTools } from './tools';
 
 export type FallbackReason = 'no_key' | 'visitor_limit' | 'model_quota';
 
@@ -18,7 +18,7 @@ export interface FallbackNotice {
 
 type DataParts = { fallback: FallbackNotice };
 
-export type ChatTools = InferUITools<typeof tools>;
+export type ChatTools = InferUITools<ReturnType<typeof createTools>>;
 export type ChatMessage = UIMessage<ChatMetadata, DataParts, ChatTools>;
 export type ChatChunk = UIMessageChunk<ChatMetadata, DataParts>;
 

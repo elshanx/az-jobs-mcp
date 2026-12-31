@@ -84,3 +84,16 @@ test('throws other model errors, so the app shows its error state', async () => 
 
   await expect(ask(chosen, 'accountant')).rejects.toThrow('no network');
 });
+
+test.each([
+  ['mühasib işi, maaşı da göstər', 'maaş göstərilməyib'],
+  ['работа бухгалтером, какая зарплата?', 'зарплата не указана'],
+  ['accountant jobs with pay', 'salary not shown'],
+])('names a missing salary in the language of "%s"', async (question, phrase) => {
+  const { chosen, model } = fakeModel(calls(SEARCH, { query: 'accountant' }), says('Done.'));
+
+  await ask(chosen, question);
+
+  const sent = JSON.stringify(model.doStreamCalls[1]?.prompt.findLast(({ role }) => role === 'tool'));
+  expect(sent).toContain(phrase);
+});

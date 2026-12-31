@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import type { Job } from '@/common/jobs/slim';
-import { cityClaims, linesWithoutLink, salaryClaims } from './claims';
+import { cityClaims, isInLanguage, linesWithoutLink, salaryClaims } from './claims';
 
 const paid: Job = {
   title: 'Satıcı',
@@ -18,6 +18,7 @@ test.each([
   [`- [React Developer](${unpaid.url}): shows salary`, 1],
   [`- [React Developer](${unpaid.url}): salary not shown`, 0],
   [`- [React Developer](${unpaid.url}): maaş göstərilməyib`, 0],
+  [`- [React Developer](${unpaid.url}): зарплата не указана`, 0],
 ])('salary claim in %s: %i wrong', (line, wrong) => {
   expect(salaryClaims(line, jobs)).toHaveLength(wrong);
 });
@@ -34,4 +35,12 @@ test.each([
 test('catches a city the site does not confirm', () => {
   expect(cityClaims(`- [Satıcı](${paid.url}), Acme: Xırdalan`, [paid])).toHaveLength(1);
   expect(cityClaims(`- [Satıcı](${paid.url}), Acme: city not confirmed`, [paid])).toEqual([]);
+});
+
+test.each([
+  ['Devers: maaş göstərilməyib', true],
+  ['İki vakansiya tapdım. Devers: not shown', false],
+  ['Two jobs found.', false],
+])('%s is fully in Azerbaijani: %s', (text, expected) => {
+  expect(isInLanguage(text, /[əğış]/i)).toBe(expected);
 });

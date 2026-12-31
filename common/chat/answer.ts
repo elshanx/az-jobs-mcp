@@ -4,7 +4,7 @@ import { instructions } from './instructions';
 import type { ChosenModel } from './model';
 import { plainSearch } from './plainSearch';
 import { isQuotaError } from './quota';
-import { tools } from './tools';
+import { createTools } from './tools';
 import type { ChatChunk, Exchange } from './types';
 
 const MAX_STEPS = 4;
@@ -16,10 +16,12 @@ interface Question {
 }
 
 async function* modelChunks({ messages, chosen, signal }: Question): AsyncGenerator<ChatChunk> {
+  const question = messages.at(-1)?.content ?? '';
+  const tools = createTools(question);
   let failure: unknown;
   const result = streamText({
     model: chosen.model,
-    instructions: instructions(await getFilters(), messages.at(-1)?.content ?? ''),
+    instructions: instructions(await getFilters(), question),
     messages,
     tools,
     reasoning: 'low',

@@ -3,11 +3,16 @@ import type { Job } from '@/common/jobs/slim';
 
 const BULLET = /^\s*(?:[-*]|\d+\.)\s/;
 const SALARY_WORD = /salary|\bpay\b|maaş|зарплат|оклад|₼|manat|azn/i;
-const NO_SALARY = /\bno\b|\bnot\b|without|yox|məyib|mayıb|mir\b|\bне\b|нет|без/i;
+const NO_SALARY = /\bno\b|\bnot\b|without|yox|məyib|mayıb|mir\b|не указан|нет|без/i;
 const AMOUNT = /(\d[\d\s,.]*)\s*(?:₼|manat|azn)/i;
 
 const digits = (text: string): string => text.replace(/\D/g, '');
 const includes = (line: string, part?: string): boolean => Boolean(part) && line.includes(String(part).toLowerCase());
+
+const ENGLISH_PHRASE = /not (?:shown|confirmed)/i;
+
+export const isInLanguage = (text: string, letters: RegExp): boolean =>
+  letters.test(text) && !ENGLISH_PHRASE.test(text);
 
 export const linesWithoutLink = (text: string, jobs: Job[]): string[] =>
   text
