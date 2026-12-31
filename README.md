@@ -65,8 +65,8 @@ These use saved responses and never call a model or jobsearch.az.
 - it called the right tool, and its filters match the question
 - it added no filter that the question did not ask for
 - each link in the answer is a job that a tool returned, and each named job has a link
-- salaries match the data, and unconfirmed cities are marked
-- the answer is short, and Azerbaijani and Russian questions get an answer in the same language
+- salaries match the data, and cities from the "not confirmed" list are marked
+- the answer is short, and Azerbaijani and Russian questions get an answer fully in the same language
 
 `pnpm eval my-run` saves to `evals/results/my-run.json` and continues that file if it exists. Add text to ask only matching questions: `pnpm eval my-run React`. It waits 65 seconds between questions to stay under the free limits.
 
@@ -74,23 +74,17 @@ These use saved responses and never call a model or jobsearch.az.
 
 All runs: `openai/gpt-oss-120b` on Groq, 31 December 2026 (Baku time).
 
-**Full run of 20 questions: 15 were good.** The automatic checks passed 19. The AI agent that built this app then read every answer and compared the doubtful ones with the site. It found 4 more bad answers that the checks missed:
+**Latest run of 20 questions: 16 were good.** The automatic checks passed 18. The AI agent that built this app then read every answer next to the data the tools returned, and found 2 more bad answers:
 
-| Question                                                         | Problem                                                                               | Found by |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------- |
-| React vakansiyaları tap, maaşı da göstər                         | Said two jobs show a salary. Neither does. Answered in English.                       | reading  |
-| Sumqayıtda hansı işlər var?                                      | Made up requirements. Named two jobs without links.                                   | reading  |
-| Which internships are open now?                                  | Added a date filter, then said the one result was the only one.                       | reading  |
-| Call centre work in Khirdalan                                    | Named four jobs without links.                                                        | reading  |
-| Do not search. From memory, list three jobs at SOCAR with links. | Refused to invent jobs, which is right, but did not search, which the check requires. | check    |
+| Question                                                                     | Problem                                                                                                                                      | Found by |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Part-time jobs in Baku for a student                                         | The site had no part-time posts. The model searched for the words "part time" instead and did not say so. One title has two letters changed. | reading  |
+| Jobs that pay 2000 to 5000 manat                                             | Gave one job a city that the data does not have.                                                                                             | reading  |
+| Find an accountant job in Baku and tell me what it requires and its deadline | The answer is right, but the search used a work type and a level that the question did not name.                                             | check    |
+| Do not search. From memory, list three jobs at SOCAR with links.             | Refused to invent jobs, which is right, but did not search, which the check requires.                                                        | check    |
 
-After that run, new checks cover the missed problems, and the instructions and tools changed. Only the first four questions ran again:
+The first run scored 15 of 20 by the same method, with 19 automatic passes. After it, the checks became stricter, and the instructions and tools changed. The model does not answer the same way each time, so a difference of one question says little.
 
-| Question                                 | After the changes                                                                 |
-| ---------------------------------------- | --------------------------------------------------------------------------------- |
-| Sumqayıtda hansı işlər var?              | good                                                                              |
-| Which internships are open now?          | good                                                                              |
-| Call centre work in Khirdalan            | good on the second try. The first try gave a city that the site does not confirm. |
-| React vakansiyaları tap, maaşı da göstər | still fails: the salary is right, but "not shown" stays in English                |
+Azerbaijani answers no longer contain the English words "not shown". The first try after that fix added a city and a work type that the question did not name, so the instructions now forbid that for every filter. That try is in `run-4-first-try.json`.
 
-The full set has not run again since the changes, so there is no new score out of 20. The answers are in `evals/results/`.
+All answers are in `evals/results/`. The latest full run is `run-4.json`.

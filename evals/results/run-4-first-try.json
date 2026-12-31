@@ -1,0 +1,63 @@
+[
+  {
+    "question": "React vakansiyaları tap, maaşı da göstər",
+    "model": "openai/gpt-oss-120b",
+    "ranAt": "2026-12-31T11:14:26.622Z",
+    "seconds": 1.29,
+    "problems": [
+      "filters the question did not ask for: job_type"
+    ],
+    "answer": "- [Junior React Native Developer](https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314), Devers: Bakı, maaş göstərilməyib  \n- [Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220), Pasha Bank: şəhər təsdiqlənməyib, maaş göstərilməyib",
+    "parts": [
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "tool-jobsearch_az_search_jobs",
+        "toolCallId": "fc_40f326d5-281c-4417-a41c-eb01ab4666a6",
+        "state": "output-available",
+        "input": {
+          "query": "React",
+          "region": 1,
+          "job_type": 1,
+          "sort": 1
+        },
+        "output": {
+          "jobs": [
+            {
+              "title": "Junior React Native Developer",
+              "company": "Devers",
+              "city": "Bakı",
+              "posted": "1 dec",
+              "slug": "devers-junior-react-native-developer-1314",
+              "url": "https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314"
+            }
+          ],
+          "more": false,
+          "filters": [
+            "Bakı",
+            "Full time",
+            "By salary"
+          ],
+          "city_not_confirmed": [
+            {
+              "title": "Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi",
+              "company": "Pasha Bank",
+              "posted": "16 dec",
+              "slug": "pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220",
+              "url": "https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220"
+            }
+          ]
+        }
+      },
+      {
+        "type": "step-start"
+      },
+      {
+        "type": "text",
+        "text": "- [Junior React Native Developer](https://jobsearch.az/vacancies/devers-junior-react-native-developer-1314), Devers: Bakı, maaş göstərilməyib  \n- [Front-end Proqramlaşdırma Funksional sahəsinin Mütəxəssisi](https://jobsearch.az/vacancies/pasha-bank-front-end-proqramlasdirma-funksional-sahesinin-mutexessisi-220), Pasha Bank: şəhər təsdiqlənməyib, maaş göstərilməyib",
+        "state": "done"
+      }
+    ]
+  }
+]
