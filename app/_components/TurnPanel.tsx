@@ -32,8 +32,10 @@ export function TurnPanel({ turn: { question, reply }, state, onRetry }: TurnPan
 
   return (
     <article ref={panel} aria-busy={state === 'running'} className="surface scroll-mt-20 rounded-[18px]">
-      <header className="flex items-start justify-between gap-5 border-b border-edge px-4.5 py-4 sm:px-5.5">
-        <h2 className="text-lg leading-snug tracking-[-0.015em] wrap-anywhere sm:text-xl">{question}</h2>
+      <header className="mx-px mt-px flex items-start justify-between gap-5 rounded-t-[17px] border-b border-edge bg-panel px-4.5 py-4 sm:px-5.5 lg:sticky lg:top-20 lg:z-1">
+        <h2 className="text-lg leading-snug tracking-[-0.015em] wrap-anywhere sm:text-xl lg:line-clamp-2">
+          {question}
+        </h2>
         {all.length > 0 && (
           <span className="flex-none pt-0.5 text-[0.9375rem] text-lit tabular-nums">
             {all.length} {all.length === 1 ? 'job' : 'jobs'}
@@ -43,7 +45,7 @@ export function TurnPanel({ turn: { question, reply }, state, onRetry }: TurnPan
       <div
         className={`grid gap-x-10 gap-y-6 p-4.5 sm:p-5.5 ${all.length || searching ? 'lg:grid-cols-[5fr_6fr]' : ''}`}
       >
-        <div className="grid min-w-0 content-start gap-4">
+        <div className="grid min-w-0 content-start gap-4 lg:sticky lg:top-42 lg:-m-1 lg:max-h-[calc(100svh-19.5rem)] lg:self-start lg:overflow-y-auto lg:p-1">
           {recordedAt && (
             <p className="w-fit rounded-lg bg-lit px-2.5 py-1 text-sm font-medium text-on-lit">
               Recorded {formatDay(recordedAt)}
