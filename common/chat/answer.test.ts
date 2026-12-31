@@ -88,6 +88,7 @@ test('throws other model errors, so the app shows its error state', async () => 
 
 test.each([
   ['mühasib işi, maaşı da göstər', 'maaş göstərilməyib'],
+  ['Sürücü işi var Bakıda?', 'maaş göstərilməyib'],
   ['работа бухгалтером, какая зарплата?', 'зарплата не указана'],
   ['accountant jobs with pay', 'salary not shown'],
 ])('names a missing salary in the language of "%s"', async (question, phrase) => {
