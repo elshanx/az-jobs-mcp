@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { GitHubIcon } from './GitHubIcon';
 import { Mark } from './Mark';
 
 const link = 'inline-flex min-h-11 items-center transition-colors duration-160 hover:text-ink';
@@ -14,7 +15,8 @@ export function Header() {
         <Link href="/search" className={link}>
           Search without AI
         </Link>
-        <a href="https://github.com/elshanx/az-jobs-mcp" className={`${link} max-sm:hidden`}>
+        <a href="https://github.com/elshanx/az-jobs-mcp" className={`${link} gap-2 max-sm:hidden`}>
+          <GitHubIcon className="w-4.5" />
           GitHub
         </a>
       </nav>
